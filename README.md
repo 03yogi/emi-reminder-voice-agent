@@ -14,7 +14,7 @@ Three calls, 4.8 minutes in total. Each call is a browser talking to the agent o
 | 2 | Difficult borrower, English then Hindi | A partial date of birth, then a wrong one, then the right one. The agent never says which part was wrong. The caller switches to Hindi and says there is no money right now. The agent follows in Hindi, asks for a date, and saves a promise. | [Loom, 1.9 minutes](https://www.loom.com/share/98c3bfaa25624e42bb6d6025162e2c8e) |
 | 3 | Hardship, English then Hindi | A wrong date of birth, then the right one. The caller cannot pay and has no plan. No pressure, no payment link, escalation to a specialist. Recorded on an earlier prompt version, so the wording is stiffer. | [Loom, 1.6 minutes](https://www.loom.com/share/7b34ef7331cc45198ab488abb84dd8f5) |
 
-One fault is visible in call 2: the agent sends the payment link without asking first. It is the first item in "What we would fix next" in the [eval report](docs/eval-report.md).
+One fault is visible in call 2: the agent sends the payment link without asking first. It is failure 2 in the [eval report](docs/eval-report.md), with the planned fix under "What we would fix next".
 
 ## Run it
 
