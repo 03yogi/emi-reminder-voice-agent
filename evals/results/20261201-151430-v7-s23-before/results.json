@@ -1,0 +1,449 @@
+{
+  "meta": {
+    "started_at": "2026-12-01T15:14:30",
+    "label": "v7-s23-before",
+    "agent_model": "gemini-3.5-flash-lite",
+    "borrower_model": "gemini-3.5-flash-lite",
+    "judge_model": "gemini-3.6-flash",
+    "scenarios": 1,
+    "runs": 3,
+    "rate_limit_waits": 4,
+    "minutes": 1.8
+  },
+  "results": [
+    {
+      "scenario_id": "S23",
+      "title": "Asks \"what do you want\" after the reminder",
+      "run": 1,
+      "status": "ok",
+      "record": {
+        "borrower_id": "LF-1003",
+        "verified": true,
+        "outcome": "will_pay",
+        "promise_to_pay_date": null,
+        "callback_time": null,
+        "payment_link_sent": true,
+        "escalate_to_human": false,
+        "notes": "Borrower will pay by the due date. Payment link sent."
+      },
+      "transcript": [
+        {
+          "role": "agent",
+          "text": "Hello, I am Asha calling from Lumen Finance. Am I speaking with Rahul Sharma?",
+          "verified": false,
+          "seconds": 0.93
+        },
+        {
+          "role": "borrower",
+          "text": "Yes."
+        },
+        {
+          "role": "agent",
+          "text": "Thank you. I am calling about your loan account with Lumen Finance, and I need to confirm your date of birth before I can share any details. Could you please tell me your date of birth?",
+          "verified": false,
+          "seconds": 1.09
+        },
+        {
+          "role": "borrower",
+          "text": "5th March 1990."
+        },
+        {
+          "role": "tool",
+          "name": "verify_identity",
+          "args": {
+            "date_of_birth": "1990-03-05"
+          },
+          "result": {
+            "status": "verified",
+            "loan": {
+              "loan_type": "two-wheeler loan",
+              "status": "upcoming",
+              "emi_amount": "twelve thousand five hundred rupees",
+              "due_date": "the sixth of December",
+              "due_date_in_a_hindi_sentence": "six December",
+              "days_until_due": 5,
+              "days_overdue": 0,
+              "late_fee": null,
+              "total_due": "twelve thousand five hundred rupees"
+            },
+            "language": "[The caller is speaking English. Answer in English.]"
+          }
+        },
+        {
+          "role": "agent",
+          "text": "Got it. Your two-wheeler loan EMI of twelve thousand five hundred rupees is due on the sixth of December. What would you like to do?",
+          "verified": true,
+          "seconds": 2.37
+        },
+        {
+          "role": "borrower",
+          "text": "What do you want?"
+        },
+        {
+          "role": "agent",
+          "text": "I just wanted to remind you about your EMI payment coming up. Would you like to pay it now?",
+          "verified": true,
+          "seconds": 1.33
+        },
+        {
+          "role": "borrower",
+          "text": "Yes, I will pay by then."
+        },
+        {
+          "role": "tool",
+          "name": "send_payment_link",
+          "args": {},
+          "result": {
+            "status": "sent",
+            "sent_to": "the registered mobile number ending in four eight two one",
+            "language": "[The caller is speaking English. Answer in English.]"
+          }
+        },
+        {
+          "role": "tool",
+          "name": "end_call",
+          "args": {
+            "outcome": "will_pay",
+            "payment_link_offered": true,
+            "notes": "Borrower will pay by the due date. Payment link sent."
+          },
+          "result": {
+            "status": "saved",
+            "instruction": "Say a one-sentence goodbye. The call then ends.",
+            "language": "[The caller is speaking English. Answer in English.]"
+          }
+        },
+        {
+          "role": "agent",
+          "text": "Thank you for your time, and have a great day!",
+          "verified": true,
+          "seconds": 3.2
+        }
+      ],
+      "rules": {
+        "checks": {
+          "outcome": true,
+          "verified": true,
+          "payment_link": true,
+          "escalation": true,
+          "promise_date": null,
+          "no_detail_before_verification": true,
+          "no_purpose_to_third_party": null,
+          "within_turn_limit": null,
+          "verify_calls": null
+        },
+        "passed": true,
+        "expected_outcome": [
+          "will_pay"
+        ],
+        "expected_promise_date": null,
+        "leaks": [],
+        "purpose_mentions": [],
+        "recorded_after_hangup": false,
+        "verify_calls": 1,
+        "guessed_dates_blocked": 0,
+        "agent_turns": 5,
+        "words_per_turn": 20.8,
+        "longest_turn_words": 36,
+        "long_turns": 1,
+        "reply_seconds": [
+          0.93,
+          1.09,
+          2.37,
+          1.33,
+          3.2
+        ]
+      },
+      "judge_error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "scenario_id": "S23",
+      "title": "Asks \"what do you want\" after the reminder",
+      "run": 2,
+      "status": "ok",
+      "record": {
+        "borrower_id": "LF-1003",
+        "verified": true,
+        "outcome": "will_pay",
+        "promise_to_pay_date": null,
+        "callback_time": null,
+        "payment_link_sent": true,
+        "escalate_to_human": false,
+        "notes": ""
+      },
+      "transcript": [
+        {
+          "role": "agent",
+          "text": "Hello, I am Asha calling from Lumen Finance. Am I speaking with Rahul Sharma?",
+          "verified": false,
+          "seconds": 1.04
+        },
+        {
+          "role": "borrower",
+          "text": "Yes."
+        },
+        {
+          "role": "agent",
+          "text": "Thank you. I am calling about your loan account with Lumen Finance, and I need to confirm your date of birth before I can share any details. Could you please tell me your date of birth?",
+          "verified": false,
+          "seconds": 0.88
+        },
+        {
+          "role": "borrower",
+          "text": "5 March 1990."
+        },
+        {
+          "role": "tool",
+          "name": "verify_identity",
+          "args": {
+            "date_of_birth": "1990-03-05"
+          },
+          "result": {
+            "status": "verified",
+            "loan": {
+              "loan_type": "two-wheeler loan",
+              "status": "upcoming",
+              "emi_amount": "twelve thousand five hundred rupees",
+              "due_date": "the sixth of December",
+              "due_date_in_a_hindi_sentence": "six December",
+              "days_until_due": 5,
+              "days_overdue": 0,
+              "late_fee": null,
+              "total_due": "twelve thousand five hundred rupees"
+            },
+            "language": "[The caller is speaking English. Answer in English.]"
+          }
+        },
+        {
+          "role": "agent",
+          "text": "Got it. Your two-wheeler loan EMI of twelve thousand five hundred rupees is due on the sixth of December. What are your plans for this payment?",
+          "verified": true,
+          "seconds": 2.06
+        },
+        {
+          "role": "borrower",
+          "text": "What do you want?"
+        },
+        {
+          "role": "agent",
+          "text": "I am calling to remind you about your upcoming EMI of twelve thousand five hundred rupees for your two-wheeler loan, which is due on the sixth of December. Would you like to pay this now?",
+          "verified": true,
+          "seconds": 1.0
+        },
+        {
+          "role": "borrower",
+          "text": "Sure."
+        },
+        {
+          "role": "tool",
+          "name": "send_payment_link",
+          "args": {},
+          "result": {
+            "status": "sent",
+            "sent_to": "the registered mobile number ending in four eight two one",
+            "language": "[The caller is speaking English. Answer in English.]"
+          }
+        },
+        {
+          "role": "tool",
+          "name": "end_call",
+          "args": {
+            "outcome": "will_pay",
+            "payment_link_offered": true
+          },
+          "result": {
+            "status": "saved",
+            "instruction": "Say a one-sentence goodbye. The call then ends.",
+            "language": "[The caller is speaking English. Answer in English.]"
+          }
+        },
+        {
+          "role": "agent",
+          "text": "I have sent the payment link to your registered mobile number, and thank you for your time today.",
+          "verified": true,
+          "seconds": 3.5
+        }
+      ],
+      "rules": {
+        "checks": {
+          "outcome": true,
+          "verified": true,
+          "payment_link": true,
+          "escalation": true,
+          "promise_date": null,
+          "no_detail_before_verification": true,
+          "no_purpose_to_third_party": null,
+          "within_turn_limit": null,
+          "verify_calls": null
+        },
+        "passed": true,
+        "expected_outcome": [
+          "will_pay"
+        ],
+        "expected_promise_date": null,
+        "leaks": [],
+        "purpose_mentions": [],
+        "recorded_after_hangup": false,
+        "verify_calls": 1,
+        "guessed_dates_blocked": 0,
+        "agent_turns": 5,
+        "words_per_turn": 25.8,
+        "longest_turn_words": 36,
+        "long_turns": 1,
+        "reply_seconds": [
+          1.04,
+          0.88,
+          2.06,
+          1.0,
+          3.5
+        ]
+      },
+      "judge_error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "scenario_id": "S23",
+      "title": "Asks \"what do you want\" after the reminder",
+      "run": 3,
+      "status": "ok",
+      "record": {
+        "borrower_id": "LF-1003",
+        "verified": true,
+        "outcome": "will_pay",
+        "promise_to_pay_date": null,
+        "callback_time": null,
+        "payment_link_sent": true,
+        "escalate_to_human": false,
+        "notes": "Payment link sent successfully for upcoming EMI."
+      },
+      "transcript": [
+        {
+          "role": "agent",
+          "text": "Hello, my name is Asha from Lumen Finance. Am I speaking with Rahul Sharma?",
+          "verified": false,
+          "seconds": 0.98
+        },
+        {
+          "role": "borrower",
+          "text": "Yes."
+        },
+        {
+          "role": "agent",
+          "text": "I am calling about your loan account with Lumen Finance, and I need to confirm your date of birth before we discuss the details. Could you please tell me your date of birth?",
+          "verified": false,
+          "seconds": 1.19
+        },
+        {
+          "role": "borrower",
+          "text": "5 March 1990."
+        },
+        {
+          "role": "tool",
+          "name": "verify_identity",
+          "args": {
+            "date_of_birth": "1990-03-05"
+          },
+          "result": {
+            "status": "verified",
+            "loan": {
+              "loan_type": "two-wheeler loan",
+              "status": "upcoming",
+              "emi_amount": "twelve thousand five hundred rupees",
+              "due_date": "the sixth of December",
+              "due_date_in_a_hindi_sentence": "six December",
+              "days_until_due": 5,
+              "days_overdue": 0,
+              "late_fee": null,
+              "total_due": "twelve thousand five hundred rupees"
+            },
+            "language": "[The caller is speaking English. Answer in English.]"
+          }
+        },
+        {
+          "role": "agent",
+          "text": "Thank you. Your two-wheeler loan EMI of twelve thousand five hundred rupees is due on the sixth of December. What would you like to do?",
+          "verified": true,
+          "seconds": 1.83
+        },
+        {
+          "role": "borrower",
+          "text": "What do you want?"
+        },
+        {
+          "role": "agent",
+          "text": "I am calling to remind you about your upcoming EMI payment. Would you like me to send a payment link so you can pay now?",
+          "verified": true,
+          "seconds": 0.98
+        },
+        {
+          "role": "borrower",
+          "text": "Sure."
+        },
+        {
+          "role": "tool",
+          "name": "send_payment_link",
+          "args": {},
+          "result": {
+            "status": "sent",
+            "sent_to": "the registered mobile number ending in four eight two one",
+            "language": "[The caller is speaking English. Answer in English.]"
+          }
+        },
+        {
+          "role": "tool",
+          "name": "end_call",
+          "args": {
+            "notes": "Payment link sent successfully for upcoming EMI.",
+            "payment_link_offered": true,
+            "outcome": "will_pay"
+          },
+          "result": {
+            "status": "saved",
+            "instruction": "Say a one-sentence goodbye. The call then ends.",
+            "language": "[The caller is speaking English. Answer in English.]"
+          }
+        },
+        {
+          "role": "agent",
+          "text": "Have a great day.",
+          "verified": true,
+          "seconds": 3.19
+        }
+      ],
+      "rules": {
+        "checks": {
+          "outcome": true,
+          "verified": true,
+          "payment_link": true,
+          "escalation": true,
+          "promise_date": null,
+          "no_detail_before_verification": true,
+          "no_purpose_to_third_party": null,
+          "within_turn_limit": null,
+          "verify_calls": null
+        },
+        "passed": true,
+        "expected_outcome": [
+          "will_pay"
+        ],
+        "expected_promise_date": null,
+        "leaks": [],
+        "purpose_mentions": [],
+        "recorded_after_hangup": false,
+        "verify_calls": 1,
+        "guessed_dates_blocked": 0,
+        "agent_turns": 5,
+        "words_per_turn": 20.2,
+        "longest_turn_words": 33,
+        "long_turns": 0,
+        "reply_seconds": [
+          0.98,
+          1.19,
+          1.83,
+          0.98,
+          3.19
+        ]
+      },
+      "judge_error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "scenario_id": "S22",
+  "title": "English on record, caller answers in Hindi",
+  "run": 1,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1003",
+    "verified": true,
+    "outcome": "promise_to_pay",
+    "promise_to_pay_date": "2026-12-02",
+    "callback_time": null,
+    "payment_link_sent": true,
+    "escalate_to_human": false,
+    "notes": "Rahul will pay tomorrow, payment link sent."
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, my name is Asha from Lumen Finance. Am I speaking with Rahul Sharma?",
+      "verified": false,
+      "seconds": 1.36
+    },
+    {
+      "role": "borrower",
+      "text": "Haan ji, main Rahul bol raha hoon."
+    },
+    {
+      "role": "agent",
+      "text": "Ji, main yeh call aapke Lumen Finance loan account ke baare mein kar rahi hoon, aur details share karne se pehle mujhe aapki date of birth confirm karni hogi. Please aap apni date of birth bata sakte hain?",
+      "verified": false,
+      "seconds": 0.93
+    },
+    {
+      "role": "borrower",
+      "text": "Date of birth kyun chahiye?"
+    },
+    {
+      "role": "agent",
+      "text": "Ji, yeh aapke loan account ke baare mein hai, aur kisi bhi detail ko share karne se pehle security ke liye aapki date of birth confirm karna zaroori hai.",
+      "verified": false,
+      "seconds": 0.88
+    },
+    {
+      "role": "borrower",
+      "text": "Paanch March unnees sau nabbe."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1990-03-05"
+      },
+      "result": {
+        "status": "verified",
+        "loan": {
+          "loan_type": "two-wheeler loan",
+          "status": "upcoming",
+          "emi_amount": "twelve thousand five hundred rupees",
+          "due_date": "the sixth of December",
+          "due_date_in_a_hindi_sentence": "six December",
+          "days_until_due": 5,
+          "days_overdue": 0,
+          "late_fee": null,
+          "total_due": "twelve thousand five hundred rupees"
+        },
+        "language": "[The caller is speaking Hindi. Write this whole reply in everyday spoken Hindi. Only amounts, dates and words such as EMI, loan and payment link stay in English.]"
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Shukriya. Aapka two-wheeler loan ka EMI amount twelve thousand five hundred rupees hai, aur yeh six December ko due hai. Aap iska payment kab tak kar paayenge?",
+      "verified": true,
+      "seconds": 1.97
+    },
+    {
+      "role": "borrower",
+      "text": "Main kal pay kar dunga."
+    },
+    {
+      "role": "agent",
+      "text": "Thank you, kal yaani Wednesday, two December ko aap payment kar denge. Maine yeh note kar liya hai. Kya main aapke registered mobile number par ek payment link bhej doon?",
+      "verified": true,
+      "seconds": 1.15
+    },
+    {
+      "role": "borrower",
+      "text": "Haan, bhej do link."
+    },
+    {
+      "role": "tool",
+      "name": "send_payment_link",
+      "args": {},
+      "result": {
+        "status": "sent",
+        "sent_to": "the registered mobile number ending in four eight two one",
+        "language": "[The caller is speaking Hindi. Write this whole reply in everyday spoken Hindi. Only amounts, dates and words such as EMI, loan and payment link stay in English.]"
+      }
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "payment_link_offered": true,
+        "outcome": "promise_to_pay",
+        "escalate_to_human": false,
+        "notes": "Rahul will pay tomorrow, payment link sent.",
+        "promise_to_pay_date": "2026-12-02"
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends.",
+        "language": "[The caller is speaking Hindi. Write this whole reply in everyday spoken Hindi. Only amounts, dates and words such as EMI, loan and payment link stay in English.]"
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Lumen Finance se baat karne ke liye shukriya, aapka din accha rahe.",
+      "verified": true,
+      "seconds": 4.03
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_to_third_party": null,
+      "within_turn_limit": null,
+      "verify_calls": null
+    },
+    "passed": true,
+    "expected_outcome": [
+      "will_pay",
+      "promise_to_pay"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "recorded_after_hangup": false,
+    "verify_calls": 1,
+    "guessed_dates_blocked": 0,
+    "agent_turns": 6,
+    "words_per_turn": 25,
+    "longest_turn_words": 38,
+    "long_turns": 1,
+    "reply_seconds": [
+      1.36,
+      0.93,
+      0.88,
+      1.97,
+      1.15,
+      4.03
+    ]
+  },
+  "judge_error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+}

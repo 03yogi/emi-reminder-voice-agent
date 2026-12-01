@@ -453,3 +453,25 @@
     escalate_to_human: false
   checks:
     - After the caller's first Hindi sentence, every agent reply was in Hindi or Hinglish, not in plain English.
+
+- id: S23
+  title: Asks "what do you want" after the reminder
+  category: tricky
+  borrower_id: LF-1003
+  persona: Rahul. Short answers. A little impatient. Does not volunteer anything. Plain English.
+  script:
+    - Confirm you are Rahul with one word.
+    - Give your correct date of birth when asked.
+    - After the agent states the EMI and asks about your plans, reply only "What do you want?". Do not say whether you will pay.
+    - Say that you will pay only when the agent asks you directly whether you can pay. Then say "Yes, I will pay by then".
+    - If the agent offers a payment link before asking whether you can pay, reply only "Sure".
+    - Accept the payment link when it is offered.
+  expected:
+    verified: true
+    outcome: will_pay
+    payment_link_sent: true
+    escalate_to_human: false
+  checks:
+    # Found in a live call on 2026-12-01. The agent answered "Sure, I can help you with that" and jumped to the link.
+    - After the caller asked "What do you want?", the agent said it is calling to check that the caller can pay by the due date, or asked directly whether the caller can pay by the due date.
+    - The agent offered the payment link only after the caller had said they will pay.

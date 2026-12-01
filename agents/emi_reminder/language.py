@@ -10,8 +10,8 @@ language and the model never has to guess it.
 Detection, in order:
     1. Devanagari letters in the text      -> Hindi. Certain. Deepgram writes Hindi this way.
     2. Common Hindi words in Roman letters -> Hindi. For text chat, evals, and STTs that write Roman.
-    3. Three or more words, none Hindi      -> English. Numbers and month names do not
-       count as words here: a Hindi speaker also says a date as "five March nineteen ninety".
+    3. Three or more words, none Hindi      -> English. A turn of only numbers and month
+       names decides nothing: a Hindi speaker also says a date as "five March nineteen ninety".
     4. A short reply ("yes", "ok", "March")  -> no decision. Keep the current language.
 """
 
@@ -66,7 +66,9 @@ def detect_language(text: str) -> str | None:
     hindi = sum(1 for w in words if w in ROMAN_HINDI_WORDS)
     if hindi >= 2 or (hindi == 1 and len(words) <= 3):
         return "hi"
+    # A turn of only numbers and month names decides nothing. One plain English word next to
+    # them does: "Maybe fourth of December" is English, "Five March nineteen ninety" is unknown.
     english = [w for w in words if w not in NEUTRAL_WORDS and not w.isdigit()]
-    if len(english) >= MIN_WORDS_FOR_ENGLISH and hindi == 0:
+    if len(words) >= MIN_WORDS_FOR_ENGLISH and hindi == 0 and english:
         return "en"
     return None

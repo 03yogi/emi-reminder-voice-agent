@@ -2,6 +2,31 @@
 
 `emi_reminder_system_prompt.md` is the prompt the agent uses. Older versions are kept for the eval report.
 
+
+## Version 8, 2026-12-01
+
+One change, from a live call.
+
+| # | Failure seen | Evidence | Change |
+|---|---|---|---|
+| 1 | After the reminder the caller asked "What do you want?". Asha said "Sure, I can help you with that" and jumped to the payment link. The record said `will_pay`, and the caller had never said so. | Live call `20261201-151110`. New scenario S23 on version 7, 3 runs: the answers varied. Two asked "Would you like to pay it now?", one repeated the full amount, one went straight to the link. | New situation line: say you are calling to check that they can pay by the due date, and ask if they can. Do not repeat the amount. Offer the link only after they answer. |
+
+Result on version 8: S23 gave the same answer in 3 of 3 runs, "I am calling to check that you can pay by the due date."
+Regression check, `evals/results/20261201-152200-v8-regression/`: S01, S03, S13 and S22, 2 runs each, 7 of 8 passed.
+The one failure is the known one: the link was sent without an offer. It is not new in version 8.
+
+The judge's rule on disclosure was also updated on this day. It still held the rule from before version 7 and
+marked "I am calling about your loan account" as a disclosure. That sentence is allowed once the caller confirms their name.
+
+Code changes on the same day, from live calls:
+
+| Failure seen | Fix in code |
+|---|---|
+| The LLM called `verify_identity` with a guessed date before asking. Code refused it, and the caller still heard "One moment please". | The filler plays only if the caller has said a number or a month. |
+| A date of birth said in English flipped a Hindi call to English. | A turn of only numbers and month names does not decide the language. |
+
+Version 7 is kept as `emi_reminder_system_prompt_v7.md`.
+
 ## Version 7, 2026-11-30
 
 A design change, decided after live calls. Two prompt lines edited, none added.

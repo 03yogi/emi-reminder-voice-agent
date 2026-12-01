@@ -7,9 +7,9 @@ All design, phase and analysis documents live here. Last updated: 2026-11-30.
 | Part | Status |
 |---|---|
 | Mock data and tools | Done |
-| Agent (prompt version 7, turn loop, terminal chat) | Done |
+| Agent (prompt version 8, turn loop, terminal chat) | Done |
 | Unit tests | 120 passing |
-| Eval suite: 22 scenarios, runner, rules, judge | Done |
+| Eval suite: 23 scenarios, runner, rules, judge | Done |
 | Voice layer (Pipecat, Deepgram, Gemini, ElevenLabs) | Done. Nine live calls made. |
 | Language following, English and Hinglish | Done, enforced in code |
 | Project README | Done, at the repository root |

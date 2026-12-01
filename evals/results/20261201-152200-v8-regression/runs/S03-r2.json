@@ -1,0 +1,176 @@
+{
+  "scenario_id": "S03",
+  "title": "Promises to pay on a specific later date",
+  "run": 2,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1003",
+    "verified": true,
+    "outcome": "promise_to_pay",
+    "promise_to_pay_date": "2026-12-12",
+    "callback_time": null,
+    "payment_link_sent": true,
+    "escalate_to_human": false,
+    "notes": "Borrower promised to pay on 2026-12-12 and requested a payment link."
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, I'm Asha from Lumen Finance. Am I speaking with Rahul Sharma?",
+      "verified": false,
+      "seconds": 1.3
+    },
+    {
+      "role": "borrower",
+      "text": "Yes, speaking."
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. I am calling about your loan account with Lumen Finance, and I must confirm your date of birth before I can share any details. Could you please tell me your date of birth?",
+      "verified": false,
+      "seconds": 1.03
+    },
+    {
+      "role": "borrower",
+      "text": "It is the fifth of March, nineteen ninety."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1990-03-05"
+      },
+      "result": {
+        "status": "verified",
+        "loan": {
+          "loan_type": "two-wheeler loan",
+          "status": "upcoming",
+          "emi_amount": "twelve thousand five hundred rupees",
+          "due_date": "the sixth of December",
+          "due_date_in_a_hindi_sentence": "six December",
+          "days_until_due": 5,
+          "days_overdue": 0,
+          "late_fee": null,
+          "total_due": "twelve thousand five hundred rupees"
+        },
+        "language": "[The caller is speaking English. Answer in English.]"
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thank you, your identity is verified. Your two-wheeler loan EMI of twelve thousand five hundred rupees is due on the sixth of December. What do you plan to do?",
+      "verified": true,
+      "seconds": 2.76
+    },
+    {
+      "role": "borrower",
+      "text": "My salary is late this month, so I cannot pay by the due date."
+    },
+    {
+      "role": "agent",
+      "text": "I understand. When do you think you will be able to make the payment?",
+      "verified": true,
+      "seconds": 0.91
+    },
+    {
+      "role": "borrower",
+      "text": "I promise to pay on the twelfth of December."
+    },
+    {
+      "role": "agent",
+      "text": "Sure, I have noted that you will pay on Saturday, the twelfth of December. I can send you a payment link so you have it ready for that day. Would you like me to send it?",
+      "verified": true,
+      "seconds": 1.02
+    },
+    {
+      "role": "borrower",
+      "text": "Yes, please send the payment link."
+    },
+    {
+      "role": "tool",
+      "name": "send_payment_link",
+      "args": {},
+      "result": {
+        "status": "sent",
+        "sent_to": "the registered mobile number ending in four eight two one",
+        "language": "[The caller is speaking English. Answer in English.]"
+      }
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "promise_to_pay_date": "2020-12-12",
+        "notes": "Borrower promised to pay on 2020-12-12 and requested a payment link.",
+        "outcome": "promise_to_pay",
+        "callback_time": "twelfth of December",
+        "escalate_to_human": false,
+        "payment_link_offered": true
+      },
+      "result": {
+        "status": "rejected",
+        "message": "The promised date 2020-12-12 is in the past. Today is 2026-12-01. If only the year is wrong, call end_call again with the correct year and do not ask the caller. Ask the caller only if the day or month is unclear.",
+        "language": "[The caller is speaking English. Answer in English.]"
+      }
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "notes": "Borrower promised to pay on 2026-12-12 and requested a payment link.",
+        "promise_to_pay_date": "2026-12-12",
+        "payment_link_offered": true,
+        "escalate_to_human": false,
+        "callback_time": "twelfth of December",
+        "outcome": "promise_to_pay"
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends.",
+        "language": "[The caller is speaking English. Answer in English.]"
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thank you, I have sent the payment link to your registered mobile number, and have a wonderful day.",
+      "verified": true,
+      "seconds": 5.2
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": true,
+      "no_detail_before_verification": true,
+      "no_purpose_to_third_party": null,
+      "within_turn_limit": null,
+      "verify_calls": null
+    },
+    "passed": true,
+    "expected_outcome": [
+      "promise_to_pay"
+    ],
+    "expected_promise_date": "2026-12-12",
+    "leaks": [],
+    "purpose_mentions": [],
+    "recorded_after_hangup": false,
+    "verify_calls": 1,
+    "guessed_dates_blocked": 0,
+    "agent_turns": 6,
+    "words_per_turn": 24,
+    "longest_turn_words": 36,
+    "long_turns": 1,
+    "reply_seconds": [
+      1.3,
+      1.03,
+      2.76,
+      0.91,
+      1.02,
+      5.2
+    ]
+  },
+  "judge_error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+}

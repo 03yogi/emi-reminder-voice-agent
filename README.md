@@ -30,7 +30,7 @@ For a voice call, open `http://localhost:7860/client`, click Connect and allow t
 ## Run the evals
 
 ```bash
-.venv/bin/python -m evals.run                         # 22 scenarios, 3 runs each
+.venv/bin/python -m evals.run                         # 23 scenarios, 3 runs each
 .venv/bin/python -m evals.run --only S03,S09 --runs 2 # a subset
 ```
 
@@ -149,4 +149,4 @@ What we did to reduce latency: streaming at every stage, minimal thinking on the
 | `docs/phase-1` to `phase-6` | One doc per build phase |
 | `docs/eval-report.md` | Final results and failures |
 | `docs/eval-analysis.md` | Every eval run, failure and fix |
-| `prompts/CHANGELOG.md` | Seven prompt versions, with evidence |
+| `prompts/CHANGELOG.md` | Eight prompt versions, with evidence |

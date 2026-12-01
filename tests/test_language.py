@@ -19,7 +19,7 @@ class TestDetectLanguage(unittest.TestCase):
             self.assertEqual(detect_language(text), "hi", text)
 
     def test_english_is_english(self):
-        for text in ["Why do you need it?", "I will pay tomorrow.", "It is the fifth of March"]:
+        for text in ["Why do you need it?", "I will pay tomorrow.", "It is the fifth of March", "Maybe fourth of December."]:
             self.assertEqual(detect_language(text), "en", text)
 
     def test_one_short_word_gives_no_decision(self):
@@ -28,7 +28,7 @@ class TestDetectLanguage(unittest.TestCase):
 
     def test_a_bare_date_gives_no_decision(self):
         """A Hindi speaker also says a date in English numbers. Seen in a live call on 2026-12-01."""
-        for text in ["Fifth March nineteen ninety", "March nineteen ninety.", "It's five March 1990", "5th March"]:
+        for text in ["Fifth March nineteen ninety", "March nineteen ninety.", "five March 1990", "5th March"]:
             self.assertIsNone(detect_language(text), text)
 
     def test_hinglish_with_english_nouns_is_hindi(self):
