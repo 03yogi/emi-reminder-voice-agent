@@ -31,6 +31,9 @@ class TranscriptLatencyObserver(BaseObserver):
         self._vad_stopped = False               # Pipecat's observer covers this turn
         self._transcript_at: float | None = None
         self.last_language: str | None = None    # the language tag the STT put on its last transcript
+        # Final transcripts not yet claimed by a caller turn. See take_unclaimed_text().
+        self._unclaimed: list[tuple[float, str]] = []
+        self._seen_ids: set[int] = set()
         self._register_event_handler("on_transcript_latency")
 
     async def on_push_frame(self, data: FramePushed):
@@ -45,8 +48,31 @@ class TranscriptLatencyObserver(BaseObserver):
         elif isinstance(frame, TranscriptionFrame):
             self._transcript_at = time.time()   # a later final transcript replaces an earlier one
             self.last_language = str(frame.language) if frame.language else None
+            if frame.id not in self._seen_ids:    # the same frame is pushed once per pipeline step
+                self._seen_ids.add(frame.id)
+                if frame.text and frame.text.strip():
+                    self._unclaimed.append((time.time(), frame.text.strip()))
         elif isinstance(frame, BotStartedSpeakingFrame):
             if not self._vad_stopped and self._transcript_at is not None:
                 await self._call_event_handler("on_transcript_latency", time.time() - self._transcript_at)
             self._vad_stopped = False
             self._transcript_at = None
+
+    # ---- words the turn-taking lost ------------------------------------------
+    # Seen in live calls on 2026-12-01. With barge-in set to "needs one recognised word", a short
+    # answer can be transcribed in full just before the turn officially starts. Pipecat then closes
+    # the turn five seconds later with no text, and the caller's words are gone. The call log showed
+    # "[sound, no words recognised]" and up to 17 seconds of dead air.
+    # This observer sees every final transcript, so the call can ask for the words a turn missed.
+
+    def claim_text(self) -> None:
+        """A caller turn ended with its words. Nothing is waiting any more."""
+        self._unclaimed.clear()
+
+    def take_unclaimed_text(self, max_age_seconds: float = 10.0) -> str:
+        """Words the STT confirmed that no caller turn carried. Empty if there are none."""
+        now = time.time()
+        text = " ".join(t for at, t in self._unclaimed if now - at <= max_age_seconds)
+        self._unclaimed.clear()
+        return text
+

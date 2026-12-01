@@ -60,5 +60,35 @@ class TranscriptLatencyTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len(self.seen), 1)
 
 
+class UnclaimedTextTest(unittest.IsolatedAsyncioTestCase):
+    """Words the STT confirmed, which a caller turn then failed to carry. Seen live on 2026-12-01."""
+
+    async def asyncSetUp(self):
+        self.observer = TranscriptLatencyObserver()
+
+    async def feed(self, *frames):
+        for frame in frames:
+            await self.observer.on_push_frame(pushed(frame))
+
+    async def test_words_of_an_empty_turn_can_be_taken_once(self):
+        await self.feed(TranscriptionFrame("Maybe next week.", "caller", "now"))
+        self.assertEqual(self.observer.take_unclaimed_text(), "Maybe next week.")
+        self.assertEqual(self.observer.take_unclaimed_text(), "")
+
+    async def test_a_normal_turn_claims_its_words(self):
+        await self.feed(TranscriptionFrame("I will pay on Friday.", "caller", "now"))
+        self.observer.claim_text()
+        self.assertEqual(self.observer.take_unclaimed_text(), "")
+
+    async def test_the_same_frame_seen_at_each_pipeline_step_counts_once(self):
+        frame = TranscriptionFrame("Yes.", "caller", "now")
+        await self.feed(frame, frame, frame)
+        self.assertEqual(self.observer.take_unclaimed_text(), "Yes.")
+
+    async def test_old_words_are_not_brought_back(self):
+        await self.feed(TranscriptionFrame("Hello?", "caller", "now"))
+        self.assertEqual(self.observer.take_unclaimed_text(max_age_seconds=-1), "")
+
+
 if __name__ == "__main__":
     unittest.main()

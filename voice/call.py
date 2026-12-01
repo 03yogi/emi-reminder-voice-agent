@@ -224,14 +224,29 @@ async def run_call(transport, runner_args) -> None:
 
     @user_aggregator.event_handler("on_user_turn_stopped")
     async def on_user_turn_stopped(aggregator, strategy, message):
-        # No words means the VAD heard a sound that the STT could not turn into text.
-        session.heard(_text_of(message))    # code keeps the caller's real words, to check the date quote
-        text = _text_of(message) or "[sound, no words recognised]"
-        log.transcript.append({
-            "role": "borrower", "text": text, "at": at(),
+        text = _text_of(message)
+        rescued = ""
+        if text:
+            short_turn_latency.claim_text()
+        else:
+            # The turn closed with no words. If the STT did confirm words that the turn missed,
+            # hand them to the LLM now, so the caller is not left in silence.
+            rescued = short_turn_latency.take_unclaimed_text()
+        session.heard(text or rescued)      # code keeps the caller's real words, to check the date quote
+        entry = {
+            # No words at all means the VAD heard a sound that the STT could not turn into text.
+            "role": "borrower", "text": text or rescued or "[sound, no words recognised]", "at": at(),
             "language": session.language,                       # what our code decided
             "stt_language": short_turn_latency.last_language,   # what the STT vendor reported
-        })
+        }
+        if rescued:
+            entry["rescued"] = True
+        log.transcript.append(entry)
+        if rescued and not session.ended and not state["closing"]:
+            logger.info(f"Caller words rescued after an empty turn: {rescued!r}")
+            await worker.queue_frames([
+                LLMMessagesAppendFrame(messages=[{"role": "user", "content": rescued}], run_llm=True)
+            ])
 
     @assistant_aggregator.event_handler("on_assistant_turn_stopped")
     async def on_assistant_turn_stopped(aggregator, message):

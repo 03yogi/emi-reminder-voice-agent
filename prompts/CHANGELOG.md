@@ -14,6 +14,8 @@ Style only. No rule changed.
 | 1 | The call sounded robotic: no contractions, one 25-word sentence after the name, the same question asked twice, no reaction to what the caller said. | Live call `20261201-163514`, and the caller's own feedback. | "How you speak" gained five lines: sound like a person, use contractions, begin with a natural reaction, use the first name once, never repeat a question in the same words. Step 2 is now two short sentences. |
 | 2 | With the new style, the agent dropped its name from the greeting in 2 of 5 test runs. | `evals/results/20261201-163751-v10-candidate-natural-style/` | Step 1 now gives the words: say "I'm Asha from Lumen Finance". |
 
+| 3 | In the first live call on version 10 the agent said "I just need to check your date of birth first" and asked nothing. The caller waited in silence. | Live call `20261201-164357` | Step 2 now says: end with a question that asks for their date of birth. |
+
 Tested before saving, with the candidate file: S03, S05, S09, S19 and S23, one run each. 5 of 5 passed the rules.
 The judge was out of quota, so no tone score. Small sample.
 
