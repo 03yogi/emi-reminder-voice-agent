@@ -15,6 +15,8 @@ What it has:
 
 Any reader should treat the version 7 and 8 numbers as partial.
 
+The shipped prompt is version 10. Versions 9 and 10 changed one instruction in step 2 and the speaking style. They have no full eval run. Version 10 was checked on 5 scenarios, one run each, with rules only: 5 of 5 passed. It was also checked by ear in live calls. The numbers in this report were not re-measured on it.
+
 ## How the evals work
 
 | Part | Detail |
