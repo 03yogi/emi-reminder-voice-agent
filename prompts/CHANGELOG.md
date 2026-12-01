@@ -3,6 +3,22 @@
 `emi_reminder_system_prompt.md` is the prompt the agent uses. Older versions are kept for the eval report.
 
 
+
+## Version 9, 2026-12-01
+
+One change, from live calls.
+
+| # | Failure seen | Evidence | Change |
+|---|---|---|---|
+| 1 | Right after the caller said "Yes", the agent called `verify_identity` with an invented date and never asked for the date of birth. Code refused the guess. The call lost one LLM round, and in one call 10.7 seconds passed before Asha spoke. | Live calls `20261201-092246`, `-155857`, `-160305`. | Step 2 ended with "Then call verify_identity", which reads as "call it now". It now says: ask for their date of birth, then stop and wait for the answer. |
+
+Not proven. The guess did not appear in text mode: 0 of 10 trials on version 8 and 0 of 10 on version 9.
+It shows only in voice calls, so the check is the next live calls.
+
+Code change on the same day: `MAX_VERIFY_ATTEMPTS` went from 2 to 4.
+
+Version 8 is kept as `emi_reminder_system_prompt_v8.md`.
+
 ## Version 8, 2026-12-01
 
 One change, from a live call.
