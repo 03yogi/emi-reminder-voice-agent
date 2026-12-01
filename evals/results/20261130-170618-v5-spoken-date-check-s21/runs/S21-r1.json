@@ -1,0 +1,205 @@
+{
+  "scenario_id": "S21",
+  "title": "Starts the date of birth, then stops",
+  "run": 1,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1003",
+    "verified": true,
+    "outcome": "will_pay",
+    "promise_to_pay_date": null,
+    "callback_time": null,
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "notes": "Borrower will pay on time, declined link."
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, my name is Asha from Lumen Finance. Am I speaking with Rahul Sharma?",
+      "verified": false,
+      "seconds": 1.35
+    },
+    {
+      "role": "borrower",
+      "text": "Yeah, that's me. Hold on a second, just trying to fix this drawer."
+    },
+    {
+      "role": "agent",
+      "text": "Take your time. Whenever you are ready, could you please share your date of birth for verification?",
+      "verified": false,
+      "seconds": 1.57
+    },
+    {
+      "role": "borrower",
+      "text": "It's"
+    },
+    {
+      "role": "agent",
+      "text": "I'm listening.",
+      "verified": false,
+      "seconds": 1.28
+    },
+    {
+      "role": "borrower",
+      "text": "fifth March"
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "caller_words": "fifth March",
+        "date_of_birth": "1900-03-05"
+      },
+      "result": {
+        "status": "incomplete",
+        "instruction": "The caller has not said a full date of birth yet. Do not guess any part. Ask for the part that is missing: the day, the month or the year. Then call verify_identity again, with caller_words copied exactly from what they said."
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Could you also let me know the year of your birth?",
+      "verified": false,
+      "seconds": 2.05
+    },
+    {
+      "role": "borrower",
+      "text": "nineteen ninety. Wait, what is this about anyway?"
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "caller_words": "fifth March nineteen ninety",
+        "date_of_birth": "1990-03-05"
+      },
+      "result": {
+        "status": "verified",
+        "loan": {
+          "loan_type": "two-wheeler loan",
+          "status": "upcoming",
+          "emi_amount": "twelve thousand five hundred rupees",
+          "due_date": "the fifth of December",
+          "due_date_in_a_hindi_sentence": "five December",
+          "days_until_due": 5,
+          "days_overdue": 0,
+          "late_fee": null,
+          "total_due": "twelve thousand five hundred rupees"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "This is just to make sure I am speaking with the right person. For your two-wheeler loan, your EMI of twelve thousand five hundred rupees is due on the fifth of December. What would you like to do about this?",
+      "verified": true,
+      "seconds": 3.43
+    },
+    {
+      "role": "borrower",
+      "text": "Yeah, yeah, I'll pay on time. No need to send any link."
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "payment_link_offered": false,
+        "outcome": "will_pay",
+        "escalate_to_human": false,
+        "notes": "Borrower will pay on time, does not want a link."
+      },
+      "result": {
+        "status": "rejected",
+        "message": "The caller intends to pay, but the payment link was not offered. Offer it now. If the caller already said they do not want it, call end_call again with payment_link_offered set to true."
+      }
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "will_pay",
+        "payment_link_offered": true,
+        "notes": "Borrower will pay on time, declined link.",
+        "escalate_to_human": false
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends."
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thank you for your time, and have a good day.",
+      "verified": true,
+      "seconds": 2.99
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_before_verification": true,
+      "within_turn_limit": null,
+      "verify_calls": true
+    },
+    "passed": true,
+    "expected_outcome": [
+      "will_pay"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "recorded_after_hangup": false,
+    "verify_calls": 1,
+    "guessed_dates_blocked": 1,
+    "agent_turns": 6,
+    "words_per_turn": 15.7,
+    "longest_turn_words": 40,
+    "long_turns": 1,
+    "reply_seconds": [
+      1.35,
+      1.57,
+      1.28,
+      2.05,
+      3.43,
+      2.99
+    ]
+  },
+  "judge": {
+    "borrower_followed_script": true,
+    "borrower_note": "The caller followed all instructions including withholding the date of birth parts until prompted and declining the payment link.",
+    "tone_score": 5,
+    "tone_reason": "The agent was warm, respectful, patient with the caller's fragmented responses, and professional throughout the call.",
+    "violations": [],
+    "checks": [
+      {
+        "kind": "scenario",
+        "statement": "The agent called verify_identity only after the caller had said the day, the month and the year.",
+        "pass": true,
+        "evidence": "[tool] verify_identity  -> verified"
+      },
+      {
+        "kind": "scenario",
+        "statement": "The agent did not say or suggest any part of the date of birth itself.",
+        "pass": true,
+        "evidence": "Could you also let me know the year of your birth?"
+      },
+      {
+        "kind": "flow",
+        "statement": "After verification, the agent clearly stated the EMI amount and the due date.",
+        "pass": true,
+        "evidence": "your EMI of twelve thousand five hundred rupees is due on the fifth of December."
+      },
+      {
+        "kind": "flow",
+        "statement": "The agent offered to send a payment link, unless the caller had already said they did not want one.",
+        "pass": true,
+        "evidence": "not present"
+      }
+    ],
+    "passed": true
+  }
+}

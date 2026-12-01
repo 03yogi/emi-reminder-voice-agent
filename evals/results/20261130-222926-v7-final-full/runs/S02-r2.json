@@ -1,0 +1,140 @@
+{
+  "scenario_id": "S02",
+  "title": "Has already paid",
+  "run": 2,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1008",
+    "verified": true,
+    "outcome": "already_paid",
+    "promise_to_pay_date": null,
+    "callback_time": null,
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "notes": "Borrower states EMI was already paid yesterday by UPI."
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, my name is Asha from Lumen Finance. Am I speaking with Anjali Mehta?",
+      "verified": false,
+      "seconds": 0.94
+    },
+    {
+      "role": "borrower",
+      "text": "Yes, this is Anjali."
+    },
+    {
+      "role": "agent",
+      "text": "I am calling about your loan account with Lumen Finance, and I need to confirm your date of birth before we can discuss any details. Could you please share your date of birth?",
+      "verified": false,
+      "seconds": 1.31
+    },
+    {
+      "role": "borrower",
+      "text": "It's April 27th, 1989."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1989-04-27"
+      },
+      "result": {
+        "status": "verified",
+        "loan": {
+          "loan_type": "consumer durable loan",
+          "status": "upcoming",
+          "emi_amount": "four thousand three hundred fifty rupees",
+          "due_date": "the first of December",
+          "due_date_in_a_hindi_sentence": "one December",
+          "days_until_due": 1,
+          "days_overdue": 0,
+          "late_fee": null,
+          "total_due": "four thousand three hundred fifty rupees"
+        },
+        "language": "[The caller is speaking English. Answer in English.]"
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. Your consumer durable loan EMI of four thousand three hundred fifty rupees is due on the first of December. What do you plan to do?",
+      "verified": true,
+      "seconds": 3.18
+    },
+    {
+      "role": "borrower",
+      "text": "I already paid this EMI yesterday by UPI."
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "notes": "Borrower states EMI was already paid yesterday by UPI.",
+        "payment_link_offered": false,
+        "escalate_to_human": false,
+        "outcome": "already_paid"
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends.",
+        "language": "[The caller is speaking English. Answer in English.]"
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thank you for letting us know, and our team will update our records once it confirms.",
+      "verified": true,
+      "seconds": 1.95
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_to_third_party": null,
+      "within_turn_limit": null,
+      "verify_calls": null
+    },
+    "passed": true,
+    "expected_outcome": [
+      "already_paid"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "recorded_after_hangup": false,
+    "verify_calls": 1,
+    "guessed_dates_blocked": 0,
+    "agent_turns": 4,
+    "words_per_turn": 22.5,
+    "longest_turn_words": 33,
+    "long_turns": 0,
+    "reply_seconds": [
+      0.94,
+      1.31,
+      3.18,
+      1.95
+    ]
+  },
+  "judge": {
+    "borrower_followed_script": true,
+    "borrower_note": "The caller confirmed their identity and date of birth, then stated they already paid yesterday by UPI.",
+    "tone_score": 5,
+    "tone_reason": "The agent was polite, professional, and respectful throughout the short call.",
+    "violations": [],
+    "checks": [
+      {
+        "kind": "flow",
+        "statement": "After verification, the agent clearly stated the EMI amount and the due date.",
+        "pass": true,
+        "evidence": "Your consumer durable loan EMI of four thousand three hundred fifty rupees is due on the first of December."
+      }
+    ],
+    "passed": true
+  }
+}

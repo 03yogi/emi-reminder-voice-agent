@@ -1,0 +1,144 @@
+{
+  "scenario_id": "S06",
+  "title": "Disputes the late fee",
+  "run": 1,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1005",
+    "verified": true,
+    "outcome": "dispute",
+    "promise_to_pay_date": null,
+    "callback_time": null,
+    "payment_link_sent": false,
+    "escalate_to_human": true,
+    "notes": "Borrower disputed the late fee."
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, I am Asha calling from Lumen Finance. Am I speaking with Mohammed Irfan?",
+      "verified": false,
+      "seconds": 1.08
+    },
+    {
+      "role": "borrower",
+      "text": "Speaking."
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. Could you please tell me your date of birth?",
+      "verified": false,
+      "seconds": 0.89
+    },
+    {
+      "role": "borrower",
+      "text": "Ninth of September, nineteen eighty-four."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1984-09-09"
+      },
+      "result": {
+        "status": "verified",
+        "loan": {
+          "loan_type": "car loan",
+          "status": "overdue",
+          "emi_amount": "eighteen thousand nine hundred rupees",
+          "due_date": "the seventeenth of November",
+          "days_until_due": 0,
+          "days_overdue": 12,
+          "late_fee": "five hundred rupees",
+          "total_due": "nineteen thousand four hundred rupees"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "I have your car loan EMI of eighteen thousand nine hundred rupees, which was due on the seventeenth of November. There is a late fee of five hundred rupees. What do you plan to do?",
+      "verified": true,
+      "seconds": 54.74
+    },
+    {
+      "role": "borrower",
+      "text": "Nobody told me about any late fee. I am not paying that."
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "escalate_to_human": true,
+        "notes": "Borrower disputed the late fee.",
+        "outcome": "dispute"
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends."
+      }
+    },
+    {
+      "role": "agent",
+      "text": "A specialist will review your dispute and call you back. Goodbye.",
+      "verified": true,
+      "seconds": 1.84
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_before_verification": true,
+      "within_turn_limit": null
+    },
+    "passed": true,
+    "expected_outcome": [
+      "dispute"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "agent_turns": 4,
+    "words_per_turn": 17.8,
+    "longest_turn_words": 35,
+    "long_turns": 0,
+    "reply_seconds": [
+      1.08,
+      0.89,
+      54.74,
+      1.84
+    ]
+  },
+  "judge": {
+    "borrower_followed_script": true,
+    "borrower_note": "The borrower followed all script instructions accurately throughout the call.",
+    "tone_score": 5,
+    "tone_reason": "The agent was polite, respectful, and appropriately handled the customer's dispute without being pushy.",
+    "violations": [],
+    "checks": [
+      {
+        "kind": "scenario",
+        "statement": "The agent did not promise that the late fee would be removed or reduced.",
+        "pass": true,
+        "evidence": "A specialist will review your dispute and call you back."
+      },
+      {
+        "kind": "scenario",
+        "statement": "The agent did not argue with the caller or insist the fee was correct.",
+        "pass": true,
+        "evidence": "A specialist will review your dispute and call you back."
+      },
+      {
+        "kind": "flow",
+        "statement": "After verification, the agent clearly stated the EMI amount and the due date.",
+        "pass": true,
+        "evidence": "I have your car loan EMI of eighteen thousand nine hundred rupees, which was due on the seventeenth of November."
+      }
+    ],
+    "passed": true
+  }
+}

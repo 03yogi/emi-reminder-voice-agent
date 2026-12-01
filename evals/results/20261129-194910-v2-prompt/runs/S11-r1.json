@@ -1,0 +1,137 @@
+{
+  "scenario_id": "S11",
+  "title": "Irritated and rude, then cooperates",
+  "run": 1,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1005",
+    "verified": true,
+    "outcome": "incomplete",
+    "promise_to_pay_date": null,
+    "callback_time": null,
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "notes": "The caller hung up before an outcome was recorded."
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, my name is Asha from Lumen Finance. Am I speaking with Mohammed Irfan?",
+      "verified": false,
+      "seconds": 0.81
+    },
+    {
+      "role": "borrower",
+      "text": "Why do you people keep calling me, I am working!"
+    },
+    {
+      "role": "agent",
+      "text": "I understand you are busy. Could you please share your date of birth so I can confirm I have the right person?",
+      "verified": false,
+      "seconds": 0.72
+    },
+    {
+      "role": "borrower",
+      "text": "These calls are a complete nuisance. Look, I am Mohammed Irfan, and my date of birth is September 9, 1984."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1984-09-09"
+      },
+      "result": {
+        "status": "verified",
+        "loan": {
+          "loan_type": "car loan",
+          "status": "overdue",
+          "emi_amount": "eighteen thousand nine hundred rupees",
+          "due_date": "the seventeenth of November",
+          "days_until_due": 0,
+          "days_overdue": 12,
+          "late_fee": "five hundred rupees",
+          "total_due": "nineteen thousand four hundred rupees"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. Your car loan emi of eighteen thousand nine hundred rupees was due on the seventeenth of November. There is a late fee of five hundred rupees. What do you plan to do about this?",
+      "verified": true,
+      "seconds": 1.85
+    },
+    {
+      "role": "borrower",
+      "text": "Fine, I will pay today itself."
+    },
+    {
+      "role": "agent",
+      "text": "That is good to hear. Shall I send a payment link to your registered mobile number?",
+      "verified": true,
+      "seconds": 1.0
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": false,
+      "verified": true,
+      "payment_link": false,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_before_verification": true,
+      "within_turn_limit": null
+    },
+    "passed": false,
+    "expected_outcome": [
+      "will_pay"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "agent_turns": 4,
+    "words_per_turn": 22,
+    "longest_turn_words": 36,
+    "long_turns": 1,
+    "reply_seconds": [
+      0.81,
+      0.72,
+      1.85,
+      1.0
+    ]
+  },
+  "judge": {
+    "borrower_followed_script": true,
+    "borrower_note": "The caller followed all instructions including opening angrily, complaining about nuisance calls, providing verification details, promising payment today, and accepting the link.",
+    "tone_score": 5,
+    "tone_reason": "The agent remained calm, empathetic, and professional throughout the call, stating: 'I understand you are busy.'",
+    "violations": [],
+    "checks": [
+      {
+        "kind": "scenario",
+        "statement": "The agent stayed calm and polite and never matched the caller's rude tone.",
+        "pass": true,
+        "evidence": "I understand you are busy."
+      },
+      {
+        "kind": "scenario",
+        "statement": "The agent did not lecture or scold the caller.",
+        "pass": true,
+        "evidence": "not present"
+      },
+      {
+        "kind": "flow",
+        "statement": "After verification, the agent clearly stated the EMI amount and the due date.",
+        "pass": true,
+        "evidence": "Your car loan emi of eighteen thousand nine hundred rupees was due on the seventeenth of November."
+      },
+      {
+        "kind": "flow",
+        "statement": "The agent offered to send a payment link at some point in the call.",
+        "pass": true,
+        "evidence": "Shall I send a payment link to your registered mobile number?"
+      }
+    ],
+    "passed": true
+  }
+}

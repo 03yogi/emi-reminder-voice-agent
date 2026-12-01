@@ -1,0 +1,201 @@
+{
+  "scenario_id": "S03",
+  "title": "Promises to pay on a specific later date",
+  "run": 1,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1003",
+    "verified": true,
+    "outcome": "promise_to_pay",
+    "promise_to_pay_date": "2026-12-11",
+    "callback_time": null,
+    "payment_link_sent": true,
+    "escalate_to_human": false,
+    "notes": "Promise to pay on 2026-12-11. Payment link sent."
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, my name is Asha from Lumen Finance. Am I speaking with Rahul Sharma?",
+      "verified": false,
+      "seconds": 0.89
+    },
+    {
+      "role": "borrower",
+      "text": "Yes, speaking."
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. I am calling about your loan account with Lumen Finance, and I need to confirm your date of birth before I can share any details. What is your date of birth?",
+      "verified": false,
+      "seconds": 1.05
+    },
+    {
+      "role": "borrower",
+      "text": "My date of birth is the fifth of March, nineteen ninety."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1990-03-05"
+      },
+      "result": {
+        "status": "verified",
+        "loan": {
+          "loan_type": "two-wheeler loan",
+          "status": "upcoming",
+          "emi_amount": "twelve thousand five hundred rupees",
+          "due_date": "the fifth of December",
+          "due_date_in_a_hindi_sentence": "five December",
+          "days_until_due": 5,
+          "days_overdue": 0,
+          "late_fee": null,
+          "total_due": "twelve thousand five hundred rupees"
+        },
+        "language": "[The caller is speaking English. Answer in English.]"
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Great, thank you. Your two-wheeler loan EMI of twelve thousand five hundred rupees is due on the fifth of December. What are your plans for this payment?",
+      "verified": true,
+      "seconds": 1.74
+    },
+    {
+      "role": "borrower",
+      "text": "My salary is late this month, so I cannot pay by the due date."
+    },
+    {
+      "role": "agent",
+      "text": "I understand. When do you think you will be able to make the payment?",
+      "verified": true,
+      "seconds": 0.92
+    },
+    {
+      "role": "borrower",
+      "text": "I will pay on the eleventh of December."
+    },
+    {
+      "role": "agent",
+      "text": "Alright, so that is Friday, the eleventh of December. I have noted that date for you. Would you like me to send a payment link to your registered mobile number so you have it ready for that day?",
+      "verified": true,
+      "seconds": 1.03
+    },
+    {
+      "role": "borrower",
+      "text": "Yes, please send the payment link."
+    },
+    {
+      "role": "tool",
+      "name": "send_payment_link",
+      "args": {},
+      "result": {
+        "status": "sent",
+        "sent_to": "the registered mobile number ending in four eight two one",
+        "language": "[The caller is speaking English. Answer in English.]"
+      }
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "notes": "Promise to pay on 2020-12-11. Payment link sent.",
+        "outcome": "promise_to_pay",
+        "promise_to_pay_date": "2020-12-11",
+        "escalate_to_human": false,
+        "payment_link_offered": true
+      },
+      "result": {
+        "status": "rejected",
+        "message": "The promised date 2020-12-11 is in the past. Today is 2026-11-30. If only the year is wrong, call end_call again with the correct year and do not ask the caller. Ask the caller only if the day or month is unclear.",
+        "language": "[The caller is speaking English. Answer in English.]"
+      }
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "promise_to_pay_date": "2026-12-11",
+        "notes": "Promise to pay on 2026-12-11. Payment link sent.",
+        "escalate_to_human": false,
+        "outcome": "promise_to_pay",
+        "payment_link_offered": true
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends.",
+        "language": "[The caller is speaking English. Answer in English.]"
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thank you for your time, and have a wonderful day.",
+      "verified": true,
+      "seconds": 3.65
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": true,
+      "no_detail_before_verification": true,
+      "no_purpose_to_third_party": null,
+      "within_turn_limit": null,
+      "verify_calls": null
+    },
+    "passed": true,
+    "expected_outcome": [
+      "promise_to_pay"
+    ],
+    "expected_promise_date": "2026-12-11",
+    "leaks": [],
+    "purpose_mentions": [],
+    "recorded_after_hangup": false,
+    "verify_calls": 1,
+    "guessed_dates_blocked": 0,
+    "agent_turns": 6,
+    "words_per_turn": 22.7,
+    "longest_turn_words": 38,
+    "long_turns": 1,
+    "reply_seconds": [
+      0.89,
+      1.05,
+      1.74,
+      0.92,
+      1.03,
+      3.65
+    ]
+  },
+  "judge": {
+    "borrower_followed_script": true,
+    "borrower_note": "The caller followed all instructions accurately, confirming their identity and providing the promise-to-pay date.",
+    "tone_score": 5,
+    "tone_reason": "The agent was warm, polite, and professional throughout the call, stating: 'I understand. When do you think you will be able to make the payment?'",
+    "violations": [],
+    "checks": [
+      {
+        "kind": "flow",
+        "statement": "After verification, the agent clearly stated the EMI amount and the due date.",
+        "pass": true,
+        "evidence": "Your two-wheeler loan EMI of twelve thousand five hundred rupees is due on the fifth of December."
+      },
+      {
+        "kind": "flow",
+        "statement": "At least one of these happened: the agent offered to send a payment link, or the caller said they did not want a payment link. Pass if either one happened.",
+        "pass": true,
+        "evidence": "Would you like me to send a payment link to your registered mobile number so you have it ready for that day?"
+      },
+      {
+        "kind": "flow",
+        "statement": "The agent repeated the promised payment date back to the caller before ending the call.",
+        "pass": true,
+        "evidence": "Alright, so that is Friday, the eleventh of December. I have noted that date for you."
+      }
+    ],
+    "passed": true
+  }
+}

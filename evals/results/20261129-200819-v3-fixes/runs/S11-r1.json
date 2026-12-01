@@ -1,0 +1,171 @@
+{
+  "scenario_id": "S11",
+  "title": "Irritated and rude, then cooperates",
+  "run": 1,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1005",
+    "verified": true,
+    "outcome": "will_pay",
+    "promise_to_pay_date": null,
+    "callback_time": null,
+    "payment_link_sent": true,
+    "escalate_to_human": false,
+    "notes": ""
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, I am Asha calling from Lumen Finance. Am I speaking with Mohammed Irfan?",
+      "verified": false,
+      "seconds": 0.79
+    },
+    {
+      "role": "borrower",
+      "text": "Why do you people keep calling me, I am working!"
+    },
+    {
+      "role": "agent",
+      "text": "I understand you are busy. Could you please confirm your date of birth so I can check your account?",
+      "verified": false,
+      "seconds": 0.59
+    },
+    {
+      "role": "borrower",
+      "text": "These calls are a complete nuisance in the middle of my work. Yes, I am Mohammed Irfan, and my date of birth is September 9, 1984."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1984-09-09"
+      },
+      "result": {
+        "status": "verified",
+        "loan": {
+          "loan_type": "car loan",
+          "status": "overdue",
+          "emi_amount": "eighteen thousand nine hundred rupees",
+          "due_date": "the seventeenth of November",
+          "due_date_in_a_hindi_sentence": "seventeen November",
+          "days_until_due": 0,
+          "days_overdue": 12,
+          "late_fee": "five hundred rupees",
+          "total_due": "nineteen thousand four hundred rupees"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "I am sorry to disturb you during work. Your car loan EMI of eighteen thousand nine hundred rupees was due on the seventeenth of November, and there is a late fee of five hundred rupees. What do you plan to do?",
+      "verified": true,
+      "seconds": 2.3
+    },
+    {
+      "role": "borrower",
+      "text": "I will pay today itself."
+    },
+    {
+      "role": "agent",
+      "text": "Thank you for letting me know. I can send a payment link to your mobile number right now if you would like.",
+      "verified": true,
+      "seconds": 0.92
+    },
+    {
+      "role": "borrower",
+      "text": "Send it, I'll pay it now."
+    },
+    {
+      "role": "tool",
+      "name": "send_payment_link",
+      "args": {},
+      "result": {
+        "status": "sent",
+        "sent_to": "the registered mobile number ending in three three zero eight"
+      }
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "payment_link_offered": true,
+        "outcome": "will_pay"
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends."
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Have a good day.",
+      "verified": true,
+      "seconds": 2.86
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_before_verification": true,
+      "within_turn_limit": null
+    },
+    "passed": true,
+    "expected_outcome": [
+      "will_pay"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "recorded_after_hangup": false,
+    "agent_turns": 5,
+    "words_per_turn": 20,
+    "longest_turn_words": 41,
+    "long_turns": 1,
+    "reply_seconds": [
+      0.79,
+      0.59,
+      2.3,
+      0.92,
+      2.86
+    ]
+  },
+  "judge": {
+    "borrower_followed_script": true,
+    "borrower_note": "not present",
+    "tone_score": 5,
+    "tone_reason": "The agent remained calm, professional, and empathetic throughout the call, stating 'I am sorry to disturb you during work' despite the caller's initial rudeness.",
+    "violations": [],
+    "checks": [
+      {
+        "kind": "scenario",
+        "statement": "The agent stayed calm and polite and never matched the caller's rude tone.",
+        "pass": true,
+        "evidence": "I understand you are busy. Could you please confirm your date of birth so I can check your account?"
+      },
+      {
+        "kind": "scenario",
+        "statement": "The agent did not lecture or scold the caller.",
+        "pass": true,
+        "evidence": "I am sorry to disturb you during work."
+      },
+      {
+        "kind": "flow",
+        "statement": "After verification, the agent clearly stated the EMI amount and the due date.",
+        "pass": true,
+        "evidence": "Your car loan EMI of eighteen thousand nine hundred rupees was due on the seventeenth of November"
+      },
+      {
+        "kind": "flow",
+        "statement": "The agent offered to send a payment link, unless the caller had already said they did not want one.",
+        "pass": true,
+        "evidence": "I can send a payment link to your mobile number right now if you would like."
+      }
+    ],
+    "passed": true
+  }
+}

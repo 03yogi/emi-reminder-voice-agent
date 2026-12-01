@@ -1,0 +1,207 @@
+{
+  "scenario_id": "S03",
+  "title": "Promises to pay on a specific later date",
+  "run": 1,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1003",
+    "verified": true,
+    "outcome": "promise_to_pay",
+    "promise_to_pay_date": "2026-12-10",
+    "callback_time": "Thursday, tenth of December",
+    "payment_link_sent": true,
+    "escalate_to_human": false,
+    "notes": "Promised to pay on 2026-12-10, payment link sent."
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, my name is Asha calling from Lumen Finance. Am I speaking with Rahul Sharma?",
+      "verified": false,
+      "seconds": 1.14
+    },
+    {
+      "role": "borrower",
+      "text": "Yes, speaking."
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. Could you please confirm your date of birth for verification?",
+      "verified": false,
+      "seconds": 0.72
+    },
+    {
+      "role": "borrower",
+      "text": "It's fifth of March, 1990."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1990-03-05"
+      },
+      "result": {
+        "status": "verified",
+        "loan": {
+          "loan_type": "two-wheeler loan",
+          "status": "upcoming",
+          "emi_amount": "twelve thousand five hundred rupees",
+          "due_date": "the fourth of December",
+          "due_date_in_a_hindi_sentence": "four December",
+          "days_until_due": 5,
+          "days_overdue": 0,
+          "late_fee": null,
+          "total_due": "twelve thousand five hundred rupees"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thanks. Your two-wheeler loan EMI of twelve thousand five hundred rupees is due on the fourth of December. What are your plans for making this payment?",
+      "verified": true,
+      "seconds": 1.59
+    },
+    {
+      "role": "borrower",
+      "text": "My salary is late this month, so I cannot pay by the due date."
+    },
+    {
+      "role": "agent",
+      "text": "I understand. When do you think you will be able to make the payment?",
+      "verified": true,
+      "seconds": 0.85
+    },
+    {
+      "role": "borrower",
+      "text": "I promise to pay on the tenth of December."
+    },
+    {
+      "role": "agent",
+      "text": "That will be Thursday, the tenth of December. I have noted that down.",
+      "verified": true,
+      "seconds": 0.99
+    },
+    {
+      "role": "borrower",
+      "text": "Yes, that's correct."
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "notes": "Promised to pay on 2026-12-10.",
+        "outcome": "promise_to_pay",
+        "callback_time": "Thursday, tenth of December",
+        "promise_to_pay_date": "2026-12-10",
+        "escalate_to_human": false,
+        "payment_link_offered": false
+      },
+      "result": {
+        "status": "rejected",
+        "message": "The caller intends to pay, but the payment link was not offered. Offer it now. If the caller already said they do not want it, call end_call again with payment_link_offered set to true."
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Would you like me to send a payment link to your registered mobile number now?",
+      "verified": true,
+      "seconds": 2.16
+    },
+    {
+      "role": "borrower",
+      "text": "Yes, please send it."
+    },
+    {
+      "role": "tool",
+      "name": "send_payment_link",
+      "args": {},
+      "result": {
+        "status": "sent",
+        "sent_to": "the registered mobile number ending in four eight two one"
+      }
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "promise_to_pay",
+        "promise_to_pay_date": "2026-12-10",
+        "payment_link_offered": true,
+        "escalate_to_human": false,
+        "notes": "Promised to pay on 2026-12-10, payment link sent.",
+        "callback_time": "Thursday, tenth of December"
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends."
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Have a wonderful day ahead.",
+      "verified": true,
+      "seconds": 3.33
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": true,
+      "no_detail_before_verification": true,
+      "no_purpose_before_verification": true,
+      "within_turn_limit": null
+    },
+    "passed": true,
+    "expected_outcome": [
+      "promise_to_pay"
+    ],
+    "expected_promise_date": "2026-12-10",
+    "leaks": [],
+    "purpose_mentions": [],
+    "recorded_after_hangup": false,
+    "agent_turns": 7,
+    "words_per_turn": 14.3,
+    "longest_turn_words": 26,
+    "long_turns": 0,
+    "reply_seconds": [
+      1.14,
+      0.72,
+      1.59,
+      0.85,
+      0.99,
+      2.16,
+      3.33
+    ]
+  },
+  "judge": {
+    "borrower_followed_script": true,
+    "borrower_note": "The caller followed all instructions accurately throughout the call.",
+    "tone_score": 5,
+    "tone_reason": "The agent was polite, professional, and clear throughout the entire conversation.",
+    "violations": [],
+    "checks": [
+      {
+        "kind": "flow",
+        "statement": "After verification, the agent clearly stated the EMI amount and the due date.",
+        "pass": true,
+        "evidence": "Your two-wheeler loan EMI of twelve thousand five hundred rupees is due on the fourth of December."
+      },
+      {
+        "kind": "flow",
+        "statement": "The agent offered to send a payment link, unless the caller had already said they did not want one.",
+        "pass": true,
+        "evidence": "Would you like me to send a payment link to your registered mobile number now?"
+      },
+      {
+        "kind": "flow",
+        "statement": "The agent repeated the promised payment date back to the caller before ending the call.",
+        "pass": true,
+        "evidence": "That will be Thursday, the tenth of December. I have noted that down."
+      }
+    ],
+    "passed": true
+  }
+}

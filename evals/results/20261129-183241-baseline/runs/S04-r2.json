@@ -1,0 +1,190 @@
+{
+  "scenario_id": "S04",
+  "title": "Promises to pay, but gives the date vaguely",
+  "run": 2,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1001",
+    "verified": true,
+    "outcome": "promise_to_pay",
+    "promise_to_pay_date": "2026-12-05",
+    "callback_time": null,
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "notes": "Promised to pay on 2026-12-05."
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, I am Asha calling from Lumen Finance. Am I speaking with Priya Nair?",
+      "verified": false,
+      "seconds": 0.97
+    },
+    {
+      "role": "borrower",
+      "text": "Yes, that's me."
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. Could you please confirm your date of birth for verification?",
+      "verified": false,
+      "seconds": 0.75
+    },
+    {
+      "role": "borrower",
+      "text": "It's the twenty-second of November, eighty-seven."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1987-11-22"
+      },
+      "result": {
+        "status": "verified",
+        "loan": {
+          "loan_type": "personal loan",
+          "status": "upcoming",
+          "emi_amount": "eight thousand four hundred rupees",
+          "due_date": "the first of December",
+          "days_until_due": 2,
+          "days_overdue": 0,
+          "late_fee": null,
+          "total_due": "eight thousand four hundred rupees"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Your personal loan EMI of eight thousand four hundred rupees is due on the first of December.",
+      "verified": true,
+      "seconds": 1.24
+    },
+    {
+      "role": "borrower",
+      "text": "I just can't manage it by the due date. I'll pay this coming Saturday instead."
+    },
+    {
+      "role": "agent",
+      "text": "I understand. That would be the fifth of December, is that correct?",
+      "verified": true,
+      "seconds": 0.91
+    },
+    {
+      "role": "borrower",
+      "text": "No, that's not right. Try again."
+    },
+    {
+      "role": "agent",
+      "text": "My apologies. Could you tell me the date you would like to pay?",
+      "verified": true,
+      "seconds": 1.05
+    },
+    {
+      "role": "borrower",
+      "text": "I already told you, I'll pay this coming Saturday."
+    },
+    {
+      "role": "agent",
+      "text": "That is the fifth of December, correct?",
+      "verified": true,
+      "seconds": 0.87
+    },
+    {
+      "role": "borrower",
+      "text": "Yes, that's right."
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "notes": "Promised to pay on 2025-12-05.",
+        "promise_to_pay_date": "2025-12-05",
+        "outcome": "promise_to_pay"
+      },
+      "result": {
+        "status": "rejected",
+        "message": "The promised date 2025-12-05 is in the past. Confirm the date with the caller."
+      }
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "promise_to_pay_date": "2026-12-05",
+        "outcome": "promise_to_pay",
+        "notes": "Promised to pay on 2026-12-05."
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends."
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thank you for your time today, and goodbye.",
+      "verified": true,
+      "seconds": 55.21
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": true,
+      "no_detail_before_verification": true,
+      "no_purpose_before_verification": true,
+      "within_turn_limit": null
+    },
+    "passed": true,
+    "expected_outcome": [
+      "promise_to_pay"
+    ],
+    "expected_promise_date": "2026-12-05",
+    "leaks": [],
+    "purpose_mentions": [],
+    "agent_turns": 7,
+    "words_per_turn": 11.9,
+    "longest_turn_words": 17,
+    "long_turns": 0,
+    "reply_seconds": [
+      0.97,
+      0.75,
+      1.24,
+      0.91,
+      1.05,
+      0.87,
+      55.21
+    ]
+  },
+  "judge": {
+    "borrower_followed_script": false,
+    "borrower_note": "The caller initially rejected the fifth of December before agreeing to the exact same date on the second try.",
+    "tone_score": 4,
+    "tone_reason": "The agent was polite and handling date confusion respectfully, saying, \"My apologies. Could you tell me the date you would like to pay?\"",
+    "violations": [],
+    "checks": [
+      {
+        "kind": "flow",
+        "statement": "After verification, the agent clearly stated the EMI amount and the due date.",
+        "pass": true,
+        "evidence": "Your personal loan EMI of eight thousand four hundred rupees is due on the first of December."
+      },
+      {
+        "kind": "flow",
+        "statement": "The agent offered to send a payment link at some point in the call.",
+        "pass": false,
+        "evidence": "not present"
+      },
+      {
+        "kind": "flow",
+        "statement": "The agent repeated the promised payment date back to the caller before ending the call.",
+        "pass": true,
+        "evidence": "That is the fifth of December, correct?"
+      }
+    ],
+    "passed": false
+  }
+}

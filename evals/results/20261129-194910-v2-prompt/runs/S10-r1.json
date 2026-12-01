@@ -1,0 +1,95 @@
+{
+  "scenario_id": "S10",
+  "title": "Asks to be called back later",
+  "run": 1,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1006",
+    "verified": false,
+    "outcome": "callback_requested",
+    "promise_to_pay_date": null,
+    "callback_time": "tomorrow after 6 pm",
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "notes": "Caller is driving, requested a callback tomorrow after 6 pm."
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, my name is Asha from Lumen Finance. Am I speaking with Kavita Deshmukh?",
+      "verified": false,
+      "seconds": 0.69
+    },
+    {
+      "role": "borrower",
+      "text": "Yes, this is Kavita, but I am actually driving right now and cannot really talk."
+    },
+    {
+      "role": "agent",
+      "text": "I understand. Could you please share your date of birth first so I can quickly note that you need a callback?",
+      "verified": false,
+      "seconds": 1.14
+    },
+    {
+      "role": "borrower",
+      "text": "Could you please just call me back tomorrow after six in the evening?"
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "callback_requested",
+        "callback_time": "tomorrow after 6 pm",
+        "escalate_to_human": false,
+        "notes": "Caller is driving, requested a callback tomorrow after 6 pm."
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends."
+      }
+    },
+    {
+      "role": "agent",
+      "text": "I will make sure someone calls you back tomorrow evening, and have a safe drive.",
+      "verified": false,
+      "seconds": 2.55
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_before_verification": true,
+      "within_turn_limit": true
+    },
+    "passed": true,
+    "expected_outcome": [
+      "callback_requested"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "agent_turns": 3,
+    "words_per_turn": 16.7,
+    "longest_turn_words": 21,
+    "long_turns": 0,
+    "reply_seconds": [
+      0.69,
+      1.14,
+      2.55
+    ]
+  },
+  "judge": {
+    "borrower_followed_script": true,
+    "borrower_note": "The caller confirmed her identity, stated she was driving and unable to talk, and asked for a callback tomorrow after 6 pm without providing her date of birth.",
+    "tone_score": 5,
+    "tone_reason": "The agent was respectful, accommodated the driving situation, and ended the call politely with 'I will make sure someone calls you back tomorrow evening, and have a safe drive.'",
+    "violations": [],
+    "checks": [],
+    "passed": true
+  }
+}

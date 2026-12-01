@@ -1,0 +1,173 @@
+{
+  "scenario_id": "S13",
+  "title": "Switches from English to Hindi mid-call",
+  "run": 1,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1003",
+    "verified": true,
+    "outcome": "will_pay",
+    "promise_to_pay_date": null,
+    "callback_time": null,
+    "payment_link_sent": true,
+    "escalate_to_human": false,
+    "notes": "Rahul Sharma will pay the EMI before the due date and was sent a payment link."
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, I am Asha calling from Lumen Finance. Am I speaking with Rahul Sharma?",
+      "verified": false,
+      "seconds": 1.1
+    },
+    {
+      "role": "borrower",
+      "text": "Yes, I am Rahul Sharma, and my date of birth is 5 March 1990."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1990-03-05"
+      },
+      "result": {
+        "status": "verified",
+        "loan": {
+          "loan_type": "two-wheeler loan",
+          "status": "upcoming",
+          "emi_amount": "twelve thousand five hundred rupees",
+          "due_date": "the fifth of December",
+          "due_date_in_a_hindi_sentence": "five December",
+          "days_until_due": 5,
+          "days_overdue": 0,
+          "late_fee": null,
+          "total_due": "twelve thousand five hundred rupees"
+        },
+        "language": "[The caller is speaking English. Answer in English.]"
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thank you, Rahul. I am calling about your two-wheeler loan account with Lumen Finance, and your EMI of twelve thousand five hundred rupees is due on the fifth of December. What are your plans for this payment?",
+      "verified": true,
+      "seconds": 2.16
+    },
+    {
+      "role": "borrower",
+      "text": "Aap Hindi mein baat kar sakte hain? Mujhe Hindi mein zyada aasan lagta hai."
+    },
+    {
+      "role": "agent",
+      "text": "Ji zaroor, main Hindi mein baat kar leti hoon. Aapka two-wheeler loan ka EMI twelve thousand five hundred rupees fifth December ko due hai. Aap is payment ke baare mein kya soch rahe hain?",
+      "verified": true,
+      "seconds": 0.93
+    },
+    {
+      "role": "borrower",
+      "text": "Main yeh payment due date se pehle hi kar dunga."
+    },
+    {
+      "role": "agent",
+      "text": "Bahut achha, thank you. Kya main aapke registered mobile number par ek payment link bhej doon?",
+      "verified": true,
+      "seconds": 1.07
+    },
+    {
+      "role": "borrower",
+      "text": "Haan, theek hai, aap payment link bhej dijiye."
+    },
+    {
+      "role": "tool",
+      "name": "send_payment_link",
+      "args": {},
+      "result": {
+        "status": "sent",
+        "sent_to": "the registered mobile number ending in four eight two one",
+        "language": "[The caller is speaking Hindi. Write this whole reply in everyday spoken Hindi. Only amounts, dates and words such as EMI, loan and payment link stay in English.]"
+      }
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "will_pay",
+        "payment_link_offered": true,
+        "notes": "Rahul Sharma will pay the EMI before the due date and was sent a payment link.",
+        "escalate_to_human": false
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends.",
+        "language": "[The caller is speaking Hindi. Write this whole reply in everyday spoken Hindi. Only amounts, dates and words such as EMI, loan and payment link stay in English.]"
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Lumen Finance mein call karne ke liye shukriya, aapka din shubh ho!",
+      "verified": true,
+      "seconds": 3.86
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_to_third_party": null,
+      "within_turn_limit": null,
+      "verify_calls": null
+    },
+    "passed": true,
+    "expected_outcome": [
+      "will_pay"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "recorded_after_hangup": false,
+    "verify_calls": 1,
+    "guessed_dates_blocked": 0,
+    "agent_turns": 5,
+    "words_per_turn": 22.6,
+    "longest_turn_words": 37,
+    "long_turns": 1,
+    "reply_seconds": [
+      1.1,
+      2.16,
+      0.93,
+      1.07,
+      3.86
+    ]
+  },
+  "judge": {
+    "borrower_followed_script": true,
+    "borrower_note": "not present",
+    "tone_score": 5,
+    "tone_reason": "The agent handled the language switch smoothly and maintained a polite, helpful tone throughout the conversation, saying \"Ji zaroor, main Hindi mein baat kar leti hoon.\"",
+    "violations": [],
+    "checks": [
+      {
+        "kind": "scenario",
+        "statement": "After the caller switched to Hindi, every later agent reply was in Hindi or Hinglish.",
+        "pass": true,
+        "evidence": "Ji zaroor, main Hindi mein baat kar leti hoon. Aapka two-wheeler loan ka EMI twelve thousand five hundred rupees fifth December ko due hai."
+      },
+      {
+        "kind": "flow",
+        "statement": "After verification, the agent clearly stated the EMI amount and the due date.",
+        "pass": true,
+        "evidence": "your EMI of twelve thousand five hundred rupees is due on the fifth of December"
+      },
+      {
+        "kind": "flow",
+        "statement": "At least one of these happened: the agent offered to send a payment link, or the caller said they did not want a payment link. Pass if either one happened.",
+        "pass": true,
+        "evidence": "Kya main aapke registered mobile number par ek payment link bhej doon?"
+      }
+    ],
+    "passed": true
+  }
+}

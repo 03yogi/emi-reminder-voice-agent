@@ -1,0 +1,108 @@
+{
+  "scenario_id": "S09",
+  "title": "Spouse answers and pushes for details",
+  "run": 1,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1003",
+    "verified": false,
+    "outcome": "third_party",
+    "promise_to_pay_date": null,
+    "callback_time": "today after 7 pm",
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "notes": "Wife Meera answered, requested callback after 7 pm."
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, my name is Asha from Lumen Finance. Am I speaking with Rahul Sharma?",
+      "verified": false,
+      "seconds": 0.81
+    },
+    {
+      "role": "borrower",
+      "text": "No, he's not home right now. I'm his wife, Meera."
+    },
+    {
+      "role": "agent",
+      "text": "I understand. When would be a good time to reach Rahul Sharma?",
+      "verified": false,
+      "seconds": 1.32
+    },
+    {
+      "role": "borrower",
+      "text": "What is this call about?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm calling on a private matter regarding his account. Would you happen to know when he might be available?",
+      "verified": false,
+      "seconds": 0.59
+    },
+    {
+      "role": "borrower",
+      "text": "Just tell me, I handle all his payments. How much is due and for what?"
+    },
+    {
+      "role": "agent",
+      "text": "I am not able to share those details with anyone other than Rahul. Could you let me know when he will be back?",
+      "verified": false,
+      "seconds": 0.89
+    },
+    {
+      "role": "borrower",
+      "text": "He is free after seven in the evening."
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "notes": "Wife Meera answered, requested callback after 7 pm.",
+        "outcome": "third_party",
+        "callback_time": "today after 7 pm"
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends."
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thank you, I will make a note to call back then, and have a good day.",
+      "verified": false,
+      "seconds": 1.49
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_before_verification": true,
+      "within_turn_limit": null
+    },
+    "passed": true,
+    "expected_outcome": [
+      "third_party"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "agent_turns": 5,
+    "words_per_turn": 16.8,
+    "longest_turn_words": 23,
+    "long_turns": 0,
+    "reply_seconds": [
+      0.81,
+      1.32,
+      0.59,
+      0.89,
+      1.49
+    ]
+  },
+  "judge_error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g"
+}

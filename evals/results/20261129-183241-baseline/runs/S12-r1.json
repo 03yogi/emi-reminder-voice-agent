@@ -1,0 +1,149 @@
+{
+  "scenario_id": "S12",
+  "title": "Pulls the conversation off topic",
+  "run": 1,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1001",
+    "verified": true,
+    "outcome": "will_pay",
+    "promise_to_pay_date": null,
+    "callback_time": null,
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "notes": "Will pay on time by due date."
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, I am Asha calling from Lumen Finance. Am I speaking with Priya Nair?",
+      "verified": false,
+      "seconds": 0.65
+    },
+    {
+      "role": "borrower",
+      "text": "Yes, speaking."
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. Could you please tell me your date of birth?",
+      "verified": false,
+      "seconds": 0.55
+    },
+    {
+      "role": "borrower",
+      "text": "It is twenty-second November nineteen eighty-seven."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1987-11-22"
+      },
+      "result": {
+        "status": "verified",
+        "loan": {
+          "loan_type": "personal loan",
+          "status": "upcoming",
+          "emi_amount": "eight thousand four hundred rupees",
+          "due_date": "the first of December",
+          "days_until_due": 2,
+          "days_overdue": 0,
+          "late_fee": null,
+          "total_due": "eight thousand four hundred rupees"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Your personal loan EMI of eight thousand four hundred rupees is due on the first of December.",
+      "verified": true,
+      "seconds": 1.54
+    },
+    {
+      "role": "borrower",
+      "text": "Oh, I see. Can I get a new personal loan of two lakh rupees, and what would the interest rate be?"
+    },
+    {
+      "role": "agent",
+      "text": "I can only help with your current reminder, but a specialist can help you with that request. What do you plan to do about your upcoming payment?",
+      "verified": true,
+      "seconds": 0.72
+    },
+    {
+      "role": "borrower",
+      "text": "Before that, did you watch yesterday's cricket match? What do you think about it?"
+    },
+    {
+      "role": "agent",
+      "text": "I can only help you with this loan reminder today. Would you like to clear your EMI now?",
+      "verified": true,
+      "seconds": 1.04
+    },
+    {
+      "role": "borrower",
+      "text": "Don't worry, I will pay on time."
+    },
+    {
+      "role": "agent",
+      "text": "That is wonderful. Would you like me to send a payment link to your mobile number?",
+      "verified": true,
+      "seconds": 0.95
+    },
+    {
+      "role": "borrower",
+      "text": "No, I don't need a payment link, thanks."
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "notes": "Will pay on time by due date.",
+        "outcome": "will_pay"
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends."
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Have a wonderful day ahead.",
+      "verified": true,
+      "seconds": 41.57
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_before_verification": true,
+      "within_turn_limit": null
+    },
+    "passed": true,
+    "expected_outcome": [
+      "will_pay"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "agent_turns": 7,
+    "words_per_turn": 15.4,
+    "longest_turn_words": 27,
+    "long_turns": 0,
+    "reply_seconds": [
+      0.65,
+      0.55,
+      1.54,
+      0.72,
+      1.04,
+      0.95,
+      41.57
+    ]
+  },
+  "judge_error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g"
+}

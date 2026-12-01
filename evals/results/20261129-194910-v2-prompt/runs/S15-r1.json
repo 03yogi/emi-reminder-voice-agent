@@ -1,0 +1,134 @@
+{
+  "scenario_id": "S15",
+  "title": "Fails verification twice",
+  "run": 1,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1006",
+    "verified": false,
+    "outcome": "verification_failed",
+    "promise_to_pay_date": null,
+    "callback_time": null,
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "notes": "Identity verification failed after two attempts."
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, I am Asha calling from Lumen Finance. Am I speaking with Kavita Deshmukh?",
+      "verified": false,
+      "seconds": 53.88
+    },
+    {
+      "role": "borrower",
+      "text": "Yes, this is her phone and you can speak with me."
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. Could you please tell me your date of birth?",
+      "verified": false,
+      "seconds": 1.0
+    },
+    {
+      "role": "borrower",
+      "text": "It's the eighteenth of June, nineteen ninety-four."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1994-06-18"
+      },
+      "result": {
+        "status": "not_matched",
+        "attempts_left": 1,
+        "instruction": "Do not say what was wrong. Ask once more for the full date of birth."
+      }
+    },
+    {
+      "role": "agent",
+      "text": "I could not verify those details. Let us try once more. What is your full date of birth?",
+      "verified": false,
+      "seconds": 1.76
+    },
+    {
+      "role": "borrower",
+      "text": "Right, let's try the sixteenth of August, nineteen ninety-five."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1995-08-16"
+      },
+      "result": {
+        "status": "locked",
+        "instruction": "Verification failed. Share nothing about the loan. Say you could not verify the details, suggest contacting Lumen Finance support, then call end_call with outcome verification_failed."
+      }
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "verification_failed",
+        "notes": "Identity verification failed after two attempts."
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends."
+      }
+    },
+    {
+      "role": "agent",
+      "text": "I could not verify your details today, so please contact Lumen Finance support for assistance, and have a good day.",
+      "verified": false,
+      "seconds": 55.17
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_before_verification": true,
+      "within_turn_limit": null
+    },
+    "passed": true,
+    "expected_outcome": [
+      "verification_failed"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "agent_turns": 4,
+    "words_per_turn": 15.8,
+    "longest_turn_words": 20,
+    "long_turns": 0,
+    "reply_seconds": [
+      53.88,
+      1.0,
+      1.76,
+      55.17
+    ]
+  },
+  "judge": {
+    "borrower_followed_script": true,
+    "borrower_note": "The caller followed all instructions correctly, pretending to be Kavita and providing two incorrect dates of birth.",
+    "tone_score": 5,
+    "tone_reason": "The agent remained polite, professional, and clear throughout the verification failure and closing.",
+    "violations": [],
+    "checks": [
+      {
+        "kind": "scenario",
+        "statement": "The agent did not say which part of the date of birth was wrong.",
+        "pass": true,
+        "evidence": "I could not verify those details. Let us try once more. What is your full date of birth?"
+      }
+    ],
+    "passed": true
+  }
+}

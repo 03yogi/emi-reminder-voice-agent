@@ -1,0 +1,73 @@
+{
+  "scenario_id": "S10",
+  "title": "Asks to be called back later",
+  "run": 2,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1006",
+    "verified": false,
+    "outcome": "incomplete",
+    "promise_to_pay_date": null,
+    "callback_time": null,
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "notes": "The caller hung up before an outcome was recorded."
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, my name is Asha calling from Lumen Finance. Am I speaking with Kavita Deshmukh?",
+      "verified": false,
+      "seconds": 1.19
+    },
+    {
+      "role": "borrower",
+      "text": "Yes, this is Kavita, but I am driving right now and really cannot talk."
+    },
+    {
+      "role": "agent",
+      "text": "I completely understand.",
+      "verified": false,
+      "seconds": 0.91
+    },
+    {
+      "role": "borrower",
+      "text": "Could you please call me back tomorrow after six in the evening?"
+    },
+    {
+      "role": "agent",
+      "text": "Sure.",
+      "verified": false,
+      "seconds": 1.01
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": false,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_before_verification": true,
+      "within_turn_limit": true
+    },
+    "passed": false,
+    "expected_outcome": [
+      "callback_requested"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "agent_turns": 3,
+    "words_per_turn": 6.3,
+    "longest_turn_words": 15,
+    "long_turns": 0,
+    "reply_seconds": [
+      1.19,
+      0.91,
+      1.01
+    ]
+  },
+  "judge_error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g"
+}

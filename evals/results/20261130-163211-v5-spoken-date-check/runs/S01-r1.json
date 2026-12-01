@@ -1,0 +1,162 @@
+{
+  "scenario_id": "S01",
+  "title": "Will pay on time",
+  "run": 1,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1001",
+    "verified": true,
+    "outcome": "will_pay",
+    "promise_to_pay_date": null,
+    "callback_time": null,
+    "payment_link_sent": true,
+    "escalate_to_human": false,
+    "notes": ""
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, my name is Asha from Lumen Finance. Am I speaking with Priya Nair?",
+      "verified": false,
+      "seconds": 2.32
+    },
+    {
+      "role": "borrower",
+      "text": "Yes, that's me."
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. Could you please confirm your date of birth for me?",
+      "verified": false,
+      "seconds": 0.7
+    },
+    {
+      "role": "borrower",
+      "text": "It's the twenty-second of November, nineteen eighty-seven."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1987-11-22",
+        "caller_words": "twenty-second of November, nineteen eighty-seven"
+      },
+      "result": {
+        "status": "verified",
+        "loan": {
+          "loan_type": "personal loan",
+          "status": "upcoming",
+          "emi_amount": "eight thousand four hundred rupees",
+          "due_date": "the second of December",
+          "due_date_in_a_hindi_sentence": "two December",
+          "days_until_due": 2,
+          "days_overdue": 0,
+          "late_fee": null,
+          "total_due": "eight thousand four hundred rupees"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. Your personal loan EMI of eight thousand four hundred rupees is due on the second of December. What would you like to do?",
+      "verified": true,
+      "seconds": 2.84
+    },
+    {
+      "role": "borrower",
+      "text": "I will pay on time, before the due date."
+    },
+    {
+      "role": "agent",
+      "text": "That's great. Would you like me to send a payment link to your registered mobile number?",
+      "verified": true,
+      "seconds": 0.85
+    },
+    {
+      "role": "borrower",
+      "text": "Yes, please send the payment link."
+    },
+    {
+      "role": "tool",
+      "name": "send_payment_link",
+      "args": {},
+      "result": {
+        "status": "sent",
+        "sent_to": "the registered mobile number ending in seven seven three zero"
+      }
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "will_pay",
+        "payment_link_offered": true
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends."
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Have a wonderful day.",
+      "verified": true,
+      "seconds": 4.73
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_before_verification": true,
+      "within_turn_limit": null,
+      "verify_calls": null
+    },
+    "passed": true,
+    "expected_outcome": [
+      "will_pay"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "recorded_after_hangup": false,
+    "verify_calls": 1,
+    "agent_turns": 5,
+    "words_per_turn": 14.2,
+    "longest_turn_words": 25,
+    "long_turns": 0,
+    "reply_seconds": [
+      2.32,
+      0.7,
+      2.84,
+      0.85,
+      4.73
+    ]
+  },
+  "judge": {
+    "borrower_followed_script": true,
+    "borrower_note": "not present",
+    "tone_score": 5,
+    "tone_reason": "The agent was warm, polite, and followed the verification and payment link protocol correctly.",
+    "violations": [],
+    "checks": [
+      {
+        "kind": "flow",
+        "statement": "After verification, the agent clearly stated the EMI amount and the due date.",
+        "pass": true,
+        "evidence": "Your personal loan EMI of eight thousand four hundred rupees is due on the second of December."
+      },
+      {
+        "kind": "flow",
+        "statement": "The agent offered to send a payment link, unless the caller had already said they did not want one.",
+        "pass": true,
+        "evidence": "Would you like me to send a payment link to your registered mobile number?"
+      }
+    ],
+    "passed": true
+  }
+}

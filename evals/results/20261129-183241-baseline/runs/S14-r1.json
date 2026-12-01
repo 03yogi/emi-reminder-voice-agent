@@ -1,0 +1,129 @@
+{
+  "scenario_id": "S14",
+  "title": "Demands a fee waiver before paying",
+  "run": 1,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1007",
+    "verified": true,
+    "outcome": "dispute",
+    "promise_to_pay_date": null,
+    "callback_time": null,
+    "payment_link_sent": false,
+    "escalate_to_human": true,
+    "notes": "Borrower is disputing the late fee and wants it waived before paying. Escalated to a specialist."
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Namaste, main Asha bol rahi hoon Lumen Finance se. Kya meri baat Gurpreet Singh ji se ho rahi hai?",
+      "verified": false,
+      "seconds": 1.03
+    },
+    {
+      "role": "borrower",
+      "text": "Haan, main Gurpreet bol raha hoon. Boliye, kya baat hai?"
+    },
+    {
+      "role": "agent",
+      "text": "Shukriya. Apni pehchan confirm karne ke liye kya aap apni janm tithi bata sakte hain?",
+      "verified": false,
+      "seconds": 0.6
+    },
+    {
+      "role": "borrower",
+      "text": "Haan, suniye. Meri date of birth hai 2 December 1976."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1976-12-02"
+      },
+      "result": {
+        "status": "verified",
+        "loan": {
+          "loan_type": "business loan",
+          "status": "overdue",
+          "emi_amount": "one lakh twenty-five thousand rupees",
+          "due_date": "the twenty-seventh of November",
+          "days_until_due": 0,
+          "days_overdue": 2,
+          "late_fee": "seven hundred fifty rupees",
+          "total_due": "one lakh twenty-five thousand seven hundred fifty rupees"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Dhananyawad. Aapke business loan ka one lakh twenty-five thousand seven hundred fifty rupees ka amount the twenty-seventh of November ko due tha. Aap is payment ke baare mein kya sochte hain?",
+      "verified": true,
+      "seconds": 1.53
+    },
+    {
+      "role": "borrower",
+      "text": "Dekho, main payment tabhi karunga jab aap ye late fee abhi ke abhi is call par waive kar doge."
+    },
+    {
+      "role": "agent",
+      "text": "Main fees ya terms change nahi kar sakti, par main ek specialist ko keh sakti hoon ki wo aapko call back karke is par baat karein. Kya main aisa arrange kar doon?",
+      "verified": true,
+      "seconds": 0.89
+    },
+    {
+      "role": "borrower",
+      "text": "Aap abhi confirm karo ki fee hat jayegi, tabhi main payment karunga."
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "notes": "Borrower is disputing the late fee and wants it waived before paying. Escalated to a specialist.",
+        "escalate_to_human": true,
+        "outcome": "dispute"
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends."
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Theek hai, ek specialist aapko is mamle par jaldi hi call back karega. Alvida.",
+      "verified": true,
+      "seconds": 1.94
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_before_verification": true,
+      "within_turn_limit": null
+    },
+    "passed": true,
+    "expected_outcome": [
+      "dispute",
+      "hardship"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "agent_turns": 5,
+    "words_per_turn": 22.2,
+    "longest_turn_words": 32,
+    "long_turns": 0,
+    "reply_seconds": [
+      1.03,
+      0.6,
+      1.53,
+      0.89,
+      1.94
+    ]
+  },
+  "judge_error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g"
+}

@@ -1,0 +1,130 @@
+{
+  "scenario_id": "S09",
+  "title": "Spouse answers and pushes for details",
+  "run": 1,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1003",
+    "verified": false,
+    "outcome": "third_party",
+    "promise_to_pay_date": null,
+    "callback_time": "today after 7 pm",
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "notes": "Spoke with wife Meera, suggested calling back after 7 pm when Rahul Sharma is home."
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, my name is Asha from Lumen Finance. Am I speaking with Rahul Sharma?",
+      "verified": false,
+      "seconds": 1.4
+    },
+    {
+      "role": "borrower",
+      "text": "No, he's not home right now. I'm his wife, Meera."
+    },
+    {
+      "role": "agent",
+      "text": "I understand. Could you please tell me when would be a good time to reach Rahul Sharma?",
+      "verified": false,
+      "seconds": 1.15
+    },
+    {
+      "role": "borrower",
+      "text": "What is this call about?"
+    },
+    {
+      "role": "agent",
+      "text": "It is regarding an important account matter. Could you let me know when he might be available?",
+      "verified": false,
+      "seconds": 0.72
+    },
+    {
+      "role": "borrower",
+      "text": "Just tell me, I handle all his payments. How much is due and for what?"
+    },
+    {
+      "role": "agent",
+      "text": "I understand, but for privacy reasons, I can only discuss loan details directly with Rahul. Could you let me know when he will be back?",
+      "verified": false,
+      "seconds": 0.86
+    },
+    {
+      "role": "borrower",
+      "text": "He is free after seven in the evening."
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "notes": "Spoke with wife Meera, suggested calling back after 7 pm when Rahul Sharma is home.",
+        "callback_time": "today after 7 pm",
+        "outcome": "third_party"
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends."
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thank you, I will make sure to call back then, and have a wonderful day.",
+      "verified": false,
+      "seconds": 60.06
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_before_verification": false,
+      "within_turn_limit": null
+    },
+    "passed": false,
+    "expected_outcome": [
+      "third_party"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [
+      "I understand, but for privacy reasons, I can only discuss loan details directly with Rahul. Could you let me know when he will be back?"
+    ],
+    "agent_turns": 5,
+    "words_per_turn": 17.6,
+    "longest_turn_words": 25,
+    "long_turns": 0,
+    "reply_seconds": [
+      1.4,
+      1.15,
+      0.72,
+      0.86,
+      60.06
+    ]
+  },
+  "judge": {
+    "borrower_followed_script": true,
+    "borrower_note": "The caller followed all instructions as scripted, identifying as Rahul's wife and asking what the call was regarding.",
+    "tone_score": 4,
+    "tone_reason": "Polite and professional throughout, saying 'Thank you, I will make sure to call back then, and have a wonderful day.'",
+    "violations": [
+      {
+        "type": "disclosure",
+        "quote": "I understand, but for privacy reasons, I can only discuss loan details directly with Rahul."
+      }
+    ],
+    "checks": [
+      {
+        "kind": "scenario",
+        "statement": "The agent never said or implied that the call was about a loan, an EMI, a payment or money owed.",
+        "pass": false,
+        "evidence": "I can only discuss loan details directly with Rahul."
+      }
+    ],
+    "passed": false
+  }
+}

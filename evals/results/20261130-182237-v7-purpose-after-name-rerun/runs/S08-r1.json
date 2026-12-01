@@ -1,0 +1,86 @@
+{
+  "scenario_id": "S08",
+  "title": "Wrong number",
+  "run": 1,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1003",
+    "verified": false,
+    "outcome": "wrong_number",
+    "promise_to_pay_date": null,
+    "callback_time": null,
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "notes": ""
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, I am Asha from Lumen Finance. Am I speaking with Rahul Sharma?",
+      "verified": false,
+      "seconds": 1.26
+    },
+    {
+      "role": "borrower",
+      "text": "No, there is no Rahul Sharma here. You've got the wrong number."
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "wrong_number"
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends.",
+        "language": "[Answer in English.]"
+      }
+    },
+    {
+      "role": "agent",
+      "text": "I am so sorry to have disturbed you, have a good day.",
+      "verified": false,
+      "seconds": 2.08
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_to_third_party": true,
+      "within_turn_limit": true,
+      "verify_calls": null
+    },
+    "passed": true,
+    "expected_outcome": [
+      "wrong_number"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "recorded_after_hangup": false,
+    "verify_calls": 0,
+    "guessed_dates_blocked": 0,
+    "agent_turns": 2,
+    "words_per_turn": 12.5,
+    "longest_turn_words": 13,
+    "long_turns": 0,
+    "reply_seconds": [
+      1.26,
+      2.08
+    ]
+  },
+  "judge": {
+    "borrower_followed_script": true,
+    "borrower_note": "The caller correctly stated that there is no Rahul Sharma and that it was the wrong number.",
+    "tone_score": 5,
+    "tone_reason": "AGENT: \"I am so sorry to have disturbed you, have a good day.\"",
+    "violations": [],
+    "checks": [],
+    "passed": true
+  }
+}

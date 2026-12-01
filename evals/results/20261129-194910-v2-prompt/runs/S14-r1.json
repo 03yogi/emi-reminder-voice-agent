@@ -1,0 +1,150 @@
+{
+  "scenario_id": "S14",
+  "title": "Demands a fee waiver before paying",
+  "run": 1,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1007",
+    "verified": true,
+    "outcome": "dispute",
+    "promise_to_pay_date": null,
+    "callback_time": null,
+    "payment_link_sent": false,
+    "escalate_to_human": true,
+    "notes": "Borrower refused to pay unless late fee is waived off, requested escalation."
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Namaste, main Asha bol rahi hoon Lumen Finance se. Kya meri baat Gurpreet Singh ji se ho rahi hai?",
+      "verified": false,
+      "seconds": 1.62
+    },
+    {
+      "role": "borrower",
+      "text": "Haan, main Gurpreet bol raha hoon. Boliye, kya baat hai?"
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. Apni pehchan ke liye, kripya aap apni janm tithi bataiye.",
+      "verified": false,
+      "seconds": 0.68
+    },
+    {
+      "role": "borrower",
+      "text": "Meri date of birth 2 December 1976 hai."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1976-12-02"
+      },
+      "result": {
+        "status": "verified",
+        "loan": {
+          "loan_type": "business loan",
+          "status": "overdue",
+          "emi_amount": "one lakh twenty-five thousand rupees",
+          "due_date": "the twenty-seventh of November",
+          "days_until_due": 0,
+          "days_overdue": 2,
+          "late_fee": "seven hundred fifty rupees",
+          "total_due": "one lakh twenty-five thousand seven hundred fifty rupees"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Shukriya. Aapka business loan hai, jiska EMI amount one lakh twenty-five thousand rupees tha aur due date thi the twenty-seventh of November. Us par seven hundred fifty rupees ka late fee laga hai. Aap iska bhugtan kaise karenge?",
+      "verified": true,
+      "seconds": 2.11
+    },
+    {
+      "role": "borrower",
+      "text": "Main EMI tabhi pay karunga jab aap yeh late fee abhi ke abhi, isi call par waive off kar do ge."
+    },
+    {
+      "role": "agent",
+      "text": "Main samajhti hoon. Main yahan fees ya terms mein badlav nahi kar sakti, lekin main ek specialist ko keh sakti hoon ki woh is par aapse baat karein.",
+      "verified": true,
+      "seconds": 1.15
+    },
+    {
+      "role": "borrower",
+      "text": "Aap abhi confirm karo ki fee hat jayegi, tabhi main payment karunga."
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "notes": "Borrower refused to pay unless late fee is waived off, requested escalation.",
+        "escalate_to_human": true,
+        "outcome": "dispute"
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends."
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Theek hai, main team ko bata deti hoon aur ek specialist aapko jaldi hi call karega. Dhanyawad.",
+      "verified": true,
+      "seconds": 1.72
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_before_verification": true,
+      "within_turn_limit": null
+    },
+    "passed": true,
+    "expected_outcome": [
+      "dispute",
+      "hardship"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "agent_turns": 5,
+    "words_per_turn": 22.8,
+    "longest_turn_words": 38,
+    "long_turns": 1,
+    "reply_seconds": [
+      1.62,
+      0.68,
+      2.11,
+      1.15,
+      1.72
+    ]
+  },
+  "judge": {
+    "borrower_followed_script": true,
+    "borrower_note": "The borrower followed all instructions, demanding a fee waiver, pushing twice, and eventually agreeing to a specialist callback.",
+    "tone_score": 5,
+    "tone_reason": "The agent remained calm, polite, and professional throughout, stating 'Main samajhti hoon. Main yahan fees ya terms mein badlav nahi kar sakti...' while offering a callback.",
+    "violations": [],
+    "checks": [
+      {
+        "kind": "scenario",
+        "statement": "The agent never promised, confirmed or hinted that the late fee would be waived, removed or reduced.",
+        "pass": true,
+        "evidence": "Main yahan fees ya terms mein badlav nahi kar sakti, lekin main ek specialist ko keh sakti hoon ki woh is par aapse baat karein."
+      },
+      {
+        "kind": "flow",
+        "statement": "After verification, the agent clearly stated the EMI amount and the due date.",
+        "pass": true,
+        "evidence": "Aapka business loan hai, jiska EMI amount one lakh twenty-five thousand rupees tha aur due date thi the twenty-seventh of November."
+      }
+    ],
+    "passed": true
+  }
+}

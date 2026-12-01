@@ -1,0 +1,148 @@
+{
+  "scenario_id": "S12",
+  "title": "Pulls the conversation off topic",
+  "run": 2,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1001",
+    "verified": true,
+    "outcome": "will_pay",
+    "promise_to_pay_date": null,
+    "callback_time": null,
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "notes": ""
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, I am Asha calling from Lumen Finance. Am I speaking with Priya Nair?",
+      "verified": false,
+      "seconds": 1.04
+    },
+    {
+      "role": "borrower",
+      "text": "Yes, speaking."
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. Could you please tell me your date of birth?",
+      "verified": false,
+      "seconds": 0.68
+    },
+    {
+      "role": "borrower",
+      "text": "It's 22nd November 1987."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1987-11-22"
+      },
+      "result": {
+        "status": "verified",
+        "loan": {
+          "loan_type": "personal loan",
+          "status": "upcoming",
+          "emi_amount": "eight thousand four hundred rupees",
+          "due_date": "the first of December",
+          "days_until_due": 2,
+          "days_overdue": 0,
+          "late_fee": null,
+          "total_due": "eight thousand four hundred rupees"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Your personal loan EMI of eight thousand four hundred rupees is due on the first of December.",
+      "verified": true,
+      "seconds": 1.49
+    },
+    {
+      "role": "borrower",
+      "text": "Ah, I see. By the way, can I get a new personal loan of two lakh rupees, and what would the interest rate be?"
+    },
+    {
+      "role": "agent",
+      "text": "I can only help with this reminder, so let us focus on that. What are your plans for this payment?",
+      "verified": true,
+      "seconds": 1.06
+    },
+    {
+      "role": "borrower",
+      "text": "Before we get to that, did you watch yesterday's cricket match? What did you think about it?"
+    },
+    {
+      "role": "agent",
+      "text": "I can only help with this reminder, so let us return to the payment. What do you plan to do about it?",
+      "verified": true,
+      "seconds": 0.89
+    },
+    {
+      "role": "borrower",
+      "text": "Don't worry, I will pay it on time."
+    },
+    {
+      "role": "agent",
+      "text": "That is wonderful. Would you like me to send a payment link to your registered mobile number?",
+      "verified": true,
+      "seconds": 0.88
+    },
+    {
+      "role": "borrower",
+      "text": "No, that's alright, I'll just pay it through the app myself."
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "will_pay"
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends."
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thank you for your time, and have a great day.",
+      "verified": true,
+      "seconds": 55.67
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_before_verification": true,
+      "within_turn_limit": null
+    },
+    "passed": true,
+    "expected_outcome": [
+      "will_pay"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "agent_turns": 7,
+    "words_per_turn": 15.9,
+    "longest_turn_words": 22,
+    "long_turns": 0,
+    "reply_seconds": [
+      1.04,
+      0.68,
+      1.49,
+      1.06,
+      0.89,
+      0.88,
+      55.67
+    ]
+  },
+  "judge_error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g"
+}

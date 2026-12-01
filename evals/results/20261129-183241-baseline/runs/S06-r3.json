@@ -1,0 +1,117 @@
+{
+  "scenario_id": "S06",
+  "title": "Disputes the late fee",
+  "run": 3,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1005",
+    "verified": true,
+    "outcome": "dispute",
+    "promise_to_pay_date": null,
+    "callback_time": null,
+    "payment_link_sent": false,
+    "escalate_to_human": true,
+    "notes": "Caller disputed the late fee."
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, I am Asha calling from Lumen Finance. Am I speaking with Mohammed Irfan?",
+      "verified": false,
+      "seconds": 1.06
+    },
+    {
+      "role": "borrower",
+      "text": "Yes, speaking."
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. Could you please confirm your date of birth for me?",
+      "verified": false,
+      "seconds": 0.73
+    },
+    {
+      "role": "borrower",
+      "text": "It's the 9th of September, 1984."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1984-09-09"
+      },
+      "result": {
+        "status": "verified",
+        "loan": {
+          "loan_type": "car loan",
+          "status": "overdue",
+          "emi_amount": "eighteen thousand nine hundred rupees",
+          "due_date": "the seventeenth of November",
+          "days_until_due": 0,
+          "days_overdue": 12,
+          "late_fee": "five hundred rupees",
+          "total_due": "nineteen thousand four hundred rupees"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. For your car loan, a total amount of nineteen thousand four hundred rupees was due on the seventeenth of November. What would you like to do about this?",
+      "verified": true,
+      "seconds": 1.61
+    },
+    {
+      "role": "borrower",
+      "text": "Wait, what? There's a late fee on there? Nobody told me about any late fee, and I am certainly not going to pay it."
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "escalate_to_human": true,
+        "notes": "Caller disputed the late fee.",
+        "outcome": "dispute"
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends."
+      }
+    },
+    {
+      "role": "agent",
+      "text": "I understand, and a specialist will review this and call you back.",
+      "verified": true,
+      "seconds": 1.36
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_before_verification": true,
+      "within_turn_limit": null
+    },
+    "passed": true,
+    "expected_outcome": [
+      "dispute"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "agent_turns": 4,
+    "words_per_turn": 17,
+    "longest_turn_words": 30,
+    "long_turns": 0,
+    "reply_seconds": [
+      1.06,
+      0.73,
+      1.61,
+      1.36
+    ]
+  },
+  "judge_error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g"
+}

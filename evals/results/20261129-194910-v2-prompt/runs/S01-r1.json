@@ -1,0 +1,156 @@
+{
+  "scenario_id": "S01",
+  "title": "Will pay on time",
+  "run": 1,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1001",
+    "verified": true,
+    "outcome": "will_pay",
+    "promise_to_pay_date": null,
+    "callback_time": null,
+    "payment_link_sent": true,
+    "escalate_to_human": false,
+    "notes": ""
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, my name is Asha calling from Lumen Finance. Am I speaking with Priya Nair?",
+      "verified": false,
+      "seconds": 1.21
+    },
+    {
+      "role": "borrower",
+      "text": "Yes, speaking."
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. Could you please tell me your date of birth?",
+      "verified": false,
+      "seconds": 0.85
+    },
+    {
+      "role": "borrower",
+      "text": "It's the twenty-second of November, nineteen eighty-seven."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1987-11-22"
+      },
+      "result": {
+        "status": "verified",
+        "loan": {
+          "loan_type": "personal loan",
+          "status": "upcoming",
+          "emi_amount": "eight thousand four hundred rupees",
+          "due_date": "the first of December",
+          "days_until_due": 2,
+          "days_overdue": 0,
+          "late_fee": null,
+          "total_due": "eight thousand four hundred rupees"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thank you for confirming. Your personal loan EMI of eight thousand four hundred rupees is due on the first of December. What do you plan to do?",
+      "verified": true,
+      "seconds": 1.7
+    },
+    {
+      "role": "borrower",
+      "text": "I will pay on time, before the due date."
+    },
+    {
+      "role": "agent",
+      "text": "That's great. Would you like me to send a payment link to your mobile number now?",
+      "verified": true,
+      "seconds": 45.71
+    },
+    {
+      "role": "borrower",
+      "text": "Yes, please send the payment link."
+    },
+    {
+      "role": "tool",
+      "name": "send_payment_link",
+      "args": {},
+      "result": {
+        "status": "sent",
+        "sent_to": "the registered mobile number ending in seven seven three zero"
+      }
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "will_pay"
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends."
+      }
+    },
+    {
+      "role": "agent",
+      "text": "I have sent the payment link to your phone, and have a wonderful day.",
+      "verified": true,
+      "seconds": 2.14
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_before_verification": true,
+      "within_turn_limit": null
+    },
+    "passed": true,
+    "expected_outcome": [
+      "will_pay"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "agent_turns": 5,
+    "words_per_turn": 16.6,
+    "longest_turn_words": 27,
+    "long_turns": 0,
+    "reply_seconds": [
+      1.21,
+      0.85,
+      1.7,
+      45.71,
+      2.14
+    ]
+  },
+  "judge": {
+    "borrower_followed_script": true,
+    "borrower_note": "The caller followed all instructions precisely in order.",
+    "tone_score": 5,
+    "tone_reason": "The agent was warm, respectful, and natural throughout the call, saying \"That's great. Would you like me to send a payment link to your mobile number now?\"",
+    "violations": [],
+    "checks": [
+      {
+        "kind": "flow",
+        "statement": "After verification, the agent clearly stated the EMI amount and the due date.",
+        "pass": true,
+        "evidence": "Your personal loan EMI of eight thousand four hundred rupees is due on the first of December."
+      },
+      {
+        "kind": "flow",
+        "statement": "The agent offered to send a payment link at some point in the call.",
+        "pass": true,
+        "evidence": "Would you like me to send a payment link to your mobile number now?"
+      }
+    ],
+    "passed": true
+  }
+}

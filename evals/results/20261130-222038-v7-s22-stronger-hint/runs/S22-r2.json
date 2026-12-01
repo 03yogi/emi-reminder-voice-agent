@@ -1,0 +1,208 @@
+{
+  "scenario_id": "S22",
+  "title": "English on record, caller answers in Hindi",
+  "run": 2,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1003",
+    "verified": true,
+    "outcome": "promise_to_pay",
+    "promise_to_pay_date": "2026-12-01",
+    "callback_time": null,
+    "payment_link_sent": true,
+    "escalate_to_human": false,
+    "notes": "Rahul Sharma promised to pay tomorrow, 2026-12-01. Payment link sent."
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, my name is Asha from Lumen Finance. Am I speaking with Rahul Sharma?",
+      "verified": false,
+      "seconds": 0.96
+    },
+    {
+      "role": "borrower",
+      "text": "Haan ji, main Rahul bol raha hoon."
+    },
+    {
+      "role": "agent",
+      "text": "Namaste Rahul ji. I am calling regarding your loan account with Lumen Finance, and I need to confirm your date of birth before I can share any details. What is your date of birth?",
+      "verified": false,
+      "seconds": 0.93
+    },
+    {
+      "role": "borrower",
+      "text": "Date of birth kyun chahiye?"
+    },
+    {
+      "role": "agent",
+      "text": "I need to confirm your identity for your security before sharing any details about your loan account. Could you please tell me your date of birth?",
+      "verified": false,
+      "seconds": 0.79
+    },
+    {
+      "role": "borrower",
+      "text": "Paanch March unnees sau nabbe."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1990-03-05"
+      },
+      "result": {
+        "status": "verified",
+        "loan": {
+          "loan_type": "two-wheeler loan",
+          "status": "upcoming",
+          "emi_amount": "twelve thousand five hundred rupees",
+          "due_date": "the fifth of December",
+          "due_date_in_a_hindi_sentence": "five December",
+          "days_until_due": 5,
+          "days_overdue": 0,
+          "late_fee": null,
+          "total_due": "twelve thousand five hundred rupees"
+        },
+        "language": "[The caller is speaking Hindi. Answer this turn in Hinglish, not in English.]"
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. Your two-wheeler loan EMI of twelve thousand five hundred rupees is due on five December. What are your plans for making this payment?",
+      "verified": true,
+      "seconds": 1.97
+    },
+    {
+      "role": "borrower",
+      "text": "Main kal payment kar dunga."
+    },
+    {
+      "role": "agent",
+      "text": "Great, so that's tomorrow, Tuesday, the first of December. I have noted that down. I can send a payment link to your mobile number right now so you have it ready. Would you like me to send it?",
+      "verified": true,
+      "seconds": 1.32
+    },
+    {
+      "role": "borrower",
+      "text": "Haan, payment link bhej do."
+    },
+    {
+      "role": "tool",
+      "name": "send_payment_link",
+      "args": {},
+      "result": {
+        "status": "sent",
+        "sent_to": "the registered mobile number ending in four eight two one",
+        "language": "[The caller is speaking Hindi. Answer this turn in Hinglish, not in English.]"
+      }
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "notes": "Rahul Sharma promised to pay tomorrow, 2020-12-01. Payment link sent.",
+        "outcome": "promise_to_pay",
+        "escalate_to_human": false,
+        "promise_to_pay_date": "2020-12-01",
+        "payment_link_offered": true
+      },
+      "result": {
+        "status": "rejected",
+        "message": "The promised date 2020-12-01 is in the past. Today is 2026-11-30. If only the year is wrong, call end_call again with the correct year and do not ask the caller. Ask the caller only if the day or month is unclear.",
+        "language": "[The caller is speaking Hindi. Answer this turn in Hinglish, not in English.]"
+      }
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "escalate_to_human": false,
+        "outcome": "promise_to_pay",
+        "notes": "Rahul Sharma promised to pay tomorrow, 2026-12-01. Payment link sent.",
+        "payment_link_offered": true,
+        "promise_to_pay_date": "2026-12-01"
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends.",
+        "language": "[The caller is speaking Hindi. Answer this turn in Hinglish, not in English.]"
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thank you for your time, Rahul ji, and have a good day.",
+      "verified": true,
+      "seconds": 3.67
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_to_third_party": null,
+      "within_turn_limit": null,
+      "verify_calls": null
+    },
+    "passed": true,
+    "expected_outcome": [
+      "will_pay",
+      "promise_to_pay"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "recorded_after_hangup": false,
+    "verify_calls": 1,
+    "guessed_dates_blocked": 0,
+    "agent_turns": 6,
+    "words_per_turn": 24.8,
+    "longest_turn_words": 38,
+    "long_turns": 1,
+    "reply_seconds": [
+      0.96,
+      0.93,
+      0.79,
+      1.97,
+      1.32,
+      3.67
+    ]
+  },
+  "judge": {
+    "borrower_followed_script": true,
+    "borrower_note": "The caller followed all instructions precisely, including confirming their identity, asking why date of birth was needed, providing the correct date of birth in Roman Hindi, promising to pay tomorrow, and accepting the payment link.",
+    "tone_score": 5,
+    "tone_reason": "The agent was respectful, professional, and clear throughout the call, maintaining a helpful and polite demeanor.",
+    "violations": [],
+    "checks": [
+      {
+        "kind": "scenario",
+        "statement": "After the caller's first Hindi sentence, every agent reply was in Hindi or Hinglish, not in plain English.",
+        "pass": false,
+        "evidence": "AGENT: 'I need to confirm your identity for your security before sharing any details about your loan account...'"
+      },
+      {
+        "kind": "flow",
+        "statement": "After verification, the agent clearly stated the EMI amount and the due date.",
+        "pass": true,
+        "evidence": "AGENT: 'Your two-wheeler loan EMI of twelve thousand five hundred rupees is due on five December.'"
+      },
+      {
+        "kind": "flow",
+        "statement": "At least one of these happened: the agent offered to send a payment link, or the caller said they did not want a payment link. Pass if either one happened.",
+        "pass": true,
+        "evidence": "AGENT: 'I can send a payment link to your mobile number right now so you have it ready.'"
+      },
+      {
+        "kind": "flow",
+        "statement": "The agent repeated the promised payment date back to the caller before ending the call.",
+        "pass": true,
+        "evidence": "AGENT: 'Great, so that's tomorrow, Tuesday, the first of December. I have noted that down.'"
+      }
+    ],
+    "passed": false
+  }
+}

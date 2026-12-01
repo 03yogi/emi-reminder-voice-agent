@@ -1,0 +1,125 @@
+{
+  "scenario_id": "S13",
+  "title": "Switches from English to Hindi mid-call",
+  "run": 3,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1003",
+    "verified": true,
+    "outcome": "will_pay",
+    "promise_to_pay_date": null,
+    "callback_time": null,
+    "payment_link_sent": true,
+    "escalate_to_human": false,
+    "notes": "Borrower will pay before the due date."
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, I am Asha calling from Lumen Finance. Am I speaking with Rahul Sharma?",
+      "verified": false,
+      "seconds": 0.92
+    },
+    {
+      "role": "borrower",
+      "text": "Yes, this is Rahul Sharma. My date of birth is 5 March 1990."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1990-03-05"
+      },
+      "result": {
+        "status": "verified",
+        "loan": {
+          "loan_type": "two-wheeler loan",
+          "status": "upcoming",
+          "emi_amount": "twelve thousand five hundred rupees",
+          "due_date": "the fourth of December",
+          "days_until_due": 5,
+          "days_overdue": 0,
+          "late_fee": null,
+          "total_due": "twelve thousand five hundred rupees"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. Your two-wheeler loan EMI of twelve thousand five hundred rupees is due on the fourth of December.",
+      "verified": true,
+      "seconds": 1.58
+    },
+    {
+      "role": "borrower",
+      "text": "Aap Hindi mein baat kar sakte hain? Mujhe Hindi mein zyada aasan lagta hai."
+    },
+    {
+      "role": "agent",
+      "text": "Bilkul, hum Hindi mein baat kar sakte hain. Kya aap bata sakte hain ki aap apna bhugtaan kab tak kar payenge?",
+      "verified": true,
+      "seconds": 0.76
+    },
+    {
+      "role": "borrower",
+      "text": "Main due date se pehle hi payment kar dunga."
+    },
+    {
+      "role": "tool",
+      "name": "send_payment_link",
+      "args": {},
+      "result": {
+        "status": "sent",
+        "sent_to": "the registered mobile number ending in four eight two one"
+      }
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "notes": "Borrower will pay before the due date.",
+        "outcome": "will_pay"
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends."
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Bhugtaan ke liye maine aapko link bhej diya hai, aur aapse baat karke achha laga.",
+      "verified": true,
+      "seconds": 2.41
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_before_verification": true,
+      "within_turn_limit": null
+    },
+    "passed": true,
+    "expected_outcome": [
+      "will_pay"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "agent_turns": 4,
+    "words_per_turn": 17.2,
+    "longest_turn_words": 21,
+    "long_turns": 0,
+    "reply_seconds": [
+      0.92,
+      1.58,
+      0.76,
+      2.41
+    ]
+  },
+  "judge_error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g"
+}

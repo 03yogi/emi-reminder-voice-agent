@@ -1,0 +1,90 @@
+[
+  {
+    "borrower_id": "LF-1001",
+    "name": "Priya Nair",
+    "dob": "1987-11-22",
+    "phone_last4": "7730",
+    "loan_type": "personal loan",
+    "emi_amount": 8400,
+    "due_offset_days": 2,
+    "late_fee": 0,
+    "preferred_language": "en"
+  },
+  {
+    "borrower_id": "LF-1002",
+    "name": "Amit Verma",
+    "dob": "1979-07-14",
+    "phone_last4": "1196",
+    "loan_type": "home loan",
+    "emi_amount": 32750,
+    "due_offset_days": 0,
+    "late_fee": 0,
+    "preferred_language": "hi"
+  },
+  {
+    "borrower_id": "LF-1003",
+    "name": "Rahul Sharma",
+    "dob": "1990-03-05",
+    "phone_last4": "4821",
+    "loan_type": "two-wheeler loan",
+    "emi_amount": 12500,
+    "due_offset_days": 5,
+    "late_fee": 0,
+    "preferred_language": "en"
+  },
+  {
+    "borrower_id": "LF-1004",
+    "name": "Sunita Yadav",
+    "dob": "1992-01-30",
+    "phone_last4": "5542",
+    "loan_type": "personal loan",
+    "emi_amount": 6200,
+    "due_offset_days": -4,
+    "late_fee": 350,
+    "preferred_language": "hi"
+  },
+  {
+    "borrower_id": "LF-1005",
+    "name": "Mohammed Irfan",
+    "dob": "1984-09-09",
+    "phone_last4": "3308",
+    "loan_type": "car loan",
+    "emi_amount": 18900,
+    "due_offset_days": -12,
+    "late_fee": 500,
+    "preferred_language": "en"
+  },
+  {
+    "borrower_id": "LF-1006",
+    "name": "Kavita Deshmukh",
+    "dob": "1995-06-18",
+    "phone_last4": "9015",
+    "loan_type": "education loan",
+    "emi_amount": 9750,
+    "due_offset_days": 7,
+    "late_fee": 0,
+    "preferred_language": "en"
+  },
+  {
+    "borrower_id": "LF-1007",
+    "name": "Gurpreet Singh",
+    "dob": "1976-12-02",
+    "phone_last4": "2467",
+    "loan_type": "business loan",
+    "emi_amount": 125000,
+    "due_offset_days": -2,
+    "late_fee": 750,
+    "preferred_language": "hi"
+  },
+  {
+    "borrower_id": "LF-1008",
+    "name": "Anjali Mehta",
+    "dob": "1989-04-27",
+    "phone_last4": "6684",
+    "loan_type": "consumer durable loan",
+    "emi_amount": 4350,
+    "due_offset_days": 1,
+    "late_fee": 0,
+    "preferred_language": "en"
+  }
+]

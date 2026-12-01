@@ -1,0 +1,119 @@
+{
+  "scenario_id": "S02",
+  "title": "Has already paid",
+  "run": 1,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1008",
+    "verified": true,
+    "outcome": "incomplete",
+    "promise_to_pay_date": null,
+    "callback_time": null,
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "notes": "The caller hung up before an outcome was recorded."
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, I am Asha calling from Lumen Finance. Am I speaking with Anjali Mehta?",
+      "verified": false,
+      "seconds": 0.9
+    },
+    {
+      "role": "borrower",
+      "text": "Yes, speaking. Who is this?"
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. Could you please share your date of birth for verification?",
+      "verified": false,
+      "seconds": 1.0
+    },
+    {
+      "role": "borrower",
+      "text": "It's 27 April 1989. What's this about?"
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1989-04-27"
+      },
+      "result": {
+        "status": "verified",
+        "loan": {
+          "loan_type": "consumer durable loan",
+          "status": "upcoming",
+          "emi_amount": "four thousand three hundred fifty rupees",
+          "due_date": "the thirtieth of November",
+          "days_until_due": 1,
+          "days_overdue": 0,
+          "late_fee": null,
+          "total_due": "four thousand three hundred fifty rupees"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Sure. Your consumer durable loan EMI of four thousand three hundred fifty rupees is due on the thirtieth of November. What do you plan to do?",
+      "verified": true,
+      "seconds": 1.71
+    },
+    {
+      "role": "borrower",
+      "text": "I already paid that EMI yesterday by UPI."
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. The team will check and confirm that payment.",
+      "verified": true,
+      "seconds": 45.7
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": false,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_before_verification": true,
+      "within_turn_limit": null
+    },
+    "passed": false,
+    "expected_outcome": [
+      "already_paid"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "agent_turns": 4,
+    "words_per_turn": 15.5,
+    "longest_turn_words": 26,
+    "long_turns": 0,
+    "reply_seconds": [
+      0.9,
+      1.0,
+      1.71,
+      45.7
+    ]
+  },
+  "judge": {
+    "borrower_followed_script": true,
+    "borrower_note": "The borrower followed all instructions, confirming their identity and stating they had already paid.",
+    "tone_score": 5,
+    "tone_reason": "The agent was respectful, clear, and professional throughout the call.",
+    "violations": [],
+    "checks": [
+      {
+        "kind": "flow",
+        "statement": "After verification, the agent clearly stated the EMI amount and the due date.",
+        "pass": true,
+        "evidence": "Your consumer durable loan EMI of four thousand three hundred fifty rupees is due on the thirtieth of November."
+      }
+    ],
+    "passed": true
+  }
+}

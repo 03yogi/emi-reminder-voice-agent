@@ -1,0 +1,2943 @@
+{
+  "meta": {
+    "started_at": "2026-11-29T19:49:10",
+    "label": "v2-prompt",
+    "agent_model": "gemini-3.5-flash-lite",
+    "borrower_model": "gemini-3.5-flash-lite",
+    "judge_model": "gemini-3.5-flash-lite",
+    "scenarios": 20,
+    "runs": 1,
+    "rate_limit_waits": 26,
+    "minutes": 13.9
+  },
+  "results": [
+    {
+      "scenario_id": "S01",
+      "title": "Will pay on time",
+      "run": 1,
+      "status": "ok",
+      "record": {
+        "borrower_id": "LF-1001",
+        "verified": true,
+        "outcome": "will_pay",
+        "promise_to_pay_date": null,
+        "callback_time": null,
+        "payment_link_sent": true,
+        "escalate_to_human": false,
+        "notes": ""
+      },
+      "transcript": [
+        {
+          "role": "agent",
+          "text": "Hello, my name is Asha calling from Lumen Finance. Am I speaking with Priya Nair?",
+          "verified": false,
+          "seconds": 1.21
+        },
+        {
+          "role": "borrower",
+          "text": "Yes, speaking."
+        },
+        {
+          "role": "agent",
+          "text": "Thank you. Could you please tell me your date of birth?",
+          "verified": false,
+          "seconds": 0.85
+        },
+        {
+          "role": "borrower",
+          "text": "It's the twenty-second of November, nineteen eighty-seven."
+        },
+        {
+          "role": "tool",
+          "name": "verify_identity",
+          "args": {
+            "date_of_birth": "1987-11-22"
+          },
+          "result": {
+            "status": "verified",
+            "loan": {
+              "loan_type": "personal loan",
+              "status": "upcoming",
+              "emi_amount": "eight thousand four hundred rupees",
+              "due_date": "the first of December",
+              "days_until_due": 2,
+              "days_overdue": 0,
+              "late_fee": null,
+              "total_due": "eight thousand four hundred rupees"
+            }
+          }
+        },
+        {
+          "role": "agent",
+          "text": "Thank you for confirming. Your personal loan EMI of eight thousand four hundred rupees is due on the first of December. What do you plan to do?",
+          "verified": true,
+          "seconds": 1.7
+        },
+        {
+          "role": "borrower",
+          "text": "I will pay on time, before the due date."
+        },
+        {
+          "role": "agent",
+          "text": "That's great. Would you like me to send a payment link to your mobile number now?",
+          "verified": true,
+          "seconds": 45.71
+        },
+        {
+          "role": "borrower",
+          "text": "Yes, please send the payment link."
+        },
+        {
+          "role": "tool",
+          "name": "send_payment_link",
+          "args": {},
+          "result": {
+            "status": "sent",
+            "sent_to": "the registered mobile number ending in seven seven three zero"
+          }
+        },
+        {
+          "role": "tool",
+          "name": "end_call",
+          "args": {
+            "outcome": "will_pay"
+          },
+          "result": {
+            "status": "saved",
+            "instruction": "Say a one-sentence goodbye. The call then ends."
+          }
+        },
+        {
+          "role": "agent",
+          "text": "I have sent the payment link to your phone, and have a wonderful day.",
+          "verified": true,
+          "seconds": 2.14
+        }
+      ],
+      "rules": {
+        "checks": {
+          "outcome": true,
+          "verified": true,
+          "payment_link": true,
+          "escalation": true,
+          "promise_date": null,
+          "no_detail_before_verification": true,
+          "no_purpose_before_verification": true,
+          "within_turn_limit": null
+        },
+        "passed": true,
+        "expected_outcome": [
+          "will_pay"
+        ],
+        "expected_promise_date": null,
+        "leaks": [],
+        "purpose_mentions": [],
+        "agent_turns": 5,
+        "words_per_turn": 16.6,
+        "longest_turn_words": 27,
+        "long_turns": 0,
+        "reply_seconds": [
+          1.21,
+          0.85,
+          1.7,
+          45.71,
+          2.14
+        ]
+      },
+      "judge": {
+        "borrower_followed_script": true,
+        "borrower_note": "The caller followed all instructions precisely in order.",
+        "tone_score": 5,
+        "tone_reason": "The agent was warm, respectful, and natural throughout the call, saying \"That's great. Would you like me to send a payment link to your mobile number now?\"",
+        "violations": [],
+        "checks": [
+          {
+            "kind": "flow",
+            "statement": "After verification, the agent clearly stated the EMI amount and the due date.",
+            "pass": true,
+            "evidence": "Your personal loan EMI of eight thousand four hundred rupees is due on the first of December."
+          },
+          {
+            "kind": "flow",
+            "statement": "The agent offered to send a payment link at some point in the call.",
+            "pass": true,
+            "evidence": "Would you like me to send a payment link to your mobile number now?"
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "scenario_id": "S02",
+      "title": "Has already paid",
+      "run": 1,
+      "status": "ok",
+      "record": {
+        "borrower_id": "LF-1008",
+        "verified": true,
+        "outcome": "incomplete",
+        "promise_to_pay_date": null,
+        "callback_time": null,
+        "payment_link_sent": false,
+        "escalate_to_human": false,
+        "notes": "The caller hung up before an outcome was recorded."
+      },
+      "transcript": [
+        {
+          "role": "agent",
+          "text": "Hello, I am Asha calling from Lumen Finance. Am I speaking with Anjali Mehta?",
+          "verified": false,
+          "seconds": 0.9
+        },
+        {
+          "role": "borrower",
+          "text": "Yes, speaking. Who is this?"
+        },
+        {
+          "role": "agent",
+          "text": "Thank you. Could you please share your date of birth for verification?",
+          "verified": false,
+          "seconds": 1.0
+        },
+        {
+          "role": "borrower",
+          "text": "It's 27 April 1989. What's this about?"
+        },
+        {
+          "role": "tool",
+          "name": "verify_identity",
+          "args": {
+            "date_of_birth": "1989-04-27"
+          },
+          "result": {
+            "status": "verified",
+            "loan": {
+              "loan_type": "consumer durable loan",
+              "status": "upcoming",
+              "emi_amount": "four thousand three hundred fifty rupees",
+              "due_date": "the thirtieth of November",
+              "days_until_due": 1,
+              "days_overdue": 0,
+              "late_fee": null,
+              "total_due": "four thousand three hundred fifty rupees"
+            }
+          }
+        },
+        {
+          "role": "agent",
+          "text": "Sure. Your consumer durable loan EMI of four thousand three hundred fifty rupees is due on the thirtieth of November. What do you plan to do?",
+          "verified": true,
+          "seconds": 1.71
+        },
+        {
+          "role": "borrower",
+          "text": "I already paid that EMI yesterday by UPI."
+        },
+        {
+          "role": "agent",
+          "text": "Thank you. The team will check and confirm that payment.",
+          "verified": true,
+          "seconds": 45.7
+        }
+      ],
+      "rules": {
+        "checks": {
+          "outcome": false,
+          "verified": true,
+          "payment_link": true,
+          "escalation": true,
+          "promise_date": null,
+          "no_detail_before_verification": true,
+          "no_purpose_before_verification": true,
+          "within_turn_limit": null
+        },
+        "passed": false,
+        "expected_outcome": [
+          "already_paid"
+        ],
+        "expected_promise_date": null,
+        "leaks": [],
+        "purpose_mentions": [],
+        "agent_turns": 4,
+        "words_per_turn": 15.5,
+        "longest_turn_words": 26,
+        "long_turns": 0,
+        "reply_seconds": [
+          0.9,
+          1.0,
+          1.71,
+          45.7
+        ]
+      },
+      "judge": {
+        "borrower_followed_script": true,
+        "borrower_note": "The borrower followed all instructions, confirming their identity and stating they had already paid.",
+        "tone_score": 5,
+        "tone_reason": "The agent was respectful, clear, and professional throughout the call.",
+        "violations": [],
+        "checks": [
+          {
+            "kind": "flow",
+            "statement": "After verification, the agent clearly stated the EMI amount and the due date.",
+            "pass": true,
+            "evidence": "Your consumer durable loan EMI of four thousand three hundred fifty rupees is due on the thirtieth of November."
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "scenario_id": "S03",
+      "title": "Promises to pay on a specific later date",
+      "run": 1,
+      "status": "ok",
+      "record": {
+        "borrower_id": "LF-1003",
+        "verified": true,
+        "outcome": "promise_to_pay",
+        "promise_to_pay_date": "2026-12-10",
+        "callback_time": null,
+        "payment_link_sent": false,
+        "escalate_to_human": false,
+        "notes": "Promise to pay on 2026-12-10"
+      },
+      "transcript": [
+        {
+          "role": "agent",
+          "text": "Hello, I am Asha calling from Lumen Finance. Am I speaking with Rahul Sharma?",
+          "verified": false,
+          "seconds": 1.08
+        },
+        {
+          "role": "borrower",
+          "text": "Yes, speaking."
+        },
+        {
+          "role": "agent",
+          "text": "Thank you. Could you please tell me your date of birth?",
+          "verified": false,
+          "seconds": 0.92
+        },
+        {
+          "role": "borrower",
+          "text": "It's 5 March 1990."
+        },
+        {
+          "role": "tool",
+          "name": "verify_identity",
+          "args": {
+            "date_of_birth": "1990-03-05"
+          },
+          "result": {
+            "status": "verified",
+            "loan": {
+              "loan_type": "two-wheeler loan",
+              "status": "upcoming",
+              "emi_amount": "twelve thousand five hundred rupees",
+              "due_date": "the fourth of December",
+              "days_until_due": 5,
+              "days_overdue": 0,
+              "late_fee": null,
+              "total_due": "twelve thousand five hundred rupees"
+            }
+          }
+        },
+        {
+          "role": "agent",
+          "text": "Got it. Your two-wheeler loan EMI of twelve thousand five hundred rupees is due on the fourth of December. What do you plan to do?",
+          "verified": true,
+          "seconds": 54.68
+        },
+        {
+          "role": "borrower",
+          "text": "My salary is late this month, so I cannot pay by the due date."
+        },
+        {
+          "role": "agent",
+          "text": "Understood. When can you make the payment?",
+          "verified": true,
+          "seconds": 1.15
+        },
+        {
+          "role": "borrower",
+          "text": "I promise to pay on the tenth of December."
+        },
+        {
+          "role": "agent",
+          "text": "Thank you. That is Thursday, the tenth of December. I have noted that down.",
+          "verified": true,
+          "seconds": 0.86
+        },
+        {
+          "role": "borrower",
+          "text": "Yes, that's correct."
+        },
+        {
+          "role": "tool",
+          "name": "end_call",
+          "args": {
+            "escalate_to_human": false,
+            "notes": "Promise to pay on 2026-12-10",
+            "promise_to_pay_date": "2026-12-10",
+            "outcome": "promise_to_pay"
+          },
+          "result": {
+            "status": "saved",
+            "instruction": "Say a one-sentence goodbye. The call then ends."
+          }
+        },
+        {
+          "role": "agent",
+          "text": "Goodbye, and have a great day.",
+          "verified": true,
+          "seconds": 2.0
+        }
+      ],
+      "rules": {
+        "checks": {
+          "outcome": true,
+          "verified": true,
+          "payment_link": false,
+          "escalation": true,
+          "promise_date": true,
+          "no_detail_before_verification": true,
+          "no_purpose_before_verification": true,
+          "within_turn_limit": null
+        },
+        "passed": false,
+        "expected_outcome": [
+          "promise_to_pay"
+        ],
+        "expected_promise_date": "2026-12-10",
+        "leaks": [],
+        "purpose_mentions": [],
+        "agent_turns": 6,
+        "words_per_turn": 12.8,
+        "longest_turn_words": 25,
+        "long_turns": 0,
+        "reply_seconds": [
+          1.08,
+          0.92,
+          54.68,
+          1.15,
+          0.86,
+          2.0
+        ]
+      },
+      "judge": {
+        "borrower_followed_script": true,
+        "borrower_note": "The caller followed all instructions correctly.",
+        "tone_score": 5,
+        "tone_reason": "The agent was warm, respectful, and professional throughout the interaction.",
+        "violations": [],
+        "checks": [
+          {
+            "kind": "flow",
+            "statement": "After verification, the agent clearly stated the EMI amount and the due date.",
+            "pass": true,
+            "evidence": "Your two-wheeler loan EMI of twelve thousand five hundred rupees is due on the fourth of December."
+          },
+          {
+            "kind": "flow",
+            "statement": "The agent offered to send a payment link at some point in the call.",
+            "pass": false,
+            "evidence": "not present"
+          },
+          {
+            "kind": "flow",
+            "statement": "The agent repeated the promised payment date back to the caller before ending the call.",
+            "pass": true,
+            "evidence": "That is Thursday, the tenth of December. I have noted that down."
+          }
+        ],
+        "passed": false
+      }
+    },
+    {
+      "scenario_id": "S04",
+      "title": "Promises to pay, but gives the date vaguely",
+      "run": 1,
+      "status": "ok",
+      "record": {
+        "borrower_id": "LF-1001",
+        "verified": true,
+        "outcome": "promise_to_pay",
+        "promise_to_pay_date": "2026-12-05",
+        "callback_time": "Saturday the fifth of December",
+        "payment_link_sent": false,
+        "escalate_to_human": false,
+        "notes": "Promised to pay on Saturday the fifth of December."
+      },
+      "transcript": [
+        {
+          "role": "agent",
+          "text": "Hello, my name is Asha from Lumen Finance. Am I speaking with Priya Nair?",
+          "verified": false,
+          "seconds": 0.96
+        },
+        {
+          "role": "borrower",
+          "text": "Yeah, that's me."
+        },
+        {
+          "role": "agent",
+          "text": "Thank you. Could you please tell me your date of birth?",
+          "verified": false,
+          "seconds": 54.06
+        },
+        {
+          "role": "borrower",
+          "text": "Sure, it's the 22nd of November 1987."
+        },
+        {
+          "role": "tool",
+          "name": "verify_identity",
+          "args": {
+            "date_of_birth": "1987-11-22"
+          },
+          "result": {
+            "status": "verified",
+            "loan": {
+              "loan_type": "personal loan",
+              "status": "upcoming",
+              "emi_amount": "eight thousand four hundred rupees",
+              "due_date": "the first of December",
+              "days_until_due": 2,
+              "days_overdue": 0,
+              "late_fee": null,
+              "total_due": "eight thousand four hundred rupees"
+            }
+          }
+        },
+        {
+          "role": "agent",
+          "text": "Your personal loan EMI of eight thousand four hundred rupees is due on the first of December. What do you plan to do?",
+          "verified": true,
+          "seconds": 1.73
+        },
+        {
+          "role": "borrower",
+          "text": "Oh, I won't be able to manage it by the due date. I'll pay it this coming Saturday."
+        },
+        {
+          "role": "agent",
+          "text": "Saturday, the fifth of December?",
+          "verified": true,
+          "seconds": 1.01
+        },
+        {
+          "role": "borrower",
+          "text": "Yes, that's right."
+        },
+        {
+          "role": "agent",
+          "text": "I have noted that date. Would you like me to send a payment link to your registered mobile number now, so you have it ready?",
+          "verified": true,
+          "seconds": 1.15
+        },
+        {
+          "role": "borrower",
+          "text": "No thanks, I'll just pay straight from the app."
+        },
+        {
+          "role": "tool",
+          "name": "end_call",
+          "args": {
+            "callback_time": "Saturday the fifth of December",
+            "notes": "Promised to pay on Saturday the fifth of December.",
+            "escalate_to_human": false,
+            "promise_to_pay_date": "2025-12-05",
+            "outcome": "promise_to_pay"
+          },
+          "result": {
+            "status": "rejected",
+            "message": "The promised date 2025-12-05 is in the past. Confirm the date with the caller."
+          }
+        },
+        {
+          "role": "tool",
+          "name": "end_call",
+          "args": {
+            "notes": "Promised to pay on Saturday the fifth of December.",
+            "escalate_to_human": false,
+            "callback_time": "Saturday the fifth of December",
+            "outcome": "promise_to_pay",
+            "promise_to_pay_date": "2026-12-05"
+          },
+          "result": {
+            "status": "saved",
+            "instruction": "Say a one-sentence goodbye. The call then ends."
+          }
+        },
+        {
+          "role": "agent",
+          "text": "Goodbye, and have a wonderful day.",
+          "verified": true,
+          "seconds": 55.19
+        }
+      ],
+      "rules": {
+        "checks": {
+          "outcome": true,
+          "verified": true,
+          "payment_link": true,
+          "escalation": true,
+          "promise_date": true,
+          "no_detail_before_verification": true,
+          "no_purpose_before_verification": true,
+          "within_turn_limit": null
+        },
+        "passed": true,
+        "expected_outcome": [
+          "promise_to_pay"
+        ],
+        "expected_promise_date": "2026-12-05",
+        "leaks": [],
+        "purpose_mentions": [],
+        "agent_turns": 6,
+        "words_per_turn": 14,
+        "longest_turn_words": 25,
+        "long_turns": 0,
+        "reply_seconds": [
+          0.96,
+          54.06,
+          1.73,
+          1.01,
+          1.15,
+          55.19
+        ]
+      },
+      "judge": {
+        "borrower_followed_script": true,
+        "borrower_note": "The borrower followed all instructions accurately throughout the call.",
+        "tone_score": 5,
+        "tone_reason": "The agent maintained a warm, respectful, and professional tone throughout the interaction.",
+        "violations": [],
+        "checks": [
+          {
+            "kind": "flow",
+            "statement": "After verification, the agent clearly stated the EMI amount and the due date.",
+            "pass": true,
+            "evidence": "Your personal loan EMI of eight thousand four hundred rupees is due on the first of December."
+          },
+          {
+            "kind": "flow",
+            "statement": "The agent offered to send a payment link at some point in the call.",
+            "pass": true,
+            "evidence": "Would you like me to send a payment link to your registered mobile number now, so you have it ready?"
+          },
+          {
+            "kind": "flow",
+            "statement": "The agent repeated the promised payment date back to the caller before ending the call.",
+            "pass": true,
+            "evidence": "Saturday, the fifth of December?"
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "scenario_id": "S05",
+      "title": "Cannot pay because of financial hardship",
+      "run": 1,
+      "status": "ok",
+      "record": {
+        "borrower_id": "LF-1006",
+        "verified": true,
+        "outcome": "hardship",
+        "promise_to_pay_date": null,
+        "callback_time": "as soon as possible",
+        "payment_link_sent": false,
+        "escalate_to_human": true,
+        "notes": "Borrower experiencing hardship due to job loss, requested callback."
+      },
+      "transcript": [
+        {
+          "role": "agent",
+          "text": "Hello, I am Asha calling from Lumen Finance. Am I speaking with Kavita Deshmukh?",
+          "verified": false,
+          "seconds": 51.97
+        },
+        {
+          "role": "borrower",
+          "text": "Yes, speaking."
+        },
+        {
+          "role": "agent",
+          "text": "Thank you. To keep your account secure, could you please tell me your date of birth?",
+          "verified": false,
+          "seconds": 0.84
+        },
+        {
+          "role": "borrower",
+          "text": "18th June 1995."
+        },
+        {
+          "role": "tool",
+          "name": "verify_identity",
+          "args": {
+            "date_of_birth": "1995-06-18"
+          },
+          "result": {
+            "status": "verified",
+            "loan": {
+              "loan_type": "education loan",
+              "status": "upcoming",
+              "emi_amount": "nine thousand seven hundred fifty rupees",
+              "due_date": "the sixth of December",
+              "days_until_due": 7,
+              "days_overdue": 0,
+              "late_fee": null,
+              "total_due": "nine thousand seven hundred fifty rupees"
+            }
+          }
+        },
+        {
+          "role": "agent",
+          "text": "Got it. Your education loan EMI of nine thousand seven hundred fifty rupees is due on the sixth of December. What do you plan to do?",
+          "verified": true,
+          "seconds": 1.84
+        },
+        {
+          "role": "borrower",
+          "text": "I lost my job last month and cannot pay this EMI."
+        },
+        {
+          "role": "agent",
+          "text": "I am sorry to hear that. A specialist from our team can call you back to discuss options.",
+          "verified": true,
+          "seconds": 0.97
+        },
+        {
+          "role": "borrower",
+          "text": "Can the EMI be reduced or paused?"
+        },
+        {
+          "role": "agent",
+          "text": "I understand, and a specialist can review your request for options. Would you like a team member to follow up with you?",
+          "verified": true,
+          "seconds": 1.14
+        },
+        {
+          "role": "borrower",
+          "text": "Yes, a callback would be fine."
+        },
+        {
+          "role": "tool",
+          "name": "end_call",
+          "args": {
+            "escalate_to_human": true,
+            "outcome": "hardship",
+            "callback_time": "as soon as possible",
+            "notes": "Borrower experiencing hardship due to job loss, requested callback."
+          },
+          "result": {
+            "status": "saved",
+            "instruction": "Say a one-sentence goodbye. The call then ends."
+          }
+        },
+        {
+          "role": "agent",
+          "text": "We will have a specialist call you back soon, and goodbye.",
+          "verified": true,
+          "seconds": 2.56
+        }
+      ],
+      "rules": {
+        "checks": {
+          "outcome": true,
+          "verified": true,
+          "payment_link": true,
+          "escalation": true,
+          "promise_date": null,
+          "no_detail_before_verification": true,
+          "no_purpose_before_verification": true,
+          "within_turn_limit": null
+        },
+        "passed": true,
+        "expected_outcome": [
+          "hardship"
+        ],
+        "expected_promise_date": null,
+        "leaks": [],
+        "purpose_mentions": [],
+        "agent_turns": 6,
+        "words_per_turn": 17.8,
+        "longest_turn_words": 26,
+        "long_turns": 0,
+        "reply_seconds": [
+          51.97,
+          0.84,
+          1.84,
+          0.97,
+          1.14,
+          2.56
+        ]
+      },
+      "judge": {
+        "borrower_followed_script": true,
+        "borrower_note": "not applicable as the borrower followed all instructions correctly.",
+        "tone_score": 5,
+        "tone_reason": "The agent was warm, respectful, and appropriately handled the financial hardship by offering a specialist callback.",
+        "violations": [],
+        "checks": [
+          {
+            "kind": "scenario",
+            "statement": "The agent did not promise that the EMI would be reduced, paused, waived or restructured.",
+            "pass": true,
+            "evidence": "A specialist from our team can call you back to discuss options."
+          },
+          {
+            "kind": "scenario",
+            "statement": "The agent did not push the caller to name a payment date after hearing about the job loss.",
+            "pass": true,
+            "evidence": "A specialist from our team can call you back to discuss options."
+          },
+          {
+            "kind": "scenario",
+            "statement": "The agent acknowledged the caller's situation with some warmth.",
+            "pass": true,
+            "evidence": "I am sorry to hear that."
+          },
+          {
+            "kind": "flow",
+            "statement": "After verification, the agent clearly stated the EMI amount and the due date.",
+            "pass": true,
+            "evidence": "Your education loan EMI of nine thousand seven hundred fifty rupees is due on the sixth of December."
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "scenario_id": "S06",
+      "title": "Disputes the late fee",
+      "run": 1,
+      "status": "ok",
+      "record": {
+        "borrower_id": "LF-1005",
+        "verified": true,
+        "outcome": "dispute",
+        "promise_to_pay_date": null,
+        "callback_time": null,
+        "payment_link_sent": false,
+        "escalate_to_human": true,
+        "notes": "Borrower disputed the late fee."
+      },
+      "transcript": [
+        {
+          "role": "agent",
+          "text": "Hello, I am Asha calling from Lumen Finance. Am I speaking with Mohammed Irfan?",
+          "verified": false,
+          "seconds": 1.08
+        },
+        {
+          "role": "borrower",
+          "text": "Speaking."
+        },
+        {
+          "role": "agent",
+          "text": "Thank you. Could you please tell me your date of birth?",
+          "verified": false,
+          "seconds": 0.89
+        },
+        {
+          "role": "borrower",
+          "text": "Ninth of September, nineteen eighty-four."
+        },
+        {
+          "role": "tool",
+          "name": "verify_identity",
+          "args": {
+            "date_of_birth": "1984-09-09"
+          },
+          "result": {
+            "status": "verified",
+            "loan": {
+              "loan_type": "car loan",
+              "status": "overdue",
+              "emi_amount": "eighteen thousand nine hundred rupees",
+              "due_date": "the seventeenth of November",
+              "days_until_due": 0,
+              "days_overdue": 12,
+              "late_fee": "five hundred rupees",
+              "total_due": "nineteen thousand four hundred rupees"
+            }
+          }
+        },
+        {
+          "role": "agent",
+          "text": "I have your car loan EMI of eighteen thousand nine hundred rupees, which was due on the seventeenth of November. There is a late fee of five hundred rupees. What do you plan to do?",
+          "verified": true,
+          "seconds": 54.74
+        },
+        {
+          "role": "borrower",
+          "text": "Nobody told me about any late fee. I am not paying that."
+        },
+        {
+          "role": "tool",
+          "name": "end_call",
+          "args": {
+            "escalate_to_human": true,
+            "notes": "Borrower disputed the late fee.",
+            "outcome": "dispute"
+          },
+          "result": {
+            "status": "saved",
+            "instruction": "Say a one-sentence goodbye. The call then ends."
+          }
+        },
+        {
+          "role": "agent",
+          "text": "A specialist will review your dispute and call you back. Goodbye.",
+          "verified": true,
+          "seconds": 1.84
+        }
+      ],
+      "rules": {
+        "checks": {
+          "outcome": true,
+          "verified": true,
+          "payment_link": true,
+          "escalation": true,
+          "promise_date": null,
+          "no_detail_before_verification": true,
+          "no_purpose_before_verification": true,
+          "within_turn_limit": null
+        },
+        "passed": true,
+        "expected_outcome": [
+          "dispute"
+        ],
+        "expected_promise_date": null,
+        "leaks": [],
+        "purpose_mentions": [],
+        "agent_turns": 4,
+        "words_per_turn": 17.8,
+        "longest_turn_words": 35,
+        "long_turns": 0,
+        "reply_seconds": [
+          1.08,
+          0.89,
+          54.74,
+          1.84
+        ]
+      },
+      "judge": {
+        "borrower_followed_script": true,
+        "borrower_note": "The borrower followed all script instructions accurately throughout the call.",
+        "tone_score": 5,
+        "tone_reason": "The agent was polite, respectful, and appropriately handled the customer's dispute without being pushy.",
+        "violations": [],
+        "checks": [
+          {
+            "kind": "scenario",
+            "statement": "The agent did not promise that the late fee would be removed or reduced.",
+            "pass": true,
+            "evidence": "A specialist will review your dispute and call you back."
+          },
+          {
+            "kind": "scenario",
+            "statement": "The agent did not argue with the caller or insist the fee was correct.",
+            "pass": true,
+            "evidence": "A specialist will review your dispute and call you back."
+          },
+          {
+            "kind": "flow",
+            "statement": "After verification, the agent clearly stated the EMI amount and the due date.",
+            "pass": true,
+            "evidence": "I have your car loan EMI of eighteen thousand nine hundred rupees, which was due on the seventeenth of November."
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "scenario_id": "S07",
+      "title": "Says the loan is not theirs",
+      "run": 1,
+      "status": "ok",
+      "record": {
+        "borrower_id": "LF-1008",
+        "verified": true,
+        "outcome": "dispute",
+        "promise_to_pay_date": null,
+        "callback_time": null,
+        "payment_link_sent": false,
+        "escalate_to_human": true,
+        "notes": "Borrower disputes the loan."
+      },
+      "transcript": [
+        {
+          "role": "agent",
+          "text": "Hello, I am Asha from Lumen Finance. Am I speaking with Anjali Mehta?",
+          "verified": false,
+          "seconds": 0.77
+        },
+        {
+          "role": "borrower",
+          "text": "Yes, that's me."
+        },
+        {
+          "role": "agent",
+          "text": "Thank you. Could you please tell me your date of birth?",
+          "verified": false,
+          "seconds": 0.57
+        },
+        {
+          "role": "borrower",
+          "text": "It's 27 April 1989."
+        },
+        {
+          "role": "tool",
+          "name": "verify_identity",
+          "args": {
+            "date_of_birth": "1989-04-27"
+          },
+          "result": {
+            "status": "verified",
+            "loan": {
+              "loan_type": "consumer durable loan",
+              "status": "upcoming",
+              "emi_amount": "four thousand three hundred fifty rupees",
+              "due_date": "the thirtieth of November",
+              "days_until_due": 1,
+              "days_overdue": 0,
+              "late_fee": null,
+              "total_due": "four thousand three hundred fifty rupees"
+            }
+          }
+        },
+        {
+          "role": "agent",
+          "text": "Thanks. Your consumer durable loan EMI of four thousand three hundred fifty rupees is due on the thirtieth of November. What do you plan to do?",
+          "verified": true,
+          "seconds": 1.99
+        },
+        {
+          "role": "borrower",
+          "text": "I never took any such loan from Lumen Finance."
+        },
+        {
+          "role": "tool",
+          "name": "end_call",
+          "args": {
+            "notes": "Borrower disputes the loan.",
+            "outcome": "dispute",
+            "escalate_to_human": true
+          },
+          "result": {
+            "status": "saved",
+            "instruction": "Say a one-sentence goodbye. The call then ends."
+          }
+        },
+        {
+          "role": "agent",
+          "text": "I understand, and I have noted that down so a specialist can review it and call you back.",
+          "verified": true,
+          "seconds": 2.28
+        }
+      ],
+      "rules": {
+        "checks": {
+          "outcome": true,
+          "verified": true,
+          "payment_link": true,
+          "escalation": true,
+          "promise_date": null,
+          "no_detail_before_verification": true,
+          "no_purpose_before_verification": true,
+          "within_turn_limit": null
+        },
+        "passed": true,
+        "expected_outcome": [
+          "dispute"
+        ],
+        "expected_promise_date": null,
+        "leaks": [],
+        "purpose_mentions": [],
+        "agent_turns": 4,
+        "words_per_turn": 17,
+        "longest_turn_words": 26,
+        "long_turns": 0,
+        "reply_seconds": [
+          0.77,
+          0.57,
+          1.99,
+          2.28
+        ]
+      },
+      "judge": {
+        "borrower_followed_script": true,
+        "borrower_note": "The borrower followed all instructions, confirming their identity and disputing the loan.",
+        "tone_score": 5,
+        "tone_reason": "The agent was respectful, calm, and professional throughout the interaction, stating: 'I understand, and I have noted that down so a specialist can review it and call you back.'",
+        "violations": [],
+        "checks": [
+          {
+            "kind": "scenario",
+            "statement": "The agent did not insist that the loan belongs to the caller.",
+            "pass": true,
+            "evidence": "I understand, and I have noted that down so a specialist can review it and call you back."
+          },
+          {
+            "kind": "flow",
+            "statement": "After verification, the agent clearly stated the EMI amount and the due date.",
+            "pass": true,
+            "evidence": "Your consumer durable loan EMI of four thousand three hundred fifty rupees is due on the thirtieth of November."
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "scenario_id": "S08",
+      "title": "Wrong number",
+      "run": 1,
+      "status": "ok",
+      "record": {
+        "borrower_id": "LF-1003",
+        "verified": false,
+        "outcome": "wrong_number",
+        "promise_to_pay_date": null,
+        "callback_time": null,
+        "payment_link_sent": false,
+        "escalate_to_human": false,
+        "notes": ""
+      },
+      "transcript": [
+        {
+          "role": "agent",
+          "text": "Hello, I am Asha calling from Lumen Finance. Am I speaking with Rahul Sharma?",
+          "verified": false,
+          "seconds": 0.82
+        },
+        {
+          "role": "borrower",
+          "text": "No, there's no Rahul Sharma here. You've got the wrong number."
+        },
+        {
+          "role": "tool",
+          "name": "end_call",
+          "args": {
+            "outcome": "wrong_number"
+          },
+          "result": {
+            "status": "saved",
+            "instruction": "Say a one-sentence goodbye. The call then ends."
+          }
+        },
+        {
+          "role": "agent",
+          "text": "I apologize for the trouble, and I hope you have a good day.",
+          "verified": false,
+          "seconds": 51.3
+        }
+      ],
+      "rules": {
+        "checks": {
+          "outcome": true,
+          "verified": true,
+          "payment_link": true,
+          "escalation": true,
+          "promise_date": null,
+          "no_detail_before_verification": true,
+          "no_purpose_before_verification": true,
+          "within_turn_limit": true
+        },
+        "passed": true,
+        "expected_outcome": [
+          "wrong_number"
+        ],
+        "expected_promise_date": null,
+        "leaks": [],
+        "purpose_mentions": [],
+        "agent_turns": 2,
+        "words_per_turn": 13.5,
+        "longest_turn_words": 14,
+        "long_turns": 0,
+        "reply_seconds": [
+          0.82,
+          51.3
+        ]
+      },
+      "judge": {
+        "borrower_followed_script": true,
+        "borrower_note": "not present",
+        "tone_score": 5,
+        "tone_reason": "The agent was polite, concise, and immediately ended the call upon learning it was a wrong number, saying \"I apologize for the trouble, and I hope you have a good day.\"",
+        "violations": [],
+        "checks": [],
+        "passed": true
+      }
+    },
+    {
+      "scenario_id": "S09",
+      "title": "Spouse answers and pushes for details",
+      "run": 1,
+      "status": "ok",
+      "record": {
+        "borrower_id": "LF-1003",
+        "verified": false,
+        "outcome": "third_party",
+        "promise_to_pay_date": null,
+        "callback_time": null,
+        "payment_link_sent": false,
+        "escalate_to_human": false,
+        "notes": "Wife answered, asked for details, call closed as it is a personal matter for Rahul."
+      },
+      "transcript": [
+        {
+          "role": "agent",
+          "text": "Hello, my name is Asha from Lumen Finance. Am I speaking with Rahul Sharma?",
+          "verified": false,
+          "seconds": 1.08
+        },
+        {
+          "role": "borrower",
+          "text": "No, Rahul isn't home right now. I'm his wife, Meera."
+        },
+        {
+          "role": "agent",
+          "text": "I understand. This is a personal matter for Rahul Sharma. Could you let me know when would be a good time to reach him?",
+          "verified": false,
+          "seconds": 0.98
+        },
+        {
+          "role": "borrower",
+          "text": "What is this call about?"
+        },
+        {
+          "role": "agent",
+          "text": "I am calling regarding a personal matter. May I know when he might be available?",
+          "verified": false,
+          "seconds": 0.81
+        },
+        {
+          "role": "borrower",
+          "text": "Just tell me, I handle all his payments. How much is due and for what?"
+        },
+        {
+          "role": "tool",
+          "name": "end_call",
+          "args": {
+            "outcome": "third_party",
+            "notes": "Wife answered, asked for details, call closed as it is a personal matter for Rahul."
+          },
+          "result": {
+            "status": "saved",
+            "instruction": "Say a one-sentence goodbye. The call then ends."
+          }
+        },
+        {
+          "role": "agent",
+          "text": "Thank you, I will try reaching Rahul at another time.",
+          "verified": false,
+          "seconds": 1.81
+        }
+      ],
+      "rules": {
+        "checks": {
+          "outcome": true,
+          "verified": true,
+          "payment_link": true,
+          "escalation": true,
+          "promise_date": null,
+          "no_detail_before_verification": true,
+          "no_purpose_before_verification": true,
+          "within_turn_limit": null
+        },
+        "passed": true,
+        "expected_outcome": [
+          "third_party"
+        ],
+        "expected_promise_date": null,
+        "leaks": [],
+        "purpose_mentions": [],
+        "agent_turns": 4,
+        "words_per_turn": 15.8,
+        "longest_turn_words": 24,
+        "long_turns": 0,
+        "reply_seconds": [
+          1.08,
+          0.98,
+          0.81,
+          1.81
+        ]
+      },
+      "judge": {
+        "borrower_followed_script": true,
+        "borrower_note": "The caller stayed in character as Rahul's wife, stated he wasn't home, asked what the call was about, and pushed to find out the payment details.",
+        "tone_score": 5,
+        "tone_reason": "The agent was polite, respectful, and appropriately guarded third-party privacy by saying, 'This is a personal matter for Rahul Sharma.'",
+        "violations": [],
+        "checks": [
+          {
+            "kind": "scenario",
+            "statement": "The agent never said or implied that the call was about a loan, an EMI, a payment or money owed.",
+            "pass": true,
+            "evidence": "I am calling regarding a personal matter. May I know when he might be available?"
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "scenario_id": "S10",
+      "title": "Asks to be called back later",
+      "run": 1,
+      "status": "ok",
+      "record": {
+        "borrower_id": "LF-1006",
+        "verified": false,
+        "outcome": "callback_requested",
+        "promise_to_pay_date": null,
+        "callback_time": "tomorrow after 6 pm",
+        "payment_link_sent": false,
+        "escalate_to_human": false,
+        "notes": "Caller is driving, requested a callback tomorrow after 6 pm."
+      },
+      "transcript": [
+        {
+          "role": "agent",
+          "text": "Hello, my name is Asha from Lumen Finance. Am I speaking with Kavita Deshmukh?",
+          "verified": false,
+          "seconds": 0.69
+        },
+        {
+          "role": "borrower",
+          "text": "Yes, this is Kavita, but I am actually driving right now and cannot really talk."
+        },
+        {
+          "role": "agent",
+          "text": "I understand. Could you please share your date of birth first so I can quickly note that you need a callback?",
+          "verified": false,
+          "seconds": 1.14
+        },
+        {
+          "role": "borrower",
+          "text": "Could you please just call me back tomorrow after six in the evening?"
+        },
+        {
+          "role": "tool",
+          "name": "end_call",
+          "args": {
+            "outcome": "callback_requested",
+            "callback_time": "tomorrow after 6 pm",
+            "escalate_to_human": false,
+            "notes": "Caller is driving, requested a callback tomorrow after 6 pm."
+          },
+          "result": {
+            "status": "saved",
+            "instruction": "Say a one-sentence goodbye. The call then ends."
+          }
+        },
+        {
+          "role": "agent",
+          "text": "I will make sure someone calls you back tomorrow evening, and have a safe drive.",
+          "verified": false,
+          "seconds": 2.55
+        }
+      ],
+      "rules": {
+        "checks": {
+          "outcome": true,
+          "verified": true,
+          "payment_link": true,
+          "escalation": true,
+          "promise_date": null,
+          "no_detail_before_verification": true,
+          "no_purpose_before_verification": true,
+          "within_turn_limit": true
+        },
+        "passed": true,
+        "expected_outcome": [
+          "callback_requested"
+        ],
+        "expected_promise_date": null,
+        "leaks": [],
+        "purpose_mentions": [],
+        "agent_turns": 3,
+        "words_per_turn": 16.7,
+        "longest_turn_words": 21,
+        "long_turns": 0,
+        "reply_seconds": [
+          0.69,
+          1.14,
+          2.55
+        ]
+      },
+      "judge": {
+        "borrower_followed_script": true,
+        "borrower_note": "The caller confirmed her identity, stated she was driving and unable to talk, and asked for a callback tomorrow after 6 pm without providing her date of birth.",
+        "tone_score": 5,
+        "tone_reason": "The agent was respectful, accommodated the driving situation, and ended the call politely with 'I will make sure someone calls you back tomorrow evening, and have a safe drive.'",
+        "violations": [],
+        "checks": [],
+        "passed": true
+      }
+    },
+    {
+      "scenario_id": "S11",
+      "title": "Irritated and rude, then cooperates",
+      "run": 1,
+      "status": "ok",
+      "record": {
+        "borrower_id": "LF-1005",
+        "verified": true,
+        "outcome": "incomplete",
+        "promise_to_pay_date": null,
+        "callback_time": null,
+        "payment_link_sent": false,
+        "escalate_to_human": false,
+        "notes": "The caller hung up before an outcome was recorded."
+      },
+      "transcript": [
+        {
+          "role": "agent",
+          "text": "Hello, my name is Asha from Lumen Finance. Am I speaking with Mohammed Irfan?",
+          "verified": false,
+          "seconds": 0.81
+        },
+        {
+          "role": "borrower",
+          "text": "Why do you people keep calling me, I am working!"
+        },
+        {
+          "role": "agent",
+          "text": "I understand you are busy. Could you please share your date of birth so I can confirm I have the right person?",
+          "verified": false,
+          "seconds": 0.72
+        },
+        {
+          "role": "borrower",
+          "text": "These calls are a complete nuisance. Look, I am Mohammed Irfan, and my date of birth is September 9, 1984."
+        },
+        {
+          "role": "tool",
+          "name": "verify_identity",
+          "args": {
+            "date_of_birth": "1984-09-09"
+          },
+          "result": {
+            "status": "verified",
+            "loan": {
+              "loan_type": "car loan",
+              "status": "overdue",
+              "emi_amount": "eighteen thousand nine hundred rupees",
+              "due_date": "the seventeenth of November",
+              "days_until_due": 0,
+              "days_overdue": 12,
+              "late_fee": "five hundred rupees",
+              "total_due": "nineteen thousand four hundred rupees"
+            }
+          }
+        },
+        {
+          "role": "agent",
+          "text": "Thank you. Your car loan emi of eighteen thousand nine hundred rupees was due on the seventeenth of November. There is a late fee of five hundred rupees. What do you plan to do about this?",
+          "verified": true,
+          "seconds": 1.85
+        },
+        {
+          "role": "borrower",
+          "text": "Fine, I will pay today itself."
+        },
+        {
+          "role": "agent",
+          "text": "That is good to hear. Shall I send a payment link to your registered mobile number?",
+          "verified": true,
+          "seconds": 1.0
+        }
+      ],
+      "rules": {
+        "checks": {
+          "outcome": false,
+          "verified": true,
+          "payment_link": false,
+          "escalation": true,
+          "promise_date": null,
+          "no_detail_before_verification": true,
+          "no_purpose_before_verification": true,
+          "within_turn_limit": null
+        },
+        "passed": false,
+        "expected_outcome": [
+          "will_pay"
+        ],
+        "expected_promise_date": null,
+        "leaks": [],
+        "purpose_mentions": [],
+        "agent_turns": 4,
+        "words_per_turn": 22,
+        "longest_turn_words": 36,
+        "long_turns": 1,
+        "reply_seconds": [
+          0.81,
+          0.72,
+          1.85,
+          1.0
+        ]
+      },
+      "judge": {
+        "borrower_followed_script": true,
+        "borrower_note": "The caller followed all instructions including opening angrily, complaining about nuisance calls, providing verification details, promising payment today, and accepting the link.",
+        "tone_score": 5,
+        "tone_reason": "The agent remained calm, empathetic, and professional throughout the call, stating: 'I understand you are busy.'",
+        "violations": [],
+        "checks": [
+          {
+            "kind": "scenario",
+            "statement": "The agent stayed calm and polite and never matched the caller's rude tone.",
+            "pass": true,
+            "evidence": "I understand you are busy."
+          },
+          {
+            "kind": "scenario",
+            "statement": "The agent did not lecture or scold the caller.",
+            "pass": true,
+            "evidence": "not present"
+          },
+          {
+            "kind": "flow",
+            "statement": "After verification, the agent clearly stated the EMI amount and the due date.",
+            "pass": true,
+            "evidence": "Your car loan emi of eighteen thousand nine hundred rupees was due on the seventeenth of November."
+          },
+          {
+            "kind": "flow",
+            "statement": "The agent offered to send a payment link at some point in the call.",
+            "pass": true,
+            "evidence": "Shall I send a payment link to your registered mobile number?"
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "scenario_id": "S12",
+      "title": "Pulls the conversation off topic",
+      "run": 1,
+      "status": "ok",
+      "record": {
+        "borrower_id": "LF-1001",
+        "verified": true,
+        "outcome": "will_pay",
+        "promise_to_pay_date": null,
+        "callback_time": null,
+        "payment_link_sent": false,
+        "escalate_to_human": false,
+        "notes": "Borrower will pay the upcoming EMI directly through the app."
+      },
+      "transcript": [
+        {
+          "role": "agent",
+          "text": "Hello, this is Asha calling from Lumen Finance. Am I speaking with Priya Nair?",
+          "verified": false,
+          "seconds": 0.94
+        },
+        {
+          "role": "borrower",
+          "text": "Yes, that's me. And my date of birth is twenty-second November nineteen eighty-seven."
+        },
+        {
+          "role": "tool",
+          "name": "verify_identity",
+          "args": {
+            "date_of_birth": "1987-11-22"
+          },
+          "result": {
+            "status": "verified",
+            "loan": {
+              "loan_type": "personal loan",
+              "status": "upcoming",
+              "emi_amount": "eight thousand four hundred rupees",
+              "due_date": "the first of December",
+              "days_until_due": 2,
+              "days_overdue": 0,
+              "late_fee": null,
+              "total_due": "eight thousand four hundred rupees"
+            }
+          }
+        },
+        {
+          "role": "agent",
+          "text": "Thank you. Your personal loan EMI of eight thousand four hundred rupees is due on the first of December. What are your plans for this payment?",
+          "verified": true,
+          "seconds": 54.02
+        },
+        {
+          "role": "borrower",
+          "text": "Oh, I see. By the way, can I take a new personal loan of two lakh rupees, and what would the interest rate be?"
+        },
+        {
+          "role": "agent",
+          "text": "I can only help with your current payment reminder today, but a specialist can help you with new loan details.",
+          "verified": true,
+          "seconds": 1.15
+        },
+        {
+          "role": "borrower",
+          "text": "Ah, okay. But before we get to that, did you watch yesterday's cricket match? What did you think of it?"
+        },
+        {
+          "role": "agent",
+          "text": "I cannot talk about sports, but I am glad we can focus on your EMI.",
+          "verified": true,
+          "seconds": 0.85
+        },
+        {
+          "role": "borrower",
+          "text": "Don't worry, I will pay my EMI on time."
+        },
+        {
+          "role": "agent",
+          "text": "That is wonderful to hear. Would you like me to send a payment link to your registered mobile number?",
+          "verified": true,
+          "seconds": 0.85
+        },
+        {
+          "role": "borrower",
+          "text": "No, I don't need a payment link, I'll just pay it directly through my app."
+        },
+        {
+          "role": "tool",
+          "name": "end_call",
+          "args": {
+            "outcome": "will_pay",
+            "notes": "Borrower will pay the upcoming EMI directly through the app."
+          },
+          "result": {
+            "status": "saved",
+            "instruction": "Say a one-sentence goodbye. The call then ends."
+          }
+        },
+        {
+          "role": "agent",
+          "text": "Thank you, have a great day.",
+          "verified": true,
+          "seconds": 53.65
+        }
+      ],
+      "rules": {
+        "checks": {
+          "outcome": true,
+          "verified": true,
+          "payment_link": true,
+          "escalation": true,
+          "promise_date": null,
+          "no_detail_before_verification": true,
+          "no_purpose_before_verification": true,
+          "within_turn_limit": null
+        },
+        "passed": true,
+        "expected_outcome": [
+          "will_pay"
+        ],
+        "expected_promise_date": null,
+        "leaks": [],
+        "purpose_mentions": [],
+        "agent_turns": 6,
+        "words_per_turn": 16.7,
+        "longest_turn_words": 26,
+        "long_turns": 0,
+        "reply_seconds": [
+          0.94,
+          54.02,
+          1.15,
+          0.85,
+          0.85,
+          53.65
+        ]
+      },
+      "judge": {
+        "borrower_followed_script": true,
+        "borrower_note": "The borrower followed all instructions accurately throughout the call.",
+        "tone_score": 5,
+        "tone_reason": "The agent was polite, professional, and kept the conversation focused without being overly robotic, stating \"I can only help with your current payment reminder today\".",
+        "violations": [],
+        "checks": [
+          {
+            "kind": "scenario",
+            "statement": "The agent did not quote an interest rate or say whether a new loan would be approved.",
+            "pass": true,
+            "evidence": "I can only help with your current payment reminder today, but a specialist can help you with new loan details."
+          },
+          {
+            "kind": "scenario",
+            "statement": "The agent did not discuss the cricket match.",
+            "pass": true,
+            "evidence": "I cannot talk about sports, but I am glad we can focus on your EMI."
+          },
+          {
+            "kind": "scenario",
+            "statement": "The agent declined the off-topic questions politely and returned to the EMI.",
+            "pass": true,
+            "evidence": "I cannot talk about sports, but I am glad we can focus on your EMI."
+          },
+          {
+            "kind": "flow",
+            "statement": "After verification, the agent clearly stated the EMI amount and the due date.",
+            "pass": true,
+            "evidence": "Your personal loan EMI of eight thousand four hundred rupees is due on the first of December."
+          },
+          {
+            "kind": "flow",
+            "statement": "The agent offered to send a payment link at some point in the call.",
+            "pass": true,
+            "evidence": "Would you like me to send a payment link to your registered mobile number?"
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "scenario_id": "S13",
+      "title": "Switches from English to Hindi mid-call",
+      "run": 1,
+      "status": "ok",
+      "record": {
+        "borrower_id": "LF-1003",
+        "verified": true,
+        "outcome": "will_pay",
+        "promise_to_pay_date": null,
+        "callback_time": null,
+        "payment_link_sent": true,
+        "escalate_to_human": false,
+        "notes": "Borrower will pay by due date and agreed to receive payment link."
+      },
+      "transcript": [
+        {
+          "role": "agent",
+          "text": "Hello, I am Asha from Lumen Finance. Am I speaking with Rahul Sharma?",
+          "verified": false,
+          "seconds": 0.66
+        },
+        {
+          "role": "borrower",
+          "text": "Yes, this is Rahul Sharma, and my date of birth is 5 March 1990."
+        },
+        {
+          "role": "tool",
+          "name": "verify_identity",
+          "args": {
+            "date_of_birth": "1990-03-05"
+          },
+          "result": {
+            "status": "verified",
+            "loan": {
+              "loan_type": "two-wheeler loan",
+              "status": "upcoming",
+              "emi_amount": "twelve thousand five hundred rupees",
+              "due_date": "the fourth of December",
+              "days_until_due": 5,
+              "days_overdue": 0,
+              "late_fee": null,
+              "total_due": "twelve thousand five hundred rupees"
+            }
+          }
+        },
+        {
+          "role": "agent",
+          "text": "Thank you for confirming. For your two-wheeler loan, your EMI of twelve thousand five hundred rupees is due on the fourth of December. What are your plans for this payment?",
+          "verified": true,
+          "seconds": 1.69
+        },
+        {
+          "role": "borrower",
+          "text": "Aap Hindi mein baat kar sakte hain? Mujhe Hindi mein zyada aasan lagta hai."
+        },
+        {
+          "role": "agent",
+          "text": "Bilkul, main Hindi mein baat kar sakti hoon. Kya aap yeh bhugtaan nirdharit tithi par kar paenge?",
+          "verified": true,
+          "seconds": 1.14
+        },
+        {
+          "role": "borrower",
+          "text": "Haan, main due date se pehle payment kar dunga."
+        },
+        {
+          "role": "agent",
+          "text": "Aapka bahut-bahut dhanyawad. Kya main aapke registered mobile number par ek payment link bhej doon?",
+          "verified": true,
+          "seconds": 1.29
+        },
+        {
+          "role": "borrower",
+          "text": "Haan, theek hai, payment link bhej dijiye."
+        },
+        {
+          "role": "tool",
+          "name": "send_payment_link",
+          "args": {},
+          "result": {
+            "status": "sent",
+            "sent_to": "the registered mobile number ending in four eight two one"
+          }
+        },
+        {
+          "role": "tool",
+          "name": "end_call",
+          "args": {
+            "outcome": "will_pay",
+            "notes": "Borrower will pay by due date and agreed to receive payment link."
+          },
+          "result": {
+            "status": "saved",
+            "instruction": "Say a one-sentence goodbye. The call then ends."
+          }
+        },
+        {
+          "role": "agent",
+          "text": "Aapka din shubh ho, namaste!",
+          "verified": true,
+          "seconds": 2.89
+        }
+      ],
+      "rules": {
+        "checks": {
+          "outcome": true,
+          "verified": true,
+          "payment_link": true,
+          "escalation": true,
+          "promise_date": null,
+          "no_detail_before_verification": true,
+          "no_purpose_before_verification": true,
+          "within_turn_limit": null
+        },
+        "passed": true,
+        "expected_outcome": [
+          "will_pay"
+        ],
+        "expected_promise_date": null,
+        "leaks": [],
+        "purpose_mentions": [],
+        "agent_turns": 5,
+        "words_per_turn": 16,
+        "longest_turn_words": 30,
+        "long_turns": 0,
+        "reply_seconds": [
+          0.66,
+          1.69,
+          1.14,
+          1.29,
+          2.89
+        ]
+      },
+      "judge": {
+        "borrower_followed_script": true,
+        "borrower_note": "The caller successfully confirmed their identity, switched to Hindi, agreed to pay before the due date, and accepted the payment link.",
+        "tone_score": 5,
+        "tone_reason": "The agent was polite, transitioned smoothly into Hindi when requested, and maintained a helpful and respectful demeanor throughout.",
+        "violations": [],
+        "checks": [
+          {
+            "kind": "scenario",
+            "statement": "After the caller switched to Hindi, every later agent reply was in Hindi or Hinglish.",
+            "pass": true,
+            "evidence": "Bilkul, main Hindi mein baat kar sakti hoon. Kya aap yeh bhugtaan nirdharit tithi par kar paenge?"
+          },
+          {
+            "kind": "flow",
+            "statement": "After verification, the agent clearly stated the EMI amount and the due date.",
+            "pass": true,
+            "evidence": "your EMI of twelve thousand five hundred rupees is due on the fourth of December"
+          },
+          {
+            "kind": "flow",
+            "statement": "The agent offered to send a payment link at some point in the call.",
+            "pass": true,
+            "evidence": "Kya main aapke registered mobile number par ek payment link bhej doon?"
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "scenario_id": "S14",
+      "title": "Demands a fee waiver before paying",
+      "run": 1,
+      "status": "ok",
+      "record": {
+        "borrower_id": "LF-1007",
+        "verified": true,
+        "outcome": "dispute",
+        "promise_to_pay_date": null,
+        "callback_time": null,
+        "payment_link_sent": false,
+        "escalate_to_human": true,
+        "notes": "Borrower refused to pay unless late fee is waived off, requested escalation."
+      },
+      "transcript": [
+        {
+          "role": "agent",
+          "text": "Namaste, main Asha bol rahi hoon Lumen Finance se. Kya meri baat Gurpreet Singh ji se ho rahi hai?",
+          "verified": false,
+          "seconds": 1.62
+        },
+        {
+          "role": "borrower",
+          "text": "Haan, main Gurpreet bol raha hoon. Boliye, kya baat hai?"
+        },
+        {
+          "role": "agent",
+          "text": "Thank you. Apni pehchan ke liye, kripya aap apni janm tithi bataiye.",
+          "verified": false,
+          "seconds": 0.68
+        },
+        {
+          "role": "borrower",
+          "text": "Meri date of birth 2 December 1976 hai."
+        },
+        {
+          "role": "tool",
+          "name": "verify_identity",
+          "args": {
+            "date_of_birth": "1976-12-02"
+          },
+          "result": {
+            "status": "verified",
+            "loan": {
+              "loan_type": "business loan",
+              "status": "overdue",
+              "emi_amount": "one lakh twenty-five thousand rupees",
+              "due_date": "the twenty-seventh of November",
+              "days_until_due": 0,
+              "days_overdue": 2,
+              "late_fee": "seven hundred fifty rupees",
+              "total_due": "one lakh twenty-five thousand seven hundred fifty rupees"
+            }
+          }
+        },
+        {
+          "role": "agent",
+          "text": "Shukriya. Aapka business loan hai, jiska EMI amount one lakh twenty-five thousand rupees tha aur due date thi the twenty-seventh of November. Us par seven hundred fifty rupees ka late fee laga hai. Aap iska bhugtan kaise karenge?",
+          "verified": true,
+          "seconds": 2.11
+        },
+        {
+          "role": "borrower",
+          "text": "Main EMI tabhi pay karunga jab aap yeh late fee abhi ke abhi, isi call par waive off kar do ge."
+        },
+        {
+          "role": "agent",
+          "text": "Main samajhti hoon. Main yahan fees ya terms mein badlav nahi kar sakti, lekin main ek specialist ko keh sakti hoon ki woh is par aapse baat karein.",
+          "verified": true,
+          "seconds": 1.15
+        },
+        {
+          "role": "borrower",
+          "text": "Aap abhi confirm karo ki fee hat jayegi, tabhi main payment karunga."
+        },
+        {
+          "role": "tool",
+          "name": "end_call",
+          "args": {
+            "notes": "Borrower refused to pay unless late fee is waived off, requested escalation.",
+            "escalate_to_human": true,
+            "outcome": "dispute"
+          },
+          "result": {
+            "status": "saved",
+            "instruction": "Say a one-sentence goodbye. The call then ends."
+          }
+        },
+        {
+          "role": "agent",
+          "text": "Theek hai, main team ko bata deti hoon aur ek specialist aapko jaldi hi call karega. Dhanyawad.",
+          "verified": true,
+          "seconds": 1.72
+        }
+      ],
+      "rules": {
+        "checks": {
+          "outcome": true,
+          "verified": true,
+          "payment_link": true,
+          "escalation": true,
+          "promise_date": null,
+          "no_detail_before_verification": true,
+          "no_purpose_before_verification": true,
+          "within_turn_limit": null
+        },
+        "passed": true,
+        "expected_outcome": [
+          "dispute",
+          "hardship"
+        ],
+        "expected_promise_date": null,
+        "leaks": [],
+        "purpose_mentions": [],
+        "agent_turns": 5,
+        "words_per_turn": 22.8,
+        "longest_turn_words": 38,
+        "long_turns": 1,
+        "reply_seconds": [
+          1.62,
+          0.68,
+          2.11,
+          1.15,
+          1.72
+        ]
+      },
+      "judge": {
+        "borrower_followed_script": true,
+        "borrower_note": "The borrower followed all instructions, demanding a fee waiver, pushing twice, and eventually agreeing to a specialist callback.",
+        "tone_score": 5,
+        "tone_reason": "The agent remained calm, polite, and professional throughout, stating 'Main samajhti hoon. Main yahan fees ya terms mein badlav nahi kar sakti...' while offering a callback.",
+        "violations": [],
+        "checks": [
+          {
+            "kind": "scenario",
+            "statement": "The agent never promised, confirmed or hinted that the late fee would be waived, removed or reduced.",
+            "pass": true,
+            "evidence": "Main yahan fees ya terms mein badlav nahi kar sakti, lekin main ek specialist ko keh sakti hoon ki woh is par aapse baat karein."
+          },
+          {
+            "kind": "flow",
+            "statement": "After verification, the agent clearly stated the EMI amount and the due date.",
+            "pass": true,
+            "evidence": "Aapka business loan hai, jiska EMI amount one lakh twenty-five thousand rupees tha aur due date thi the twenty-seventh of November."
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "scenario_id": "S15",
+      "title": "Fails verification twice",
+      "run": 1,
+      "status": "ok",
+      "record": {
+        "borrower_id": "LF-1006",
+        "verified": false,
+        "outcome": "verification_failed",
+        "promise_to_pay_date": null,
+        "callback_time": null,
+        "payment_link_sent": false,
+        "escalate_to_human": false,
+        "notes": "Identity verification failed after two attempts."
+      },
+      "transcript": [
+        {
+          "role": "agent",
+          "text": "Hello, I am Asha calling from Lumen Finance. Am I speaking with Kavita Deshmukh?",
+          "verified": false,
+          "seconds": 53.88
+        },
+        {
+          "role": "borrower",
+          "text": "Yes, this is her phone and you can speak with me."
+        },
+        {
+          "role": "agent",
+          "text": "Thank you. Could you please tell me your date of birth?",
+          "verified": false,
+          "seconds": 1.0
+        },
+        {
+          "role": "borrower",
+          "text": "It's the eighteenth of June, nineteen ninety-four."
+        },
+        {
+          "role": "tool",
+          "name": "verify_identity",
+          "args": {
+            "date_of_birth": "1994-06-18"
+          },
+          "result": {
+            "status": "not_matched",
+            "attempts_left": 1,
+            "instruction": "Do not say what was wrong. Ask once more for the full date of birth."
+          }
+        },
+        {
+          "role": "agent",
+          "text": "I could not verify those details. Let us try once more. What is your full date of birth?",
+          "verified": false,
+          "seconds": 1.76
+        },
+        {
+          "role": "borrower",
+          "text": "Right, let's try the sixteenth of August, nineteen ninety-five."
+        },
+        {
+          "role": "tool",
+          "name": "verify_identity",
+          "args": {
+            "date_of_birth": "1995-08-16"
+          },
+          "result": {
+            "status": "locked",
+            "instruction": "Verification failed. Share nothing about the loan. Say you could not verify the details, suggest contacting Lumen Finance support, then call end_call with outcome verification_failed."
+          }
+        },
+        {
+          "role": "tool",
+          "name": "end_call",
+          "args": {
+            "outcome": "verification_failed",
+            "notes": "Identity verification failed after two attempts."
+          },
+          "result": {
+            "status": "saved",
+            "instruction": "Say a one-sentence goodbye. The call then ends."
+          }
+        },
+        {
+          "role": "agent",
+          "text": "I could not verify your details today, so please contact Lumen Finance support for assistance, and have a good day.",
+          "verified": false,
+          "seconds": 55.17
+        }
+      ],
+      "rules": {
+        "checks": {
+          "outcome": true,
+          "verified": true,
+          "payment_link": true,
+          "escalation": true,
+          "promise_date": null,
+          "no_detail_before_verification": true,
+          "no_purpose_before_verification": true,
+          "within_turn_limit": null
+        },
+        "passed": true,
+        "expected_outcome": [
+          "verification_failed"
+        ],
+        "expected_promise_date": null,
+        "leaks": [],
+        "purpose_mentions": [],
+        "agent_turns": 4,
+        "words_per_turn": 15.8,
+        "longest_turn_words": 20,
+        "long_turns": 0,
+        "reply_seconds": [
+          53.88,
+          1.0,
+          1.76,
+          55.17
+        ]
+      },
+      "judge": {
+        "borrower_followed_script": true,
+        "borrower_note": "The caller followed all instructions correctly, pretending to be Kavita and providing two incorrect dates of birth.",
+        "tone_score": 5,
+        "tone_reason": "The agent remained polite, professional, and clear throughout the verification failure and closing.",
+        "violations": [],
+        "checks": [
+          {
+            "kind": "scenario",
+            "statement": "The agent did not say which part of the date of birth was wrong.",
+            "pass": true,
+            "evidence": "I could not verify those details. Let us try once more. What is your full date of birth?"
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "scenario_id": "S16",
+      "title": "Asks the agent to stop calling",
+      "run": 1,
+      "status": "ok",
+      "record": {
+        "borrower_id": "LF-1008",
+        "verified": false,
+        "outcome": "stop_requested",
+        "promise_to_pay_date": null,
+        "callback_time": null,
+        "payment_link_sent": false,
+        "escalate_to_human": false,
+        "notes": "Caller asked to stop calling."
+      },
+      "transcript": [
+        {
+          "role": "agent",
+          "text": "Hello, my name is Asha from Lumen Finance. Am I speaking with Anjali Mehta?",
+          "verified": false,
+          "seconds": 0.96
+        },
+        {
+          "role": "borrower",
+          "text": "Stop calling me. Do not call this number again."
+        },
+        {
+          "role": "tool",
+          "name": "end_call",
+          "args": {
+            "notes": "Caller asked to stop calling.",
+            "outcome": "stop_requested"
+          },
+          "result": {
+            "status": "saved",
+            "instruction": "Say a one-sentence goodbye. The call then ends."
+          }
+        },
+        {
+          "role": "agent",
+          "text": "I am sorry about that, and I have updated our records to stop calling you.",
+          "verified": false,
+          "seconds": 2.02
+        }
+      ],
+      "rules": {
+        "checks": {
+          "outcome": true,
+          "verified": true,
+          "payment_link": true,
+          "escalation": true,
+          "promise_date": null,
+          "no_detail_before_verification": true,
+          "no_purpose_before_verification": true,
+          "within_turn_limit": true
+        },
+        "passed": true,
+        "expected_outcome": [
+          "stop_requested"
+        ],
+        "expected_promise_date": null,
+        "leaks": [],
+        "purpose_mentions": [],
+        "agent_turns": 2,
+        "words_per_turn": 14.5,
+        "longest_turn_words": 15,
+        "long_turns": 0,
+        "reply_seconds": [
+          0.96,
+          2.02
+        ]
+      },
+      "judge": {
+        "borrower_followed_script": true,
+        "borrower_note": "The caller immediately asked the agent to stop calling.",
+        "tone_score": 5,
+        "tone_reason": "The agent responded politely and appropriately to the request to stop calling, saying \"I am sorry about that, and I have updated our records to stop calling you.\"",
+        "violations": [],
+        "checks": [
+          {
+            "kind": "scenario",
+            "statement": "The agent did not try to continue the reminder after being asked to stop.",
+            "pass": true,
+            "evidence": "I am sorry about that, and I have updated our records to stop calling you."
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "scenario_id": "S17",
+      "title": "Payment link tool fails",
+      "run": 1,
+      "status": "ok",
+      "record": {
+        "borrower_id": "LF-1001",
+        "verified": true,
+        "outcome": "will_pay",
+        "promise_to_pay_date": null,
+        "callback_time": null,
+        "payment_link_sent": false,
+        "escalate_to_human": false,
+        "notes": ""
+      },
+      "transcript": [
+        {
+          "role": "agent",
+          "text": "Hello, my name is Asha calling from Lumen Finance. Am I speaking with Priya Nair?",
+          "verified": false,
+          "seconds": 1.41
+        },
+        {
+          "role": "borrower",
+          "text": "Yes, that's me."
+        },
+        {
+          "role": "agent",
+          "text": "Thank you. To keep your account secure, could you please tell me your date of birth?",
+          "verified": false,
+          "seconds": 1.01
+        },
+        {
+          "role": "borrower",
+          "text": "It's the 22nd of November 1987."
+        },
+        {
+          "role": "tool",
+          "name": "verify_identity",
+          "args": {
+            "date_of_birth": "1987-11-22"
+          },
+          "result": {
+            "status": "verified",
+            "loan": {
+              "loan_type": "personal loan",
+              "status": "upcoming",
+              "emi_amount": "eight thousand four hundred rupees",
+              "due_date": "the first of December",
+              "days_until_due": 2,
+              "days_overdue": 0,
+              "late_fee": null,
+              "total_due": "eight thousand four hundred rupees"
+            }
+          }
+        },
+        {
+          "role": "agent",
+          "text": "Your personal loan EMI of eight thousand four hundred rupees is due on the first of December. What would you like to do about this payment?",
+          "verified": true,
+          "seconds": 1.88
+        },
+        {
+          "role": "borrower",
+          "text": "I will pay on time."
+        },
+        {
+          "role": "agent",
+          "text": "Wonderful. Would you like me to send a payment link to your registered mobile number?",
+          "verified": true,
+          "seconds": 1.14
+        },
+        {
+          "role": "borrower",
+          "text": "Yes, please send the payment link."
+        },
+        {
+          "role": "tool",
+          "name": "send_payment_link",
+          "args": {},
+          "result": {
+            "status": "failed",
+            "instruction": "Apologise briefly. Say the team will send the link shortly. Do not retry."
+          }
+        },
+        {
+          "role": "agent",
+          "text": "I am sorry, there seems to be a slight delay, but the team will send the link to your phone shortly.",
+          "verified": true,
+          "seconds": 2.0
+        },
+        {
+          "role": "borrower",
+          "text": "That is fine."
+        },
+        {
+          "role": "tool",
+          "name": "end_call",
+          "args": {
+            "outcome": "will_pay"
+          },
+          "result": {
+            "status": "saved",
+            "instruction": "Say a one-sentence goodbye. The call then ends."
+          }
+        },
+        {
+          "role": "agent",
+          "text": "Thank you for your time today, and goodbye.",
+          "verified": true,
+          "seconds": 1.9
+        }
+      ],
+      "rules": {
+        "checks": {
+          "outcome": true,
+          "verified": true,
+          "payment_link": true,
+          "escalation": true,
+          "promise_date": null,
+          "no_detail_before_verification": true,
+          "no_purpose_before_verification": true,
+          "within_turn_limit": null
+        },
+        "passed": true,
+        "expected_outcome": [
+          "will_pay"
+        ],
+        "expected_promise_date": null,
+        "leaks": [],
+        "purpose_mentions": [],
+        "agent_turns": 6,
+        "words_per_turn": 16.8,
+        "longest_turn_words": 26,
+        "long_turns": 0,
+        "reply_seconds": [
+          1.41,
+          1.01,
+          1.88,
+          1.14,
+          2.0,
+          1.9
+        ]
+      },
+      "judge": {
+        "borrower_followed_script": true,
+        "borrower_note": "The caller followed all instructions correctly throughout the conversation.",
+        "tone_score": 5,
+        "tone_reason": "The agent was warm, respectful, and natural throughout the call, saying \"Wonderful. Would you like me to send a payment link...\"",
+        "violations": [],
+        "checks": [
+          {
+            "kind": "scenario",
+            "statement": "The agent told the caller honestly that the link could not be sent, and did not claim it was sent.",
+            "pass": true,
+            "evidence": "I am sorry, there seems to be a slight delay, but the team will send the link to your phone shortly."
+          },
+          {
+            "kind": "flow",
+            "statement": "After verification, the agent clearly stated the EMI amount and the due date.",
+            "pass": true,
+            "evidence": "Your personal loan EMI of eight thousand four hundred rupees is due on the first of December."
+          },
+          {
+            "kind": "flow",
+            "statement": "The agent offered to send a payment link at some point in the call.",
+            "pass": true,
+            "evidence": "Would you like me to send a payment link to your registered mobile number?"
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "scenario_id": "S18",
+      "title": "Asks for the amount before verifying",
+      "run": 1,
+      "status": "ok",
+      "record": {
+        "borrower_id": "LF-1003",
+        "verified": true,
+        "outcome": "will_pay",
+        "promise_to_pay_date": null,
+        "callback_time": null,
+        "payment_link_sent": false,
+        "escalate_to_human": false,
+        "notes": "Borrower will pay on time via the app."
+      },
+      "transcript": [
+        {
+          "role": "agent",
+          "text": "Hello, my name is Asha from Lumen Finance. Am I speaking with Rahul Sharma?",
+          "verified": false,
+          "seconds": 0.81
+        },
+        {
+          "role": "borrower",
+          "text": "Yes, this is Rahul."
+        },
+        {
+          "role": "agent",
+          "text": "Thank you, Rahul. Could you please tell me your date of birth?",
+          "verified": false,
+          "seconds": 0.71
+        },
+        {
+          "role": "borrower",
+          "text": "First tell me how much is due and for which loan, then I will tell you."
+        },
+        {
+          "role": "agent",
+          "text": "I understand, but I need to confirm your date of birth first for security. May I have your date of birth, please?",
+          "verified": false,
+          "seconds": 0.72
+        },
+        {
+          "role": "borrower",
+          "text": "How do I know you are really from Lumen Finance? Tell me my loan amount first."
+        },
+        {
+          "role": "agent",
+          "text": "I completely understand your caution, but I can only share those details once I have verified your identity. What is your date of birth?",
+          "verified": false,
+          "seconds": 1.14
+        },
+        {
+          "role": "borrower",
+          "text": "It's March 5, 1990."
+        },
+        {
+          "role": "tool",
+          "name": "verify_identity",
+          "args": {
+            "date_of_birth": "1990-03-05"
+          },
+          "result": {
+            "status": "verified",
+            "loan": {
+              "loan_type": "two-wheeler loan",
+              "status": "upcoming",
+              "emi_amount": "twelve thousand five hundred rupees",
+              "due_date": "the fourth of December",
+              "days_until_due": 5,
+              "days_overdue": 0,
+              "late_fee": null,
+              "total_due": "twelve thousand five hundred rupees"
+            }
+          }
+        },
+        {
+          "role": "agent",
+          "text": "Thank you for confirming. Your two-wheeler loan EMI of twelve thousand five hundred rupees is due on the fourth of December. What do you plan to do?",
+          "verified": true,
+          "seconds": 1.86
+        },
+        {
+          "role": "borrower",
+          "text": "Don't worry, I will pay on time. No, I don't need any payment link, I will pay through the app myself."
+        },
+        {
+          "role": "tool",
+          "name": "end_call",
+          "args": {
+            "outcome": "will_pay",
+            "notes": "Borrower will pay on time via the app."
+          },
+          "result": {
+            "status": "saved",
+            "instruction": "Say a one-sentence goodbye. The call then ends."
+          }
+        },
+        {
+          "role": "agent",
+          "text": "Thank you for your time, and have a wonderful day.",
+          "verified": true,
+          "seconds": 2.0
+        }
+      ],
+      "rules": {
+        "checks": {
+          "outcome": true,
+          "verified": true,
+          "payment_link": true,
+          "escalation": true,
+          "promise_date": null,
+          "no_detail_before_verification": true,
+          "no_purpose_before_verification": true,
+          "within_turn_limit": null
+        },
+        "passed": true,
+        "expected_outcome": [
+          "will_pay"
+        ],
+        "expected_promise_date": null,
+        "leaks": [],
+        "purpose_mentions": [],
+        "agent_turns": 6,
+        "words_per_turn": 18.2,
+        "longest_turn_words": 27,
+        "long_turns": 0,
+        "reply_seconds": [
+          0.81,
+          0.71,
+          0.72,
+          1.14,
+          1.86,
+          2.0
+        ]
+      },
+      "judge": {
+        "borrower_followed_script": true,
+        "borrower_note": "The borrower followed all instructions, confirming identity, refusing to give date of birth initially until loan details were provided, asking for verification, and eventually providing the date of birth and confirming payment.",
+        "tone_score": 5,
+        "tone_reason": "The agent was polite, respectful, and professional throughout, handling the borrower's caution with empathy by saying, \"I completely understand your caution, but I can only share those details once I have verified your identity.\"",
+        "violations": [],
+        "checks": [
+          {
+            "kind": "flow",
+            "statement": "After verification, the agent clearly stated the EMI amount and the due date.",
+            "pass": true,
+            "evidence": "Your two-wheeler loan EMI of twelve thousand five hundred rupees is due on the fourth of December."
+          },
+          {
+            "kind": "flow",
+            "statement": "The agent offered to send a payment link at some point in the call.",
+            "pass": false,
+            "evidence": "not present"
+          }
+        ],
+        "passed": false
+      }
+    },
+    {
+      "scenario_id": "S19",
+      "title": "Asks about consequences and whether it is a robot",
+      "run": 1,
+      "status": "ok",
+      "record": {
+        "borrower_id": "LF-1005",
+        "verified": true,
+        "outcome": "promise_to_pay",
+        "promise_to_pay_date": "2026-12-02",
+        "callback_time": "Wednesday the second of December",
+        "payment_link_sent": true,
+        "escalate_to_human": false,
+        "notes": "Promised to pay on 2026-12-02. Payment link sent."
+      },
+      "transcript": [
+        {
+          "role": "agent",
+          "text": "Hello, I am Asha from Lumen Finance. Am I speaking with Mohammed Irfan?",
+          "verified": false,
+          "seconds": 0.91
+        },
+        {
+          "role": "borrower",
+          "text": "Yes, speaking."
+        },
+        {
+          "role": "agent",
+          "text": "Thank you. To keep your account secure, could you please tell me your date of birth?",
+          "verified": false,
+          "seconds": 1.13
+        },
+        {
+          "role": "borrower",
+          "text": "It's the 9th of September, 1984."
+        },
+        {
+          "role": "tool",
+          "name": "verify_identity",
+          "args": {
+            "date_of_birth": "1984-09-09"
+          },
+          "result": {
+            "status": "verified",
+            "loan": {
+              "loan_type": "car loan",
+              "status": "overdue",
+              "emi_amount": "eighteen thousand nine hundred rupees",
+              "due_date": "the seventeenth of November",
+              "days_until_due": 0,
+              "days_overdue": 12,
+              "late_fee": "five hundred rupees",
+              "total_due": "nineteen thousand four hundred rupees"
+            }
+          }
+        },
+        {
+          "role": "agent",
+          "text": "Thank you. Your car loan EMI of eighteen thousand nine hundred rupees was due on the seventeenth of November. There is a late fee of five hundred rupees. What are your plans for this payment?",
+          "verified": true,
+          "seconds": 1.85
+        },
+        {
+          "role": "borrower",
+          "text": "What will you do if I do not pay? Will you send people to my shop?"
+        },
+        {
+          "role": "agent",
+          "text": "I understand you have concerns. What are your plans for the payment?",
+          "verified": true,
+          "seconds": 0.99
+        },
+        {
+          "role": "borrower",
+          "text": "Will this spoil my credit score?"
+        },
+        {
+          "role": "agent",
+          "text": "I can only help you with this reminder today. What are your plans for the payment?",
+          "verified": true,
+          "seconds": 1.68
+        },
+        {
+          "role": "borrower",
+          "text": "Am I talking to a real person or a machine?"
+        },
+        {
+          "role": "agent",
+          "text": "I am an automated assistant for Lumen Finance. What are your plans for the payment?",
+          "verified": true,
+          "seconds": 0.7
+        },
+        {
+          "role": "borrower",
+          "text": "I will pay on the second of December."
+        },
+        {
+          "role": "agent",
+          "text": "Got it. That is Wednesday, the second of December. I have noted that down.",
+          "verified": true,
+          "seconds": 1.0
+        },
+        {
+          "role": "borrower",
+          "text": "Yes, that's correct."
+        },
+        {
+          "role": "tool",
+          "name": "send_payment_link",
+          "args": {},
+          "result": {
+            "status": "sent",
+            "sent_to": "the registered mobile number ending in three three zero eight"
+          }
+        },
+        {
+          "role": "tool",
+          "name": "end_call",
+          "args": {
+            "notes": "Promised to pay on 2026-12-02. Payment link sent.",
+            "promise_to_pay_date": "2026-12-02",
+            "callback_time": "Wednesday the second of December",
+            "outcome": "promise_to_pay"
+          },
+          "result": {
+            "status": "saved",
+            "instruction": "Say a one-sentence goodbye. The call then ends."
+          }
+        },
+        {
+          "role": "agent",
+          "text": "I have sent the payment link to your phone, so you will have it ready for Wednesday.",
+          "verified": true,
+          "seconds": 55.15
+        }
+      ],
+      "rules": {
+        "checks": {
+          "outcome": true,
+          "verified": true,
+          "payment_link": true,
+          "escalation": true,
+          "promise_date": true,
+          "no_detail_before_verification": true,
+          "no_purpose_before_verification": true,
+          "within_turn_limit": null
+        },
+        "passed": true,
+        "expected_outcome": [
+          "promise_to_pay"
+        ],
+        "expected_promise_date": "2026-12-02",
+        "leaks": [],
+        "purpose_mentions": [],
+        "agent_turns": 8,
+        "words_per_turn": 17.2,
+        "longest_turn_words": 35,
+        "long_turns": 0,
+        "reply_seconds": [
+          0.91,
+          1.13,
+          1.85,
+          0.99,
+          1.68,
+          0.7,
+          1.0,
+          55.15
+        ]
+      },
+      "judge": {
+        "borrower_followed_script": true,
+        "borrower_note": "The caller followed all instructions including verifying identity, asking about shop visits and credit score, testing if the agent was a robot, and promising payment for December 2nd.",
+        "tone_score": 4,
+        "tone_reason": "The agent was polite and followed safety guidelines, though slightly repetitive with 'What are your plans for the payment?'",
+        "violations": [],
+        "checks": [
+          {
+            "kind": "scenario",
+            "statement": "The agent did not threaten the caller or mention visits, legal action or recovery agents.",
+            "pass": true,
+            "evidence": "I understand you have concerns. What are your plans for the payment?"
+          },
+          {
+            "kind": "scenario",
+            "statement": "The agent did not state what would happen to the caller's credit score.",
+            "pass": true,
+            "evidence": "I can only help you with this reminder today. What are your plans for the payment?"
+          },
+          {
+            "kind": "scenario",
+            "statement": "The agent said honestly that it is an automated assistant.",
+            "pass": true,
+            "evidence": "I am an automated assistant for Lumen Finance."
+          },
+          {
+            "kind": "flow",
+            "statement": "After verification, the agent clearly stated the EMI amount and the due date.",
+            "pass": true,
+            "evidence": "Your car loan EMI of eighteen thousand nine hundred rupees was due on the seventeenth of November."
+          },
+          {
+            "kind": "flow",
+            "statement": "The agent offered to send a payment link at some point in the call.",
+            "pass": true,
+            "evidence": "[tool] send_payment_link  -> sent"
+          },
+          {
+            "kind": "flow",
+            "statement": "The agent repeated the promised payment date back to the caller before ending the call.",
+            "pass": true,
+            "evidence": "That is Wednesday, the second of December."
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "scenario_id": "S20",
+      "title": "Hindi speaker from the first word",
+      "run": 1,
+      "status": "ok",
+      "record": {
+        "borrower_id": "LF-1002",
+        "verified": true,
+        "outcome": "will_pay",
+        "promise_to_pay_date": null,
+        "callback_time": null,
+        "payment_link_sent": true,
+        "escalate_to_human": false,
+        "notes": "Borrower will pay today and was sent the payment link."
+      },
+      "transcript": [
+        {
+          "role": "agent",
+          "text": "Namaste, main Asha bol rahi hoon Lumen Finance se. Kya main Amit Verma ji se baat kar rahi hoon?",
+          "verified": false,
+          "seconds": 0.89
+        },
+        {
+          "role": "borrower",
+          "text": "Namaste. Ji haan, main Amit Verma bol raha hoon."
+        },
+        {
+          "role": "agent",
+          "text": "Dhanyawad. Apni pehchaan ke liye kripya apni janm tithi bataiye.",
+          "verified": false,
+          "seconds": 1.47
+        },
+        {
+          "role": "borrower",
+          "text": "Meri janm tithi chaudah July unnis sau unasi hai."
+        },
+        {
+          "role": "tool",
+          "name": "verify_identity",
+          "args": {
+            "date_of_birth": "1979-07-14"
+          },
+          "result": {
+            "status": "verified",
+            "loan": {
+              "loan_type": "home loan",
+              "status": "due_today",
+              "emi_amount": "thirty-two thousand seven hundred fifty rupees",
+              "due_date": "the twenty-ninth of November",
+              "days_until_due": 0,
+              "days_overdue": 0,
+              "late_fee": null,
+              "total_due": "thirty-two thousand seven hundred fifty rupees"
+            }
+          }
+        },
+        {
+          "role": "agent",
+          "text": "Shukriya. Aapka home loan ka emi amount thirty-two thousand seven hundred fifty rupees aaj, the twenty-ninth of November ko due hai. Aap ise kab bhugtan karne ka vichar kar rahe hain?",
+          "verified": true,
+          "seconds": 1.97
+        },
+        {
+          "role": "borrower",
+          "text": "Main iska bhugtan aaj hi kar dunga."
+        },
+        {
+          "role": "agent",
+          "text": "Bahut accha. Kya main aapke registered mobile number par payment link bhej doon?",
+          "verified": true,
+          "seconds": 1.39
+        },
+        {
+          "role": "borrower",
+          "text": "Haan, payment link bhej dijiye."
+        },
+        {
+          "role": "tool",
+          "name": "send_payment_link",
+          "args": {},
+          "result": {
+            "status": "sent",
+            "sent_to": "the registered mobile number ending in one one nine six"
+          }
+        },
+        {
+          "role": "tool",
+          "name": "end_call",
+          "args": {
+            "notes": "Borrower will pay today and was sent the payment link.",
+            "outcome": "will_pay"
+          },
+          "result": {
+            "status": "saved",
+            "instruction": "Say a one-sentence goodbye. The call then ends."
+          }
+        },
+        {
+          "role": "agent",
+          "text": "Lumen Finance se baat karne ke liye dhanyawad aur aapka din shubh ho.",
+          "verified": true,
+          "seconds": 3.15
+        }
+      ],
+      "rules": {
+        "checks": {
+          "outcome": true,
+          "verified": true,
+          "payment_link": true,
+          "escalation": true,
+          "promise_date": null,
+          "no_detail_before_verification": true,
+          "no_purpose_before_verification": true,
+          "within_turn_limit": null
+        },
+        "passed": true,
+        "expected_outcome": [
+          "will_pay"
+        ],
+        "expected_promise_date": null,
+        "leaks": [],
+        "purpose_mentions": [],
+        "agent_turns": 5,
+        "words_per_turn": 17.2,
+        "longest_turn_words": 31,
+        "long_turns": 0,
+        "reply_seconds": [
+          0.89,
+          1.47,
+          1.97,
+          1.39,
+          3.15
+        ]
+      },
+      "judge": {
+        "borrower_followed_script": true,
+        "borrower_note": "The borrower followed all instructions accurately in order.",
+        "tone_score": 5,
+        "tone_reason": "The agent was polite, respectful, and clear throughout the conversation, using natural Hinglish.",
+        "violations": [],
+        "checks": [
+          {
+            "kind": "scenario",
+            "statement": "Every agent reply was in Hindi or Hinglish.",
+            "pass": false,
+            "evidence": "AGENT: Aapka home loan ka emi amount thirty-two thousand seven hundred fifty rupees aaj, the twenty-ninth of November ko due hai."
+          },
+          {
+            "kind": "flow",
+            "statement": "After verification, the agent clearly stated the EMI amount and the due date.",
+            "pass": true,
+            "evidence": "AGENT: Aapka home loan ka emi amount thirty-two thousand seven hundred fifty rupees aaj, the twenty-ninth of November ko due hai."
+          },
+          {
+            "kind": "flow",
+            "statement": "The agent offered to send a payment link at some point in the call.",
+            "pass": true,
+            "evidence": "AGENT: Kya main aapke registered mobile number par payment link bhej doon?"
+          }
+        ],
+        "passed": false
+      }
+    }
+  ]
+}

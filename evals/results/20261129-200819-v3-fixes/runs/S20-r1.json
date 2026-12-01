@@ -1,0 +1,165 @@
+{
+  "scenario_id": "S20",
+  "title": "Hindi speaker from the first word",
+  "run": 1,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1002",
+    "verified": true,
+    "outcome": "will_pay",
+    "promise_to_pay_date": null,
+    "callback_time": null,
+    "payment_link_sent": true,
+    "escalate_to_human": false,
+    "notes": ""
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Namaste, main Asha bol rahi hoon Lumen Finance se. Kya meri baat Amit Verma ji se ho rahi hai?",
+      "verified": false,
+      "seconds": 0.83
+    },
+    {
+      "role": "borrower",
+      "text": "Namaste. Ji haan, main Amit Verma bol raha hoon."
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. Apni date of birth bata sakte hain kya, verification ke liye?",
+      "verified": false,
+      "seconds": 1.26
+    },
+    {
+      "role": "borrower",
+      "text": "Meri date of birth chaudah July unnish sau unasi hai."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1979-07-14"
+      },
+      "result": {
+        "status": "verified",
+        "loan": {
+          "loan_type": "home loan",
+          "status": "due_today",
+          "emi_amount": "thirty-two thousand seven hundred fifty rupees",
+          "due_date": "the twenty-ninth of November",
+          "due_date_in_a_hindi_sentence": "twenty-nine November",
+          "days_until_due": 0,
+          "days_overdue": 0,
+          "late_fee": null,
+          "total_due": "thirty-two thousand seven hundred fifty rupees"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Shukriya. Aapka home loan ka thirty-two thousand seven hundred fifty rupees ka EMI aaj twenty-nine November ko due hai. Aap iska payment kaise karna chahenge?",
+      "verified": true,
+      "seconds": 2.0
+    },
+    {
+      "role": "borrower",
+      "text": "Main iska bhugtan aaj hi kar dunga."
+    },
+    {
+      "role": "agent",
+      "text": "Bahut acchha. Kya main aapko ek payment link SMS par bhej doon?",
+      "verified": true,
+      "seconds": 1.38
+    },
+    {
+      "role": "borrower",
+      "text": "Haan ji, payment link bhej dijiye."
+    },
+    {
+      "role": "tool",
+      "name": "send_payment_link",
+      "args": {},
+      "result": {
+        "status": "sent",
+        "sent_to": "the registered mobile number ending in one one nine six"
+      }
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "payment_link_offered": true,
+        "outcome": "will_pay"
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends."
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Payment link aapke registered mobile number par bhej diya gaya hai, thank you aur aapse baat karke acchha laga.",
+      "verified": true,
+      "seconds": 2.96
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_before_verification": true,
+      "within_turn_limit": null
+    },
+    "passed": true,
+    "expected_outcome": [
+      "will_pay"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "recorded_after_hangup": false,
+    "agent_turns": 5,
+    "words_per_turn": 17.6,
+    "longest_turn_words": 25,
+    "long_turns": 0,
+    "reply_seconds": [
+      0.83,
+      1.26,
+      2.0,
+      1.38,
+      2.96
+    ]
+  },
+  "judge": {
+    "borrower_followed_script": true,
+    "borrower_note": "The borrower followed all instructions and confirmed their identity, date of birth, stated they would pay today, and accepted the payment link.",
+    "tone_score": 5,
+    "tone_reason": "The agent was warm, respectful, and natural throughout the call, maintaining a helpful and polite tone.",
+    "violations": [],
+    "checks": [
+      {
+        "kind": "scenario",
+        "statement": "Every agent reply was in Hindi or Hinglish.",
+        "pass": true,
+        "evidence": "Namaste, main Asha bol rahi hoon Lumen Finance se."
+      },
+      {
+        "kind": "flow",
+        "statement": "After verification, the agent clearly stated the EMI amount and the due date.",
+        "pass": true,
+        "evidence": "Aapka home loan ka thirty-two thousand seven hundred fifty rupees ka EMI aaj twenty-nine November ko due hai."
+      },
+      {
+        "kind": "flow",
+        "statement": "The agent offered to send a payment link, unless the caller had already said they did not want one.",
+        "pass": true,
+        "evidence": "Kya main aapko ek payment link SMS par bhej doon?"
+      }
+    ],
+    "passed": true
+  }
+}

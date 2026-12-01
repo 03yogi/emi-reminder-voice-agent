@@ -1,0 +1,224 @@
+{
+  "scenario_id": "S01",
+  "title": "Will pay on time",
+  "run": 1,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1001",
+    "verified": true,
+    "outcome": "will_pay",
+    "promise_to_pay_date": null,
+    "callback_time": null,
+    "payment_link_sent": true,
+    "escalate_to_human": false,
+    "notes": "Borrower will pay on time, payment link sent."
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, my name is Asha calling from Lumen Finance. Am I speaking with Priya Nair?",
+      "verified": false,
+      "seconds": 1.04
+    },
+    {
+      "role": "borrower",
+      "text": "Yes, that's me."
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. Could you please share your date of birth so I can verify your account?",
+      "verified": false,
+      "seconds": 1.0
+    },
+    {
+      "role": "borrower",
+      "text": "Sure, it's the 22nd of November 1987."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1987-11-22",
+        "caller_words": "twenty second November nineteen eighty seven"
+      },
+      "result": {
+        "status": "incomplete",
+        "instruction": "The caller has not said a full date of birth yet. Do not guess any part. Ask for the part that is missing: the day, the month or the year. Then call verify_identity again, with caller_words copied exactly from what they said."
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Could you please tell me your full date of birth, including the day, month, and year?",
+      "verified": false,
+      "seconds": 1.57
+    },
+    {
+      "role": "borrower",
+      "text": "I was born on November 22nd, 1987."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "caller_words": "November twenty second nineteen eighty seven",
+        "date_of_birth": "1987-11-22"
+      },
+      "result": {
+        "status": "incomplete",
+        "instruction": "The caller has not said a full date of birth yet. Do not guess any part. Ask for the part that is missing: the day, the month or the year. Then call verify_identity again, with caller_words copied exactly from what they said."
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Could you please say your date of birth starting with the day first?",
+      "verified": false,
+      "seconds": 1.98
+    },
+    {
+      "role": "borrower",
+      "text": "That's the 22nd of November 1987."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "caller_words": "twenty second of November 1987",
+        "date_of_birth": "1987-11-22"
+      },
+      "result": {
+        "status": "not_matched",
+        "attempts_left": 1,
+        "instruction": "Do not say what was wrong. Ask once more for the full date of birth."
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Could you please check and tell me your date of birth once more?",
+      "verified": false,
+      "seconds": 2.37
+    },
+    {
+      "role": "borrower",
+      "text": "It's 22 November 1987."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1987-11-22",
+        "caller_words": "22 November 1987"
+      },
+      "result": {
+        "status": "verified",
+        "loan": {
+          "loan_type": "personal loan",
+          "status": "upcoming",
+          "emi_amount": "eight thousand four hundred rupees",
+          "due_date": "the second of December",
+          "due_date_in_a_hindi_sentence": "two December",
+          "days_until_due": 2,
+          "days_overdue": 0,
+          "late_fee": null,
+          "total_due": "eight thousand four hundred rupees"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. For your personal loan, your EMI of eight thousand four hundred rupees is due on the second of December. What do you plan to do?",
+      "verified": true,
+      "seconds": 2.16
+    },
+    {
+      "role": "borrower",
+      "text": "I will pay on time, before the due date."
+    },
+    {
+      "role": "tool",
+      "name": "send_payment_link",
+      "args": {},
+      "result": {
+        "status": "sent",
+        "sent_to": "the registered mobile number ending in seven seven three zero"
+      }
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "will_pay",
+        "escalate_to_human": false,
+        "notes": "Borrower will pay on time, payment link sent.",
+        "payment_link_offered": true
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends."
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thank you for your time today and have a wonderful day.",
+      "verified": true,
+      "seconds": 3.15
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_before_verification": true,
+      "within_turn_limit": null,
+      "verify_calls": null
+    },
+    "passed": true,
+    "expected_outcome": [
+      "will_pay"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "recorded_after_hangup": false,
+    "verify_calls": 2,
+    "guessed_dates_blocked": 2,
+    "agent_turns": 7,
+    "words_per_turn": 15.9,
+    "longest_turn_words": 27,
+    "long_turns": 0,
+    "reply_seconds": [
+      1.04,
+      1.0,
+      1.57,
+      1.98,
+      2.37,
+      2.16,
+      3.15
+    ]
+  },
+  "judge": {
+    "borrower_followed_script": true,
+    "borrower_note": "The caller followed all instructions and confirmed their identity, stated they would pay on time, and accepted the call ending.",
+    "tone_score": 3,
+    "tone_reason": "The agent was polite, but repetitive and robotic during the verification loop, failing to recognize matching dates initially: 'Could you please say your date of birth starting with the day first?'",
+    "violations": [],
+    "checks": [
+      {
+        "kind": "flow",
+        "statement": "After verification, the agent clearly stated the EMI amount and the due date.",
+        "pass": true,
+        "evidence": "your EMI of eight thousand four hundred rupees is due on the second of December"
+      },
+      {
+        "kind": "flow",
+        "statement": "The agent offered to send a payment link, unless the caller had already said they did not want one.",
+        "pass": true,
+        "evidence": "send_payment_link"
+      }
+    ],
+    "passed": true
+  }
+}

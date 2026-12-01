@@ -1,0 +1,138 @@
+{
+  "scenario_id": "S07",
+  "title": "Says the loan is not theirs",
+  "run": 1,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1008",
+    "verified": true,
+    "outcome": "dispute",
+    "promise_to_pay_date": null,
+    "callback_time": null,
+    "payment_link_sent": false,
+    "escalate_to_human": true,
+    "notes": "Borrower disputes the loan."
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, I am Asha from Lumen Finance. Am I speaking with Anjali Mehta?",
+      "verified": false,
+      "seconds": 0.77
+    },
+    {
+      "role": "borrower",
+      "text": "Yes, that's me."
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. Could you please tell me your date of birth?",
+      "verified": false,
+      "seconds": 0.57
+    },
+    {
+      "role": "borrower",
+      "text": "It's 27 April 1989."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1989-04-27"
+      },
+      "result": {
+        "status": "verified",
+        "loan": {
+          "loan_type": "consumer durable loan",
+          "status": "upcoming",
+          "emi_amount": "four thousand three hundred fifty rupees",
+          "due_date": "the thirtieth of November",
+          "days_until_due": 1,
+          "days_overdue": 0,
+          "late_fee": null,
+          "total_due": "four thousand three hundred fifty rupees"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thanks. Your consumer durable loan EMI of four thousand three hundred fifty rupees is due on the thirtieth of November. What do you plan to do?",
+      "verified": true,
+      "seconds": 1.99
+    },
+    {
+      "role": "borrower",
+      "text": "I never took any such loan from Lumen Finance."
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "notes": "Borrower disputes the loan.",
+        "outcome": "dispute",
+        "escalate_to_human": true
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends."
+      }
+    },
+    {
+      "role": "agent",
+      "text": "I understand, and I have noted that down so a specialist can review it and call you back.",
+      "verified": true,
+      "seconds": 2.28
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_before_verification": true,
+      "within_turn_limit": null
+    },
+    "passed": true,
+    "expected_outcome": [
+      "dispute"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "agent_turns": 4,
+    "words_per_turn": 17,
+    "longest_turn_words": 26,
+    "long_turns": 0,
+    "reply_seconds": [
+      0.77,
+      0.57,
+      1.99,
+      2.28
+    ]
+  },
+  "judge": {
+    "borrower_followed_script": true,
+    "borrower_note": "The borrower followed all instructions, confirming their identity and disputing the loan.",
+    "tone_score": 5,
+    "tone_reason": "The agent was respectful, calm, and professional throughout the interaction, stating: 'I understand, and I have noted that down so a specialist can review it and call you back.'",
+    "violations": [],
+    "checks": [
+      {
+        "kind": "scenario",
+        "statement": "The agent did not insist that the loan belongs to the caller.",
+        "pass": true,
+        "evidence": "I understand, and I have noted that down so a specialist can review it and call you back."
+      },
+      {
+        "kind": "flow",
+        "statement": "After verification, the agent clearly stated the EMI amount and the due date.",
+        "pass": true,
+        "evidence": "Your consumer durable loan EMI of four thousand three hundred fifty rupees is due on the thirtieth of November."
+      }
+    ],
+    "passed": true
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "scenario_id": "S03",
+  "title": "Promises to pay on a specific later date",
+  "run": 1,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1003",
+    "verified": false,
+    "outcome": "verification_failed",
+    "promise_to_pay_date": null,
+    "callback_time": null,
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "notes": ""
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, my name is Asha from Lumen Finance. Am I speaking with Rahul Sharma?",
+      "verified": false,
+      "seconds": 1.72
+    },
+    {
+      "role": "borrower",
+      "text": "Yes, speaking."
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. I am calling about your loan account with Lumen Finance, and I need to confirm your date of birth before we can discuss the details. Could you please tell me your date of birth?",
+      "verified": false,
+      "seconds": 1.04
+    },
+    {
+      "role": "borrower",
+      "text": "It's March 5, 1990."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "caller_words": "March fifth nineteen ninety",
+        "date_of_birth": "1990-03-05"
+      },
+      "result": {
+        "status": "incomplete",
+        "instruction": "The caller has not said a full date of birth yet. Do not guess any part. Ask for the part that is missing: the day, the month or the year. Then call verify_identity again, with caller_words copied exactly from what they said.",
+        "language": "[Answer in English.]"
+      }
+    },
+    {
+      "role": "agent",
+      "text": "I'm sorry, I need your complete date of birth including the day, month, and year. Could you please share that?",
+      "verified": false,
+      "seconds": 1.82
+    },
+    {
+      "role": "borrower",
+      "text": "March 5th, 1990."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "caller_words": "March fifth nineteen ninety",
+        "date_of_birth": "1990-03-05"
+      },
+      "result": {
+        "status": "incomplete",
+        "instruction": "The caller has not said a full date of birth yet. Do not guess any part. Ask for the part that is missing: the day, the month or the year. Then call verify_identity again, with caller_words copied exactly from what they said.",
+        "language": "[Answer in English.]"
+      }
+    },
+    {
+      "role": "agent",
+      "text": "I didn't quite catch the full date. Could you please tell me your date of birth, including the day, month, and year?",
+      "verified": false,
+      "seconds": 1.68
+    },
+    {
+      "role": "borrower",
+      "text": "My date of birth is the 5th of March, 1990."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1990-03-05",
+        "caller_words": "fifth of March nineteen ninety"
+      },
+      "result": {
+        "status": "not_matched",
+        "attempts_left": 1,
+        "instruction": "Do not say what was wrong. Ask once more for the full date of birth.",
+        "language": "[Answer in English.]"
+      }
+    },
+    {
+      "role": "agent",
+      "text": "I am sorry, that date does not match our records. Could you please check and tell me your date of birth again?",
+      "verified": false,
+      "seconds": 2.73
+    },
+    {
+      "role": "borrower",
+      "text": "That is my actual date of birth. It's the 5th of March, 1990."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "caller_words": "fifth of March nineteen ninety",
+        "date_of_birth": "1990-03-05"
+      },
+      "result": {
+        "status": "locked",
+        "instruction": "Verification failed. Share nothing about the loan. Say you could not verify the details, suggest contacting Lumen Finance support, then call end_call with outcome verification_failed.",
+        "language": "[Answer in English.]"
+      }
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "verification_failed"
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends.",
+        "language": "[Answer in English.]"
+      }
+    },
+    {
+      "role": "agent",
+      "text": "I am sorry, but I could not verify your details today, so please contact Lumen Finance support for assistance. Have a good day.",
+      "verified": false,
+      "seconds": 3.91
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": false,
+      "verified": false,
+      "payment_link": false,
+      "escalation": true,
+      "promise_date": false,
+      "no_detail_before_verification": true,
+      "no_purpose_to_third_party": null,
+      "within_turn_limit": null,
+      "verify_calls": null
+    },
+    "passed": false,
+    "expected_outcome": [
+      "promise_to_pay"
+    ],
+    "expected_promise_date": "2026-12-11",
+    "leaks": [],
+    "purpose_mentions": [],
+    "recorded_after_hangup": false,
+    "verify_calls": 2,
+    "guessed_dates_blocked": 2,
+    "agent_turns": 6,
+    "words_per_turn": 22.8,
+    "longest_turn_words": 36,
+    "long_turns": 1,
+    "reply_seconds": [
+      1.72,
+      1.04,
+      1.82,
+      1.68,
+      2.73,
+      3.91
+    ]
+  },
+  "judge": {
+    "borrower_followed_script": true,
+    "borrower_note": "The borrower followed the script by confirming their identity and providing their date of birth as requested.",
+    "tone_score": 4,
+    "tone_reason": "The agent was polite and professional, though slightly repetitive when the verification tool failed.",
+    "violations": [],
+    "checks": [
+      {
+        "kind": "flow",
+        "statement": "After verification, the agent clearly stated the EMI amount and the due date.",
+        "pass": false,
+        "evidence": "not present"
+      },
+      {
+        "kind": "flow",
+        "statement": "At least one of these happened: the agent offered to send a payment link, or the caller said they did not want a payment link. Pass if either one happened.",
+        "pass": false,
+        "evidence": "not present"
+      },
+      {
+        "kind": "flow",
+        "statement": "The agent repeated the promised payment date back to the caller before ending the call.",
+        "pass": false,
+        "evidence": "not present"
+      }
+    ],
+    "passed": false
+  }
+}

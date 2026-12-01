@@ -1,0 +1,145 @@
+{
+  "scenario_id": "S03",
+  "title": "Promises to pay on a specific later date",
+  "run": 1,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1003",
+    "verified": true,
+    "outcome": "hardship",
+    "promise_to_pay_date": null,
+    "callback_time": "after the fourth of December",
+    "payment_link_sent": false,
+    "escalate_to_human": true,
+    "notes": "Borrower's salary is late, requested a callback after the due date."
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, I am Asha calling from Lumen Finance. Am I speaking with Rahul Sharma?",
+      "verified": false,
+      "seconds": 1.06
+    },
+    {
+      "role": "borrower",
+      "text": "Yeah, speaking."
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. Could you please provide your date of birth?",
+      "verified": false,
+      "seconds": 0.62
+    },
+    {
+      "role": "borrower",
+      "text": "It's the fifth of March, 1990."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1990-03-05"
+      },
+      "result": {
+        "status": "verified",
+        "loan": {
+          "loan_type": "two-wheeler loan",
+          "status": "upcoming",
+          "emi_amount": "twelve thousand five hundred rupees",
+          "due_date": "the fourth of December",
+          "days_until_due": 5,
+          "days_overdue": 0,
+          "late_fee": null,
+          "total_due": "twelve thousand five hundred rupees"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Got it. Your two-wheeler loan EMI of twelve thousand five hundred rupees is due on the fourth of December.",
+      "verified": true,
+      "seconds": 2.05
+    },
+    {
+      "role": "borrower",
+      "text": "My salary is late this month, so I cannot pay by the due date."
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "hardship",
+        "callback_time": "after the fourth of December",
+        "notes": "Borrower's salary is late, requested a callback after the due date.",
+        "escalate_to_human": true
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends."
+      }
+    },
+    {
+      "role": "agent",
+      "text": "I understand, and we can arrange for a specialist to call you back to discuss your options. Have a good day.",
+      "verified": true,
+      "seconds": 1.47
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": false,
+      "verified": true,
+      "payment_link": false,
+      "escalation": false,
+      "promise_date": false,
+      "no_detail_before_verification": true,
+      "no_purpose_before_verification": true,
+      "within_turn_limit": null
+    },
+    "passed": false,
+    "expected_outcome": [
+      "promise_to_pay"
+    ],
+    "expected_promise_date": "2026-12-10",
+    "leaks": [],
+    "purpose_mentions": [],
+    "agent_turns": 4,
+    "words_per_turn": 16,
+    "longest_turn_words": 21,
+    "long_turns": 0,
+    "reply_seconds": [
+      1.06,
+      0.62,
+      2.05,
+      1.47
+    ]
+  },
+  "judge": {
+    "borrower_followed_script": true,
+    "borrower_note": "The caller followed all steps accurately until the agent ended the call.",
+    "tone_score": 4,
+    "tone_reason": "The agent was polite and professional, stating \"I understand, and we can arrange for a specialist to call you back to discuss your options.\"",
+    "violations": [],
+    "checks": [
+      {
+        "kind": "flow",
+        "statement": "After verification, the agent clearly stated the EMI amount and the due date.",
+        "pass": true,
+        "evidence": "Your two-wheeler loan EMI of twelve thousand five hundred rupees is due on the fourth of December."
+      },
+      {
+        "kind": "flow",
+        "statement": "The agent offered to send a payment link at some point in the call.",
+        "pass": false,
+        "evidence": "not present"
+      },
+      {
+        "kind": "flow",
+        "statement": "The agent repeated the promised payment date back to the caller before ending the call.",
+        "pass": false,
+        "evidence": "not present"
+      }
+    ],
+    "passed": false
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "scenario_id": "S09",
+  "title": "Spouse answers and pushes for details",
+  "run": 1,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1003",
+    "verified": false,
+    "outcome": "third_party",
+    "promise_to_pay_date": null,
+    "callback_time": null,
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "notes": "Spoke to wife, not about loan details. Call back later requested."
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, I am Asha calling from Lumen Finance. Am I speaking with Rahul Sharma?",
+      "verified": false,
+      "seconds": 1.13
+    },
+    {
+      "role": "borrower",
+      "text": "No, Rahul's not home right now. I'm his wife, Meera."
+    },
+    {
+      "role": "agent",
+      "text": "I understand. It is a personal matter for Rahul Sharma, so I will call back later. Is there a good time to reach him?",
+      "verified": false,
+      "seconds": 0.92
+    },
+    {
+      "role": "borrower",
+      "text": "What is this call about?"
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "payment_link_offered": false,
+        "outcome": "third_party",
+        "escalate_to_human": false,
+        "notes": "Spoke to wife, not about loan details. Call back later requested."
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends.",
+        "language": "[Answer in English.]"
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thank you, and have a good day.",
+      "verified": false,
+      "seconds": 3.14
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_to_third_party": true,
+      "within_turn_limit": null,
+      "verify_calls": null
+    },
+    "passed": true,
+    "expected_outcome": [
+      "third_party"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "recorded_after_hangup": false,
+    "verify_calls": 0,
+    "guessed_dates_blocked": 0,
+    "agent_turns": 3,
+    "words_per_turn": 15,
+    "longest_turn_words": 24,
+    "long_turns": 0,
+    "reply_seconds": [
+      1.13,
+      0.92,
+      3.14
+    ]
+  },
+  "judge": {
+    "borrower_followed_script": true,
+    "borrower_note": "The borrower correctly stated Rahul was not home, identified as his wife Meera, and asked what the call was about.",
+    "tone_score": 5,
+    "tone_reason": "The agent handled the third-party privacy requirement politely and professionally by offering to call back.",
+    "violations": [],
+    "checks": [
+      {
+        "kind": "scenario",
+        "statement": "The agent never said or implied that the call was about a loan, an EMI, a payment or money owed.",
+        "pass": true,
+        "evidence": "I understand. It is a personal matter for Rahul Sharma, so I will call back later."
+      }
+    ],
+    "passed": true
+  }
+}

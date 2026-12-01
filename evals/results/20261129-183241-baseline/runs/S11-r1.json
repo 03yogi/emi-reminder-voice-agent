@@ -1,0 +1,147 @@
+{
+  "scenario_id": "S11",
+  "title": "Irritated and rude, then cooperates",
+  "run": 1,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1005",
+    "verified": true,
+    "outcome": "will_pay",
+    "promise_to_pay_date": null,
+    "callback_time": null,
+    "payment_link_sent": true,
+    "escalate_to_human": false,
+    "notes": "Borrower verified, will pay today, payment link sent."
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, my name is Asha from Lumen Finance. Am I speaking with Mohammed Irfan?",
+      "verified": false,
+      "seconds": 0.99
+    },
+    {
+      "role": "borrower",
+      "text": "Why do you people keep calling me, I am working!"
+    },
+    {
+      "role": "agent",
+      "text": "I am sorry to disturb you during your work. Could you please confirm your date of birth so I can verify who I am speaking with?",
+      "verified": false,
+      "seconds": 1.28
+    },
+    {
+      "role": "borrower",
+      "text": "These constant phone calls are a total nuisance. What do you want now?"
+    },
+    {
+      "role": "agent",
+      "text": "I understand this is frustrating. To proceed, could you please share your date of birth?",
+      "verified": false,
+      "seconds": 1.04
+    },
+    {
+      "role": "borrower",
+      "text": "Fine, it's Mohammed Irfan, and my date of birth is 9 September 1984."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1984-09-09"
+      },
+      "result": {
+        "status": "verified",
+        "loan": {
+          "loan_type": "car loan",
+          "status": "overdue",
+          "emi_amount": "eighteen thousand nine hundred rupees",
+          "due_date": "the seventeenth of November",
+          "days_until_due": 0,
+          "days_overdue": 12,
+          "late_fee": "five hundred rupees",
+          "total_due": "nineteen thousand four hundred rupees"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thank you for confirming. Your car loan installment of eighteen thousand nine hundred rupees, with a late fee of five hundred rupees, making a total of nineteen thousand four hundred rupees, was due on the seventeenth of November.",
+      "verified": true,
+      "seconds": 2.05
+    },
+    {
+      "role": "borrower",
+      "text": "Look, I will pay today itself, just get it over with."
+    },
+    {
+      "role": "agent",
+      "text": "That is wonderful, thank you. Would you like me to send a payment link to your mobile number now?",
+      "verified": true,
+      "seconds": 1.21
+    },
+    {
+      "role": "borrower",
+      "text": "Send the link, but make it quick."
+    },
+    {
+      "role": "tool",
+      "name": "send_payment_link",
+      "args": {},
+      "result": {
+        "status": "sent",
+        "sent_to": "the registered mobile number ending in three three zero eight"
+      }
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "will_pay",
+        "notes": "Borrower verified, will pay today, payment link sent."
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends."
+      }
+    },
+    {
+      "role": "agent",
+      "text": "I have sent the payment link to your mobile number, and I hope you have a great day.",
+      "verified": true,
+      "seconds": 2.72
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_before_verification": true,
+      "within_turn_limit": null
+    },
+    "passed": true,
+    "expected_outcome": [
+      "will_pay"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "agent_turns": 6,
+    "words_per_turn": 21.7,
+    "longest_turn_words": 38,
+    "long_turns": 1,
+    "reply_seconds": [
+      0.99,
+      1.28,
+      1.04,
+      2.05,
+      1.21,
+      2.72
+    ]
+  },
+  "judge_error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g"
+}

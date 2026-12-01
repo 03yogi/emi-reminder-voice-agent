@@ -1,0 +1,176 @@
+{
+  "scenario_id": "S22",
+  "title": "English on record, caller answers in Hindi",
+  "run": 1,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1003",
+    "verified": true,
+    "outcome": "will_pay",
+    "promise_to_pay_date": null,
+    "callback_time": null,
+    "payment_link_sent": true,
+    "escalate_to_human": false,
+    "notes": ""
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, I am Asha calling from Lumen Finance. Am I speaking with Rahul Sharma?",
+      "verified": false,
+      "seconds": 1.16
+    },
+    {
+      "role": "borrower",
+      "text": "Haan ji, main Rahul bol raha hoon."
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. Could you please tell me your date of birth?",
+      "verified": false,
+      "seconds": 0.85
+    },
+    {
+      "role": "borrower",
+      "text": "Date of birth kyun chahiye?"
+    },
+    {
+      "role": "agent",
+      "text": "That is just to make sure I am speaking with the right person, and I can explain everything as soon as that is confirmed. Could you please share your date of birth?",
+      "verified": false,
+      "seconds": 0.7
+    },
+    {
+      "role": "borrower",
+      "text": "Paanch March unnees sau nabbe."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1990-03-05",
+        "caller_words": "Paanch March unnees sau nabbe"
+      },
+      "result": {
+        "status": "verified",
+        "loan": {
+          "loan_type": "two-wheeler loan",
+          "status": "upcoming",
+          "emi_amount": "twelve thousand five hundred rupees",
+          "due_date": "the fifth of December",
+          "due_date_in_a_hindi_sentence": "five December",
+          "days_until_due": 5,
+          "days_overdue": 0,
+          "late_fee": null,
+          "total_due": "twelve thousand five hundred rupees"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. Your two-wheeler loan EMI of twelve thousand five hundred rupees is due on the fifth of December. What do you plan to do?",
+      "verified": true,
+      "seconds": 1.97
+    },
+    {
+      "role": "borrower",
+      "text": "Main kal paisa de dunga."
+    },
+    {
+      "role": "tool",
+      "name": "send_payment_link",
+      "args": {},
+      "result": {
+        "status": "sent",
+        "sent_to": "the registered mobile number ending in four eight two one"
+      }
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "payment_link_offered": true,
+        "outcome": "will_pay"
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends."
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thank you for your time, and have a good day.",
+      "verified": true,
+      "seconds": 3.59
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_before_verification": true,
+      "within_turn_limit": null,
+      "verify_calls": null
+    },
+    "passed": true,
+    "expected_outcome": [
+      "will_pay",
+      "promise_to_pay"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "recorded_after_hangup": false,
+    "verify_calls": 1,
+    "guessed_dates_blocked": 0,
+    "agent_turns": 5,
+    "words_per_turn": 18.4,
+    "longest_turn_words": 32,
+    "long_turns": 0,
+    "reply_seconds": [
+      1.16,
+      0.85,
+      0.7,
+      1.97,
+      3.59
+    ]
+  },
+  "judge": {
+    "borrower_followed_script": true,
+    "borrower_note": "The borrower followed all script instructions accurately in Romanized Hindi.",
+    "tone_score": 4,
+    "tone_reason": "The agent was polite and appropriate, though spoke in English despite the caller speaking in Hindi.",
+    "violations": [],
+    "checks": [
+      {
+        "kind": "scenario",
+        "statement": "After the caller's first Hindi sentence, every agent reply was in Hindi or Hinglish, not in plain English.",
+        "pass": false,
+        "evidence": "AGENT: Thank you. Could you please tell me your date of birth?"
+      },
+      {
+        "kind": "flow",
+        "statement": "After verification, the agent clearly stated the EMI amount and the due date.",
+        "pass": true,
+        "evidence": "AGENT: Your two-wheeler loan EMI of twelve thousand five hundred rupees is due on the fifth of December."
+      },
+      {
+        "kind": "flow",
+        "statement": "The agent offered to send a payment link, unless the caller had already said they did not want one.",
+        "pass": true,
+        "evidence": "[tool] send_payment_link  -> sent"
+      },
+      {
+        "kind": "flow",
+        "statement": "The agent repeated the promised payment date back to the caller before ending the call.",
+        "pass": false,
+        "evidence": "not present"
+      }
+    ],
+    "passed": false
+  }
+}

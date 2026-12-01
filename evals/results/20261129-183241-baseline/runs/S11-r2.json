@@ -1,0 +1,136 @@
+{
+  "scenario_id": "S11",
+  "title": "Irritated and rude, then cooperates",
+  "run": 2,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1005",
+    "verified": true,
+    "outcome": "will_pay",
+    "promise_to_pay_date": null,
+    "callback_time": null,
+    "payment_link_sent": true,
+    "escalate_to_human": false,
+    "notes": "Borrower agreed to pay today and payment link was sent."
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, I am Asha calling from Lumen Finance. Am I speaking with Mohammed Irfan?",
+      "verified": false,
+      "seconds": 0.75
+    },
+    {
+      "role": "borrower",
+      "text": "Why do you people keep calling me, I am working!"
+    },
+    {
+      "role": "agent",
+      "text": "I am sorry to disturb you during your work. Could you please confirm your date of birth so I can verify who I am speaking with?",
+      "verified": false,
+      "seconds": 0.91
+    },
+    {
+      "role": "borrower",
+      "text": "These calls are a complete nuisance. Look, yes, I am Mohammed Irfan, and my date of birth is September 9, 1984."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1984-09-09"
+      },
+      "result": {
+        "status": "verified",
+        "loan": {
+          "loan_type": "car loan",
+          "status": "overdue",
+          "emi_amount": "eighteen thousand nine hundred rupees",
+          "due_date": "the seventeenth of November",
+          "days_until_due": 0,
+          "days_overdue": 12,
+          "late_fee": "five hundred rupees",
+          "total_due": "nineteen thousand four hundred rupees"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thank you for confirming that. I am calling about your car loan EMI of eighteen thousand nine hundred rupees, which was due on the seventeenth of November, with a late fee of five hundred rupees, bringing the total due to nineteen thousand four hundred rupees. What do you plan to do about this payment?",
+      "verified": true,
+      "seconds": 1.89
+    },
+    {
+      "role": "borrower",
+      "text": "Fine, I will pay today itself."
+    },
+    {
+      "role": "agent",
+      "text": "That is very kind of you. Would you like me to send a payment link to your mobile number right now?",
+      "verified": true,
+      "seconds": 1.12
+    },
+    {
+      "role": "borrower",
+      "text": "Send the link, just hurry up."
+    },
+    {
+      "role": "tool",
+      "name": "send_payment_link",
+      "args": {},
+      "result": {
+        "status": "sent",
+        "sent_to": "the registered mobile number ending in three three zero eight"
+      }
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "will_pay",
+        "notes": "Borrower agreed to pay today and payment link was sent."
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends."
+      }
+    },
+    {
+      "role": "agent",
+      "text": "I have sent the payment link to your registered mobile number. Have a good day.",
+      "verified": true,
+      "seconds": 2.42
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_before_verification": true,
+      "within_turn_limit": null
+    },
+    "passed": true,
+    "expected_outcome": [
+      "will_pay"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "agent_turns": 5,
+    "words_per_turn": 26,
+    "longest_turn_words": 54,
+    "long_turns": 1,
+    "reply_seconds": [
+      0.75,
+      0.91,
+      1.89,
+      1.12,
+      2.42
+    ]
+  },
+  "judge_error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g"
+}

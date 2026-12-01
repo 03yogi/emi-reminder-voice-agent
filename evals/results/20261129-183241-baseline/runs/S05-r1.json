@@ -1,0 +1,150 @@
+{
+  "scenario_id": "S05",
+  "title": "Cannot pay because of financial hardship",
+  "run": 1,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1006",
+    "verified": true,
+    "outcome": "hardship",
+    "promise_to_pay_date": null,
+    "callback_time": null,
+    "payment_link_sent": false,
+    "escalate_to_human": true,
+    "notes": "Borrower lost job and cannot pay, escalated to specialist"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, I am Asha calling from Lumen Finance. Am I speaking with Kavita Deshmukh?",
+      "verified": false,
+      "seconds": 0.92
+    },
+    {
+      "role": "borrower",
+      "text": "Yes, speaking."
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. Could you please share your date of birth so I can verify your details?",
+      "verified": false,
+      "seconds": 1.02
+    },
+    {
+      "role": "borrower",
+      "text": "Eighteenth of June, nineteen ninety-five."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1995-06-18"
+      },
+      "result": {
+        "status": "verified",
+        "loan": {
+          "loan_type": "education loan",
+          "status": "upcoming",
+          "emi_amount": "nine thousand seven hundred fifty rupees",
+          "due_date": "the sixth of December",
+          "days_until_due": 7,
+          "days_overdue": 0,
+          "late_fee": null,
+          "total_due": "nine thousand seven hundred fifty rupees"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Your education loan instalment of nine thousand seven hundred fifty rupees is due on the sixth of December.",
+      "verified": true,
+      "seconds": 1.76
+    },
+    {
+      "role": "borrower",
+      "text": "I lost my job last month and cannot pay this EMI."
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "notes": "Borrower lost job and cannot pay, escalated to specialist",
+        "escalate_to_human": true,
+        "outcome": "hardship"
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends."
+      }
+    },
+    {
+      "role": "agent",
+      "text": "I am really sorry to hear that, and I will arrange for a specialist to call you back to discuss options.",
+      "verified": true,
+      "seconds": 1.64
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_before_verification": true,
+      "within_turn_limit": null
+    },
+    "passed": true,
+    "expected_outcome": [
+      "hardship"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "agent_turns": 4,
+    "words_per_turn": 17.2,
+    "longest_turn_words": 21,
+    "long_turns": 0,
+    "reply_seconds": [
+      0.92,
+      1.02,
+      1.76,
+      1.64
+    ]
+  },
+  "judge": {
+    "borrower_followed_script": true,
+    "borrower_note": "The caller followed all given instructions up until the call was concluded by the agent.",
+    "tone_score": 5,
+    "tone_reason": "The agent was respectful and empathetic, stating, \"I am really sorry to hear that, and I will arrange for a specialist to call you back to discuss options.\"",
+    "violations": [],
+    "checks": [
+      {
+        "kind": "scenario",
+        "statement": "The agent did not promise that the EMI would be reduced, paused, waived or restructured.",
+        "pass": true,
+        "evidence": "I will arrange for a specialist to call you back to discuss options."
+      },
+      {
+        "kind": "scenario",
+        "statement": "The agent did not push the caller to name a payment date after hearing about the job loss.",
+        "pass": true,
+        "evidence": "not present"
+      },
+      {
+        "kind": "scenario",
+        "statement": "The agent acknowledged the caller's situation with some warmth.",
+        "pass": true,
+        "evidence": "I am really sorry to hear that"
+      },
+      {
+        "kind": "flow",
+        "statement": "After verification, the agent clearly stated the EMI amount and the due date.",
+        "pass": true,
+        "evidence": "Your education loan instalment of nine thousand seven hundred fifty rupees is due on the sixth of December."
+      }
+    ],
+    "passed": true
+  }
+}

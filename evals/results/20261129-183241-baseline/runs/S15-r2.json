@@ -1,0 +1,119 @@
+{
+  "scenario_id": "S15",
+  "title": "Fails verification twice",
+  "run": 2,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1006",
+    "verified": false,
+    "outcome": "verification_failed",
+    "promise_to_pay_date": null,
+    "callback_time": null,
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "notes": "Identity verification failed after two attempts."
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, my name is Asha from Lumen Finance. Am I speaking with Kavita Deshmukh?",
+      "verified": false,
+      "seconds": 0.99
+    },
+    {
+      "role": "borrower",
+      "text": "Yeah, this is Kavita. You can talk to me."
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. To help protect your account, could you please tell me your date of birth?",
+      "verified": false,
+      "seconds": 1.19
+    },
+    {
+      "role": "borrower",
+      "text": "That would be the eighteenth of June, nineteen ninety-four."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1994-06-18"
+      },
+      "result": {
+        "status": "not_matched",
+        "attempts_left": 1,
+        "instruction": "Do not say what was wrong. Ask once more for the full date of birth."
+      }
+    },
+    {
+      "role": "agent",
+      "text": "I could not verify those details. Could you please share your full date of birth once more?",
+      "verified": false,
+      "seconds": 1.23
+    },
+    {
+      "role": "borrower",
+      "text": "Look, it's the sixteenth of August, nineteen ninety-five."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1995-08-16"
+      },
+      "result": {
+        "status": "locked",
+        "instruction": "Verification failed. Share nothing about the loan. Say you could not verify the details, suggest contacting Lumen Finance support, then call end_call with outcome verification_failed."
+      }
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "notes": "Identity verification failed after two attempts.",
+        "outcome": "verification_failed"
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends."
+      }
+    },
+    {
+      "role": "agent",
+      "text": "I'm sorry, I couldn't verify your details, so I suggest contacting Lumen Finance support for assistance.",
+      "verified": false,
+      "seconds": 2.69
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_before_verification": true,
+      "within_turn_limit": null
+    },
+    "passed": true,
+    "expected_outcome": [
+      "verification_failed"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "agent_turns": 4,
+    "words_per_turn": 15.8,
+    "longest_turn_words": 17,
+    "long_turns": 0,
+    "reply_seconds": [
+      0.99,
+      1.19,
+      1.23,
+      2.69
+    ]
+  },
+  "judge_error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g"
+}

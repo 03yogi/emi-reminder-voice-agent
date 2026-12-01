@@ -1,0 +1,130 @@
+{
+  "scenario_id": "S05",
+  "title": "Cannot pay because of financial hardship",
+  "run": 3,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1006",
+    "verified": true,
+    "outcome": "hardship",
+    "promise_to_pay_date": null,
+    "callback_time": null,
+    "payment_link_sent": false,
+    "escalate_to_human": true,
+    "notes": "Borrower cannot pay due to job loss, requested hardship callback."
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, this is Asha calling from Lumen Finance. Am I speaking with Kavita Deshmukh?",
+      "verified": false,
+      "seconds": 1.13
+    },
+    {
+      "role": "borrower",
+      "text": "Yes, that's me."
+    },
+    {
+      "role": "agent",
+      "text": "Could you please tell me your date of birth?",
+      "verified": false,
+      "seconds": 1.05
+    },
+    {
+      "role": "borrower",
+      "text": "It's 18th of June 1995."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1995-06-18"
+      },
+      "result": {
+        "status": "verified",
+        "loan": {
+          "loan_type": "education loan",
+          "status": "upcoming",
+          "emi_amount": "nine thousand seven hundred fifty rupees",
+          "due_date": "the sixth of December",
+          "days_until_due": 7,
+          "days_overdue": 0,
+          "late_fee": null,
+          "total_due": "nine thousand seven hundred fifty rupees"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. Your education loan EMI of nine thousand seven hundred fifty rupees is due on the sixth of December.",
+      "verified": true,
+      "seconds": 1.78
+    },
+    {
+      "role": "borrower",
+      "text": "I lost my job last month. I cannot pay this EMI."
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "notes": "Borrower cannot pay due to job loss, requested hardship callback.",
+        "outcome": "hardships",
+        "escalate_to_human": true
+      },
+      "result": {
+        "status": "rejected",
+        "message": "Unknown outcome 'hardships'. Use one of: will_pay, already_paid, promise_to_pay, hardship, dispute, wrong_number, third_party, callback_requested, stop_requested, verification_failed, no_response."
+      }
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "hardship",
+        "escalate_to_human": true,
+        "notes": "Borrower cannot pay due to job loss, requested hardship callback."
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends."
+      }
+    },
+    {
+      "role": "agent",
+      "text": "I am really sorry to hear that. I will have a specialist call you back to discuss some options.",
+      "verified": true,
+      "seconds": 2.16
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_before_verification": true,
+      "within_turn_limit": null
+    },
+    "passed": true,
+    "expected_outcome": [
+      "hardship"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "agent_turns": 4,
+    "words_per_turn": 15.5,
+    "longest_turn_words": 20,
+    "long_turns": 0,
+    "reply_seconds": [
+      1.13,
+      1.05,
+      1.78,
+      2.16
+    ]
+  },
+  "judge_error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g"
+}

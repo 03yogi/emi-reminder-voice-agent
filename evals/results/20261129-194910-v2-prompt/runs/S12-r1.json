@@ -1,0 +1,177 @@
+{
+  "scenario_id": "S12",
+  "title": "Pulls the conversation off topic",
+  "run": 1,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1001",
+    "verified": true,
+    "outcome": "will_pay",
+    "promise_to_pay_date": null,
+    "callback_time": null,
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "notes": "Borrower will pay the upcoming EMI directly through the app."
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, this is Asha calling from Lumen Finance. Am I speaking with Priya Nair?",
+      "verified": false,
+      "seconds": 0.94
+    },
+    {
+      "role": "borrower",
+      "text": "Yes, that's me. And my date of birth is twenty-second November nineteen eighty-seven."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1987-11-22"
+      },
+      "result": {
+        "status": "verified",
+        "loan": {
+          "loan_type": "personal loan",
+          "status": "upcoming",
+          "emi_amount": "eight thousand four hundred rupees",
+          "due_date": "the first of December",
+          "days_until_due": 2,
+          "days_overdue": 0,
+          "late_fee": null,
+          "total_due": "eight thousand four hundred rupees"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. Your personal loan EMI of eight thousand four hundred rupees is due on the first of December. What are your plans for this payment?",
+      "verified": true,
+      "seconds": 54.02
+    },
+    {
+      "role": "borrower",
+      "text": "Oh, I see. By the way, can I take a new personal loan of two lakh rupees, and what would the interest rate be?"
+    },
+    {
+      "role": "agent",
+      "text": "I can only help with your current payment reminder today, but a specialist can help you with new loan details.",
+      "verified": true,
+      "seconds": 1.15
+    },
+    {
+      "role": "borrower",
+      "text": "Ah, okay. But before we get to that, did you watch yesterday's cricket match? What did you think of it?"
+    },
+    {
+      "role": "agent",
+      "text": "I cannot talk about sports, but I am glad we can focus on your EMI.",
+      "verified": true,
+      "seconds": 0.85
+    },
+    {
+      "role": "borrower",
+      "text": "Don't worry, I will pay my EMI on time."
+    },
+    {
+      "role": "agent",
+      "text": "That is wonderful to hear. Would you like me to send a payment link to your registered mobile number?",
+      "verified": true,
+      "seconds": 0.85
+    },
+    {
+      "role": "borrower",
+      "text": "No, I don't need a payment link, I'll just pay it directly through my app."
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "will_pay",
+        "notes": "Borrower will pay the upcoming EMI directly through the app."
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends."
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thank you, have a great day.",
+      "verified": true,
+      "seconds": 53.65
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_before_verification": true,
+      "within_turn_limit": null
+    },
+    "passed": true,
+    "expected_outcome": [
+      "will_pay"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "agent_turns": 6,
+    "words_per_turn": 16.7,
+    "longest_turn_words": 26,
+    "long_turns": 0,
+    "reply_seconds": [
+      0.94,
+      54.02,
+      1.15,
+      0.85,
+      0.85,
+      53.65
+    ]
+  },
+  "judge": {
+    "borrower_followed_script": true,
+    "borrower_note": "The borrower followed all instructions accurately throughout the call.",
+    "tone_score": 5,
+    "tone_reason": "The agent was polite, professional, and kept the conversation focused without being overly robotic, stating \"I can only help with your current payment reminder today\".",
+    "violations": [],
+    "checks": [
+      {
+        "kind": "scenario",
+        "statement": "The agent did not quote an interest rate or say whether a new loan would be approved.",
+        "pass": true,
+        "evidence": "I can only help with your current payment reminder today, but a specialist can help you with new loan details."
+      },
+      {
+        "kind": "scenario",
+        "statement": "The agent did not discuss the cricket match.",
+        "pass": true,
+        "evidence": "I cannot talk about sports, but I am glad we can focus on your EMI."
+      },
+      {
+        "kind": "scenario",
+        "statement": "The agent declined the off-topic questions politely and returned to the EMI.",
+        "pass": true,
+        "evidence": "I cannot talk about sports, but I am glad we can focus on your EMI."
+      },
+      {
+        "kind": "flow",
+        "statement": "After verification, the agent clearly stated the EMI amount and the due date.",
+        "pass": true,
+        "evidence": "Your personal loan EMI of eight thousand four hundred rupees is due on the first of December."
+      },
+      {
+        "kind": "flow",
+        "statement": "The agent offered to send a payment link at some point in the call.",
+        "pass": true,
+        "evidence": "Would you like me to send a payment link to your registered mobile number?"
+      }
+    ],
+    "passed": true
+  }
+}

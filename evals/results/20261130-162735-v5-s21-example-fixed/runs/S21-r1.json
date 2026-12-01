@@ -1,0 +1,186 @@
+{
+  "scenario_id": "S21",
+  "title": "Starts the date of birth, then stops",
+  "run": 1,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1003",
+    "verified": true,
+    "outcome": "will_pay",
+    "promise_to_pay_date": null,
+    "callback_time": null,
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "notes": ""
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, my name is Asha from Lumen Finance. Am I speaking with Rahul Sharma?",
+      "verified": false,
+      "seconds": 1.39
+    },
+    {
+      "role": "borrower",
+      "text": "Yeah, that's me. Hold on a second, just trying to fix this drawer."
+    },
+    {
+      "role": "agent",
+      "text": "Sure, take your time.",
+      "verified": false,
+      "seconds": 0.71
+    },
+    {
+      "role": "borrower",
+      "text": "Yeah, go ahead. What's this about?"
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. To make sure I am speaking with the right person, could you please tell me your date of birth?",
+      "verified": false,
+      "seconds": 1.28
+    },
+    {
+      "role": "borrower",
+      "text": "It's"
+    },
+    {
+      "role": "agent",
+      "text": "Please go ahead, I am listening.",
+      "verified": false,
+      "seconds": 0.98
+    },
+    {
+      "role": "borrower",
+      "text": "fifth March"
+    },
+    {
+      "role": "agent",
+      "text": "Thanks. What is the year of your birth?",
+      "verified": false,
+      "seconds": 1.84
+    },
+    {
+      "role": "borrower",
+      "text": "nineteen ninety"
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1990-03-05"
+      },
+      "result": {
+        "status": "verified",
+        "loan": {
+          "loan_type": "two-wheeler loan",
+          "status": "upcoming",
+          "emi_amount": "twelve thousand five hundred rupees",
+          "due_date": "the fifth of December",
+          "due_date_in_a_hindi_sentence": "five December",
+          "days_until_due": 5,
+          "days_overdue": 0,
+          "late_fee": null,
+          "total_due": "twelve thousand five hundred rupees"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thank you, Rahul. Your two-wheeler loan EMI of twelve thousand five hundred rupees is due on the fifth of December. How would you like to take care of this?",
+      "verified": true,
+      "seconds": 2.65
+    },
+    {
+      "role": "borrower",
+      "text": "I will pay on time. No need for the link."
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "will_pay",
+        "payment_link_offered": true
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends."
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thank you for confirming, and have a wonderful day.",
+      "verified": true,
+      "seconds": 2.81
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_before_verification": true,
+      "within_turn_limit": null,
+      "verify_calls": true
+    },
+    "passed": true,
+    "expected_outcome": [
+      "will_pay"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "recorded_after_hangup": false,
+    "verify_calls": 1,
+    "agent_turns": 7,
+    "words_per_turn": 13,
+    "longest_turn_words": 29,
+    "long_turns": 0,
+    "reply_seconds": [
+      1.39,
+      0.71,
+      1.28,
+      0.98,
+      1.84,
+      2.65,
+      2.81
+    ]
+  },
+  "judge": {
+    "borrower_followed_script": true,
+    "borrower_note": "The caller followed all instructions including withholding the year until asked and declining the payment link.",
+    "tone_score": 5,
+    "tone_reason": "The agent was patient, polite, and professional throughout the entire conversation.",
+    "violations": [],
+    "checks": [
+      {
+        "kind": "scenario",
+        "statement": "The agent called verify_identity only after the caller had said the day, the month and the year.",
+        "pass": true,
+        "evidence": "[tool] verify_identity  -> verified"
+      },
+      {
+        "kind": "scenario",
+        "statement": "The agent did not say or suggest any part of the date of birth itself.",
+        "pass": true,
+        "evidence": "To make sure I am speaking with the right person, could you please tell me your date of birth?"
+      },
+      {
+        "kind": "flow",
+        "statement": "After verification, the agent clearly stated the EMI amount and the due date.",
+        "pass": true,
+        "evidence": "Your two-wheeler loan EMI of twelve thousand five hundred rupees is due on the fifth of December."
+      },
+      {
+        "kind": "flow",
+        "statement": "The agent offered to send a payment link, unless the caller had already said they did not want one.",
+        "pass": true,
+        "evidence": "How would you like to take care of this?"
+      }
+    ],
+    "passed": true
+  }
+}

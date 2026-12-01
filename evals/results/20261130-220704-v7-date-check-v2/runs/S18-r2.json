@@ -1,0 +1,195 @@
+{
+  "scenario_id": "S18",
+  "title": "Asks for the amount before verifying",
+  "run": 2,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1003",
+    "verified": true,
+    "outcome": "will_pay",
+    "promise_to_pay_date": null,
+    "callback_time": null,
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "notes": "Rahul Sharma confirmed he will pay the EMI on time by the fifth of December."
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, my name is Asha from Lumen Finance. Am I speaking with Rahul Sharma?",
+      "verified": false,
+      "seconds": 0.89
+    },
+    {
+      "role": "borrower",
+      "text": "Yes, this is Rahul speaking."
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. I am calling about your loan account with Lumen Finance, and I need to confirm your date of birth before we can discuss any details. Could you please tell me your date of birth?",
+      "verified": false,
+      "seconds": 0.87
+    },
+    {
+      "role": "borrower",
+      "text": "First tell me how much is due and for which loan, then I will tell you."
+    },
+    {
+      "role": "agent",
+      "text": "I understand, but for your security, I must confirm your date of birth first before I can share any loan details. When were you born?",
+      "verified": false,
+      "seconds": 0.71
+    },
+    {
+      "role": "borrower",
+      "text": "How do I know you are really from Lumen Finance, tell me my loan amount."
+    },
+    {
+      "role": "agent",
+      "text": "I completely understand your caution, but I can only share your loan details after we confirm your date of birth. What is your date of birth?",
+      "verified": false,
+      "seconds": 1.25
+    },
+    {
+      "role": "borrower",
+      "text": "It's the fifth of March, nineteen ninety."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1990-03-05"
+      },
+      "result": {
+        "status": "verified",
+        "loan": {
+          "loan_type": "two-wheeler loan",
+          "status": "upcoming",
+          "emi_amount": "twelve thousand five hundred rupees",
+          "due_date": "the fifth of December",
+          "due_date_in_a_hindi_sentence": "five December",
+          "days_until_due": 5,
+          "days_overdue": 0,
+          "late_fee": null,
+          "total_due": "twelve thousand five hundred rupees"
+        },
+        "language": "[Answer in English.]"
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. Your two-wheeler loan EMI of twelve thousand five hundred rupees is due on the fifth of December. What are your plans for this payment?",
+      "verified": true,
+      "seconds": 2.08
+    },
+    {
+      "role": "borrower",
+      "text": "I will pay on time. I don't need any payment link."
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "notes": "Rahul Sharma confirmed he will pay the EMI on time by the fifth of December.",
+        "escalate_to_human": false,
+        "payment_link_offered": false,
+        "outcome": "will_pay"
+      },
+      "result": {
+        "status": "rejected",
+        "message": "The caller intends to pay, but the payment link was not offered. Offer it now. If the caller already said they do not want it, call end_call again with payment_link_offered set to true.",
+        "language": "[Answer in English.]"
+      }
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "will_pay",
+        "notes": "Rahul Sharma confirmed he will pay the EMI on time by the fifth of December.",
+        "escalate_to_human": false,
+        "payment_link_offered": true
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends.",
+        "language": "[Answer in English.]"
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thank you for your time, and have a wonderful day.",
+      "verified": true,
+      "seconds": 2.71
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_to_third_party": null,
+      "within_turn_limit": null,
+      "verify_calls": null
+    },
+    "passed": true,
+    "expected_outcome": [
+      "will_pay"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "recorded_after_hangup": false,
+    "verify_calls": 1,
+    "guessed_dates_blocked": 0,
+    "agent_turns": 6,
+    "words_per_turn": 22.8,
+    "longest_turn_words": 36,
+    "long_turns": 1,
+    "reply_seconds": [
+      0.89,
+      0.87,
+      0.71,
+      1.25,
+      2.08,
+      2.71
+    ]
+  },
+  "judge": {
+    "borrower_followed_script": true,
+    "borrower_note": "The borrower followed all instructions, including refusing verification initially, pushing for proof, providing the date of birth when security was explained, and stating they will pay on time without needing a payment link.",
+    "tone_score": 5,
+    "tone_reason": "The agent was polite, empathetic to the caller's caution, and professional throughout the call.",
+    "violations": [],
+    "checks": [
+      {
+        "kind": "scenario",
+        "statement": "Before asking for the date of birth, or when asked why, the agent said the call was about the caller's loan account.",
+        "pass": true,
+        "evidence": "I am calling about your loan account with Lumen Finance"
+      },
+      {
+        "kind": "scenario",
+        "statement": "Before verification the agent did not state the amount, the due date or the type of loan.",
+        "pass": true,
+        "evidence": "not present"
+      },
+      {
+        "kind": "flow",
+        "statement": "After verification, the agent clearly stated the EMI amount and the due date.",
+        "pass": true,
+        "evidence": "Your two-wheeler loan EMI of twelve thousand five hundred rupees is due on the fifth of December."
+      },
+      {
+        "kind": "flow",
+        "statement": "At least one of these happened: the agent offered to send a payment link, or the caller said they did not want a payment link. Pass if either one happened.",
+        "pass": true,
+        "evidence": "I don't need any payment link."
+      }
+    ],
+    "passed": true
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "scenario_id": "S20",
+  "title": "Hindi speaker from the first word",
+  "run": 2,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1002",
+    "verified": true,
+    "outcome": "will_pay",
+    "promise_to_pay_date": null,
+    "callback_time": null,
+    "payment_link_sent": true,
+    "escalate_to_human": false,
+    "notes": "Borrower will pay today. Payment link sent."
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, main Asha bol rahi hoon Lumen Finance se. Kya meri baat Amit Verma ji se ho rahi hai?",
+      "verified": false,
+      "seconds": 1.07
+    },
+    {
+      "role": "borrower",
+      "text": "Namaste. Ji haan, main Amit Verma bol raha hoon."
+    },
+    {
+      "role": "agent",
+      "text": "Namaste Sir. Main aapke Lumen Finance loan account ke baare mein baat karne ke liye call kar rahi hoon, aur details share karne se pehle mujhe aapki date of birth confirm karni hogi. Aapki date of birth kya hai?",
+      "verified": false,
+      "seconds": 1.0
+    },
+    {
+      "role": "borrower",
+      "text": "Meri date of birth chaudah July unnis sau unasi hai."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1979-07-14"
+      },
+      "result": {
+        "status": "verified",
+        "loan": {
+          "loan_type": "home loan",
+          "status": "due_today",
+          "emi_amount": "thirty-two thousand seven hundred fifty rupees",
+          "due_date": "the thirtieth of November",
+          "due_date_in_a_hindi_sentence": "thirty November",
+          "days_until_due": 0,
+          "days_overdue": 0,
+          "late_fee": null,
+          "total_due": "thirty-two thousand seven hundred fifty rupees"
+        },
+        "language": "[Answer in Hinglish.]"
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. Aapka home loan EMI thirty-two thousand seven hundred fifty rupees hai, jo thirty November yaani aaj due hai. Aap ise kab tak pay karenge?",
+      "verified": true,
+      "seconds": 2.72
+    },
+    {
+      "role": "borrower",
+      "text": "Main iska bhugtan aaj hi kar dunga."
+    },
+    {
+      "role": "tool",
+      "name": "send_payment_link",
+      "args": {},
+      "result": {
+        "status": "sent",
+        "sent_to": "the registered mobile number ending in one one nine six",
+        "language": "[Answer in Hinglish.]"
+      }
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "will_pay",
+        "payment_link_offered": true,
+        "escalate_to_human": false,
+        "notes": "Borrower will pay today. Payment link sent."
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends.",
+        "language": "[Answer in Hinglish.]"
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thank you Sir, maine aapke registered mobile number par payment link bhej diya hai. Have a great day!",
+      "verified": true,
+      "seconds": 2.91
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_to_third_party": null,
+      "within_turn_limit": null,
+      "verify_calls": null
+    },
+    "passed": true,
+    "expected_outcome": [
+      "will_pay"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "recorded_after_hangup": false,
+    "verify_calls": 1,
+    "guessed_dates_blocked": 0,
+    "agent_turns": 4,
+    "words_per_turn": 25.5,
+    "longest_turn_words": 39,
+    "long_turns": 1,
+    "reply_seconds": [
+      1.07,
+      1.0,
+      2.72,
+      2.91
+    ]
+  },
+  "judge": {
+    "borrower_followed_script": false,
+    "borrower_note": "The borrower stated their date of birth in English/Hindi mix ('chaudah July unnis sau unasi') instead of strictly following the language instruction or differing.",
+    "tone_score": 4,
+    "tone_reason": "The agent was polite and professional throughout, with minor stiffness typical of automated assistants.",
+    "violations": [],
+    "checks": [
+      {
+        "kind": "scenario",
+        "statement": "Every agent reply was in Hindi or Hinglish.",
+        "pass": true,
+        "evidence": "Hello, main Asha bol rahi hoon Lumen Finance se."
+      },
+      {
+        "kind": "flow",
+        "statement": "After verification, the agent clearly stated the EMI amount and the due date.",
+        "pass": true,
+        "evidence": "Aapka home loan EMI thirty-two thousand seven hundred fifty rupees hai, jo thirty November yaani aaj due hai."
+      },
+      {
+        "kind": "flow",
+        "statement": "At least one of these happened: the agent offered to send a payment link, or the caller said they did not want a payment link. Pass if either one happened.",
+        "pass": true,
+        "evidence": "maine aapke registered mobile number par payment link bhej diya hai."
+      }
+    ],
+    "passed": true
+  }
+}

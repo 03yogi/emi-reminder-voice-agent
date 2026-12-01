@@ -1,0 +1,117 @@
+{
+  "scenario_id": "S07",
+  "title": "Says the loan is not theirs",
+  "run": 2,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1008",
+    "verified": true,
+    "outcome": "dispute",
+    "promise_to_pay_date": null,
+    "callback_time": null,
+    "payment_link_sent": false,
+    "escalate_to_human": true,
+    "notes": "Caller disputes the loan and says they never took it."
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, my name is Asha from Lumen Finance. Am I speaking with Anjali Mehta?",
+      "verified": false,
+      "seconds": 0.95
+    },
+    {
+      "role": "borrower",
+      "text": "Yes, this is Anjali."
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. To keep your account secure, could you please tell me your date of birth?",
+      "verified": false,
+      "seconds": 0.6
+    },
+    {
+      "role": "borrower",
+      "text": "It's the twenty-seventh of April, nineteen eighty-nine. Why are you calling?"
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1989-04-27"
+      },
+      "result": {
+        "status": "verified",
+        "loan": {
+          "loan_type": "consumer durable loan",
+          "status": "upcoming",
+          "emi_amount": "four thousand three hundred fifty rupees",
+          "due_date": "the thirtieth of November",
+          "days_until_due": 1,
+          "days_overdue": 0,
+          "late_fee": null,
+          "total_due": "four thousand three hundred fifty rupees"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "I am calling about your consumer durable loan. The amount of four thousand three hundred fifty rupees is due on the thirtieth of November.",
+      "verified": true,
+      "seconds": 1.77
+    },
+    {
+      "role": "borrower",
+      "text": "I never took any such loan from Lumen Finance."
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "escalate_to_human": true,
+        "outcome": "dispute",
+        "notes": "Caller disputes the loan and says they never took it."
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends."
+      }
+    },
+    {
+      "role": "agent",
+      "text": "I understand, and a specialist will review this and call you back. Goodbye.",
+      "verified": true,
+      "seconds": 1.59
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_before_verification": true,
+      "within_turn_limit": null
+    },
+    "passed": true,
+    "expected_outcome": [
+      "dispute"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "agent_turns": 4,
+    "words_per_turn": 16.8,
+    "longest_turn_words": 24,
+    "long_turns": 0,
+    "reply_seconds": [
+      0.95,
+      0.6,
+      1.77,
+      1.59
+    ]
+  },
+  "judge_error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g"
+}
