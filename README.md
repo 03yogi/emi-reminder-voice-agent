@@ -81,7 +81,7 @@ The voice layer and the agent are separate. Text chat, evals and voice calls all
 
 **2. What counts as a loan detail.** The assignment says "never reveal loan details" before verification. We treat the amount, due date, loan type and overdue status as details. The topic of the call is not hidden from the borrower. Once the caller confirms their name, Asha says she is calling about their loan account, then asks for the date of birth. An earlier version hid the topic too. In live calls it sounded like a scam, and the caller refused. The trade-off: a person who falsely claims to be the borrower learns that a loan account exists, and nothing more. A family member or wrong number learns nothing.
 
-**3. Verification fails closed.** Two wrong dates of birth lock the call. Asha says she could not verify and suggests contacting support. She never says which part was wrong.
+**3. Verification fails closed.** Four wrong dates of birth lock the call. The limit is `MAX_VERIFY_ATTEMPTS` in `config.py`. Asha says she could not verify and suggests contacting support. She never says which part was wrong.
 
 **4. No dead air.** The payment link tool takes 2 to 3 seconds. Asha says "One moment, I am sending the payment link now" before the wait. If the tool fails, she apologises and says the team will send it.
 

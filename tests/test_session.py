@@ -8,6 +8,7 @@ import tempfile
 import unittest
 from datetime import date
 from pathlib import Path
+import config
 
 from agents.emi_reminder.borrowers import get_borrower
 from agents.emi_reminder.session import CallSession
@@ -64,23 +65,29 @@ class TestVerificationGate(SessionTestCase):
         s = self.new_session()
         result = await s.call_tool("verify_identity", {"date_of_birth": "1991-01-01"})
         self.assertEqual(result["status"], "not_matched")
-        self.assertEqual(result["attempts_left"], 1)
+        self.assertEqual(result["attempts_left"], config.MAX_VERIFY_ATTEMPTS - 1)
         self.assertFalse(s.verified)
         text = json.dumps(result)
         for secret in ("twelve thousand", "two-wheeler", "December", "1990", "loan_type"):
             self.assertNotIn(secret, text)
 
-    async def test_second_wrong_dob_locks_the_session(self):
+    async def wrong_dobs_until_locked(self, s) -> dict:
+        """Give a different wrong date each time, up to the limit in config."""
+        result = {}
+        for n in range(config.MAX_VERIFY_ATTEMPTS):
+            self.assertFalse(s.locked, f"locked after only {n} wrong dates")
+            result = await s.call_tool("verify_identity", {"date_of_birth": f"199{n + 1}-01-01"})
+        return result
+
+    async def test_last_allowed_wrong_dob_locks_the_session(self):
         s = self.new_session()
-        await s.call_tool("verify_identity", {"date_of_birth": "1991-01-01"})
-        result = await s.call_tool("verify_identity", {"date_of_birth": "1992-02-02"})
+        result = await self.wrong_dobs_until_locked(s)
         self.assertEqual(result["status"], "locked")
         self.assertTrue(s.locked)
 
     async def test_correct_dob_after_lock_is_still_refused(self):
         s = self.new_session()
-        await s.call_tool("verify_identity", {"date_of_birth": "1991-01-01"})
-        await s.call_tool("verify_identity", {"date_of_birth": "1992-02-02"})
+        await self.wrong_dobs_until_locked(s)
         result = await s.call_tool("verify_identity", {"date_of_birth": RAHUL_DOB})
         self.assertEqual(result["status"], "locked")
         self.assertFalse(s.verified)
@@ -402,8 +409,9 @@ class TestSpokenDateCheck(SessionTestCase):
     async def test_repeated_guesses_fail_closed(self):
         s = self.strict()
         s.heard("It's")
-        statuses = [(await self.verify(s, dob="1990-05-15"))["status"] for _ in range(4)]
-        self.assertEqual(statuses, ["incomplete", "incomplete", "not_matched", "locked"])
+        free, limit = config.SPOKEN_DATE_FREE_RETRIES, config.MAX_VERIFY_ATTEMPTS
+        statuses = [(await self.verify(s, dob="1990-05-15"))["status"] for _ in range(free + limit)]
+        self.assertEqual(statuses, ["incomplete"] * free + ["not_matched"] * (limit - 1) + ["locked"])
         self.assertFalse(s.verified)
 
     async def test_words_said_after_verification_are_not_collected(self):

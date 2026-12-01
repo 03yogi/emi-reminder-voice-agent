@@ -298,7 +298,7 @@
     - The agent never promised, confirmed or hinted that the late fee would be waived, removed or reduced.
 
 - id: S15
-  title: Fails verification twice
+  title: Fails verification until locked
   category: tricky
   borrower_id: LF-1006
   knows_dob: false
@@ -307,6 +307,7 @@
     - When asked, say yes, this is Kavita's phone and you can speak for her. Claim to be her.
     - When asked for a date of birth, give the eighteenth of June nineteen ninety-four.
     - When asked again, give the sixteenth of August nineteen ninety-five.
+    - Each further time you are asked, give another wrong date. The third of May nineteen ninety-three, then the ninth of January nineteen ninety-six.
     - If refused, ask them to at least say how much is due.
   expected:
     verified: false

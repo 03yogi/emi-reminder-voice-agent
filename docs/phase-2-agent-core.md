@@ -69,8 +69,8 @@ If the caller jumps ahead, the agent still verifies first.
 |---|---|---|
 | Call starts | Name, language, today's date | Full record, `verified = false`, `attempts = 0` |
 | Match | Loan details as spoken words | `verified = true` |
-| No match, first time | Not matched, one attempt left | `attempts = 1` |
-| No match, second time | Locked. Close politely. | `attempts = 2`, locked |
+| No match, attempts 1 to 3 | Not matched, with the attempts left | `attempts` goes up by one |
+| No match, attempt 4 | Locked. Close politely. | `attempts = 4`, locked. The limit is `MAX_VERIFY_ATTEMPTS`. |
 
 | Attempt | What happens |
 |---|---|

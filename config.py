@@ -42,7 +42,7 @@ REQUIRE_SPOKEN_DATE = True
 # Code works out the caller's language on each turn and attaches a one-line hint for the LLM.
 LANGUAGE_HINTS = os.getenv("LANGUAGE_HINTS", "on") == "on"
 SPOKEN_DATE_FREE_RETRIES = 2   # refusals allowed before each one counts as a wrong attempt
-MAX_VERIFY_ATTEMPTS = 2        # wrong dates of birth allowed before locking
+MAX_VERIFY_ATTEMPTS = int(os.getenv("MAX_VERIFY_ATTEMPTS", "4"))   # wrong dates of birth allowed before locking
 
 # --- Payment link (mock tool) -----------------------------------------------
 PAYMENT_LINK_DELAY_SECONDS = (2.0, 3.0)  # (min, max). Slow on purpose, to test fillers.

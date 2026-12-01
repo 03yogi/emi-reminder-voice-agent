@@ -9,7 +9,7 @@ Living document. Every decision gets a row. Last updated: 2026-11-29.
 | D1 | Voice framework | Pipecat, version 1.17.0 | Decided |
 | D2 | Pipeline style | Cascaded: STT, then LLM, then TTS | Decided |
 | D3 | Call channel | Browser call on a laptop over WebRTC. No telephony, no SIP. | Decided |
-| D4 | Verification factor | Name confirmation, then date of birth. Two attempts. | Decided |
+| D4 | Verification factor | Name confirmation, then date of birth. Four attempts (was two until 2026-12-01). Set by `MAX_VERIFY_ATTEMPTS`. | Decided |
 | D5 | Verification guardrail | Enforced in code. The LLM gets loan details only after the check passes. | Decided, built |
 | D6 | Spoken numbers and dates | Code converts them to words. Indian units: lakh, crore. | Decided, built |
 | D7 | Outcome record | Code builds it. The LLM proposes, code validates and overrides. | Decided, built |

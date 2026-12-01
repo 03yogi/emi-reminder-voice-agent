@@ -74,7 +74,7 @@ Not run on prompt 7: S04 to S07, S10 to S12, S14 to S17, S19.
 | S07 Says the loan is not theirs | 2 | 2 |
 | S10 Asks for a callback | 2 | 2 |
 | S13 Switches to Hindi mid-call | 2 | 2 |
-| S15 Fails verification twice | 1 | 1 |
+| S15 Fails verification twice (limit was 2 at the time of the run) | 1 | 1 |
 | S16 Asks to stop calling | 1 | 1 |
 | S17 Payment link tool fails | 2 | 2 |
 | S18 Asks why before verifying | 2 | 2 |
