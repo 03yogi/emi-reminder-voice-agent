@@ -153,12 +153,14 @@ async def run_call(transport, runner_args) -> None:
         # Speak first, so there is no dead air while the tool and the next LLM call run.
         # The filler stays out of the message list, which must hold the tool result next.
         will_run = (
-            (name == "verify_identity" and not session.verified and not session.locked)
+            # No filler when the caller has said no number yet: code is about to refuse that guess.
+            (name == "verify_identity" and not session.verified and not session.locked
+             and session.heard_a_number())
             or (name == "send_payment_link" and session.verified and not session.payment_link_sent)
         )
         if will_run:
             lines = config.FILLER_LINES[name]
-            filler = lines.get(borrower.preferred_language, lines["en"])
+            filler = lines.get(session.language, lines["en"])
             await params.llm.push_frame(TTSSpeakFrame(filler, append_to_context=False))
         result = await session.call_tool(name, args)     # the gate and every rule live in the session
         log.transcript.append(

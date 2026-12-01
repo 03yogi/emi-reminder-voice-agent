@@ -67,7 +67,7 @@ Pipeline([
 | Message list | `LLMContext` | Starts with no loan data |
 | System prompt | `system_instruction` in the LLM settings | Our prompt from `prompt.py` |
 | Tools | `FunctionSchema` for fixed value lists, with a handler each | Converted from `tools.py` |
-| Filler during a tool | The handler pushes a "speak this" frame before the slow work | "One moment, I am sending it now." |
+| Filler during a tool | The handler pushes a "speak this" frame before the slow work | "One moment, I am sending the payment link now." |
 | Agent speaks first | A "client connected" handler triggers the LLM | Outbound behaviour |
 | Silence | `user_idle_timeout` and its idle event | About 6 seconds |
 | End of call | An end frame queued after the goodbye | Hang up after the audio finishes |

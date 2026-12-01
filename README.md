@@ -83,7 +83,7 @@ The voice layer and the agent are separate. Text chat, evals and voice calls all
 
 **3. Verification fails closed.** Two wrong dates of birth lock the call. Asha says she could not verify and suggests contacting support. She never says which part was wrong.
 
-**4. No dead air.** The payment link tool takes 2 to 3 seconds. Asha says "One moment, I am sending it now" before the wait. If the tool fails, she apologises and says the team will send it.
+**4. No dead air.** The payment link tool takes 2 to 3 seconds. Asha says "One moment, I am sending the payment link now" before the wait. If the tool fails, she apologises and says the team will send it.
 
 **5. Numbers are spoken as words.** Code turns 12500 into "twelve thousand five hundred rupees" and a date into "the fifth of December". The LLM never sees digits for amounts.
 
@@ -129,6 +129,7 @@ What we did to reduce latency: streaming at every stage, minimal thinking on the
 | The LLM judge makes mistakes | We saw it fail a check that was met. Rule-based metrics are the ones to trust. |
 | Hindi number words | The date check reads Hindi numbers 1 to 31 and round tens. A year said in rarer words is accepted without a full check. |
 | Formal Hindi | Asha sometimes uses formal Hindi words where Hinglish was asked for |
+| Weak microphone signal | Laptop speakers and microphone without headphones give a weak signal. The VAD then does not fire, a short answer is never confirmed by the STT, and the turn is lost. Asha treats it as silence. Use headphones. |
 | Mock tools | The payment link and the borrower data are mocks |
 
 ## What we would do next

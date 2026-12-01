@@ -425,5 +425,21 @@ class TestSpokenDateCheck(SessionTestCase):
             self.assertEqual((await self.verify(s, dob=b.dob.isoformat()))["status"], "verified", said)
 
 
+class TestHeardANumber(unittest.TestCase):
+    """The voice layer speaks "One moment please" before verification only if a date could be there."""
+
+    def test_no_number_heard_yet(self):
+        session = CallSession(get_borrower("LF-1003"), today=TODAY)
+        session.heard("Hello?")
+        session.heard("Yes.")
+        self.assertFalse(session.heard_a_number())
+
+    def test_a_number_heard(self):
+        session = CallSession(get_borrower("LF-1003"), today=TODAY)
+        session.heard("Yes.")
+        session.heard("fifth March")
+        self.assertTrue(session.heard_a_number())
+
+
 if __name__ == "__main__":
     unittest.main()

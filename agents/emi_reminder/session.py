@@ -20,7 +20,7 @@ import config
 from .borrowers import Borrower
 from .language import HINTS, detect_language, hint_for
 from .outcome import OutcomeRecord, OutcomeRejected, build_record, save_record
-from .spoken_date import parts_not_said
+from .spoken_date import numbers_said, parts_not_said
 from .speech import spoken_amount, spoken_date, spoken_date_hinglish, spoken_digits
 
 
@@ -102,6 +102,10 @@ class CallSession:
         """Record the caller's own words. Called for every caller turn, in text and in voice."""
         if not self.verified:
             self._heard.append(caller_text)
+
+    def heard_a_number(self) -> bool:
+        """Has the caller said any number or month yet? If not, a date of birth can only be a guess."""
+        return bool(numbers_said(" ".join(self._heard)))
 
     def language_hint(self, caller_text: str) -> str | None:
         """Follow the caller's language. Returns a one-line hint for the LLM, or None.

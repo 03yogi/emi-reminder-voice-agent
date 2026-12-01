@@ -98,7 +98,7 @@ END_CALL_HANGUP_SECONDS = 15        # after end_call, if the LLM says no goodbye
 # first voice call: 2.3 to 3.1 seconds of silence on tool turns without a filler.
 FILLER_LINES = {
     "verify_identity": {"en": "One moment please.", "hi": "एक moment please."},
-    "send_payment_link": {"en": "One moment, I am sending it now.", "hi": "एक moment, मैं अभी भेज रही हूँ।"},
+    "send_payment_link": {"en": "One moment, I am sending the payment link now.", "hi": "एक moment, मैं payment link अभी भेज रही हूँ।"},
 }
 
 DEFAULT_BORROWER_ID = "LF-1003"  # who the voice bot calls. Override with BORROWER_ID.
