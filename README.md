@@ -4,6 +4,12 @@ Asha is a voice agent that calls a borrower about an upcoming or overdue EMI. Sh
 
 This is a take-home assignment. It runs on a laptop, with a browser as the phone.
 
+## Demo
+
+| Call | What it shows | Recording |
+|---|---|---|
+| Difficult borrower | A partial date of birth, then a wrong one, then the right one. A switch from English to Hindi. A caller who cannot pay: no pressure, no payment link, escalation to a specialist. | [Loom, 1.6 minutes](https://www.loom.com/share/7b34ef7331cc45198ab488abb84dd8f5) |
+
 ## Run it
 
 ```bash
