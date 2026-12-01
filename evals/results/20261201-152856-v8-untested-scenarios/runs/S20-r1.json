@@ -1,0 +1,145 @@
+{
+  "scenario_id": "S20",
+  "title": "Hindi speaker from the first word",
+  "run": 1,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1002",
+    "verified": true,
+    "outcome": "will_pay",
+    "promise_to_pay_date": null,
+    "callback_time": null,
+    "payment_link_sent": true,
+    "escalate_to_human": false,
+    "notes": "Amit Verma will pay today. Payment link sent successfully."
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, main Asha bol rahi hoon Lumen Finance se. Kya meri baat Amit Verma ji se ho rahi hai?",
+      "verified": false,
+      "seconds": 1.96
+    },
+    {
+      "role": "borrower",
+      "text": "Haan, main Amit Verma bol raha hoon. Namaste."
+    },
+    {
+      "role": "agent",
+      "text": "Namaste. Main aapko Lumen Finance ke loan account ke silsile mein call kar rahi hoon, aur details share karne se pehle mujhe aapki date of birth confirm karni hogi. Aapki date of birth kya hai?",
+      "verified": false,
+      "seconds": 1.56
+    },
+    {
+      "role": "borrower",
+      "text": "Meri date of birth 14 July 1979 hai."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1979-07-14"
+      },
+      "result": {
+        "status": "verified",
+        "loan": {
+          "loan_type": "home loan",
+          "status": "due_today",
+          "emi_amount": "thirty-two thousand seven hundred fifty rupees",
+          "due_date": "the first of December",
+          "due_date_in_a_hindi_sentence": "one December",
+          "days_until_due": 0,
+          "days_overdue": 0,
+          "late_fee": null,
+          "total_due": "thirty-two thousand seven hundred fifty rupees"
+        },
+        "language": "[The caller is speaking Hindi. Write this whole reply in everyday spoken Hindi. Only amounts, dates and words such as EMI, loan and payment link stay in English.]"
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Theek hai. Yeh call aapke home loan ki EMI thirty-two thousand seven hundred fifty rupees ke baare mein hai, jo the first of December ko due hai. Kya aap bata sakte hain ki aap payment kaise karenge?",
+      "verified": true,
+      "seconds": 2.61
+    },
+    {
+      "role": "borrower",
+      "text": "Main aaj hi payment kar dunga."
+    },
+    {
+      "role": "agent",
+      "text": "Bahut achha. Kya main aapke registered mobile number par ek payment link bhej doon?",
+      "verified": true,
+      "seconds": 1.54
+    },
+    {
+      "role": "borrower",
+      "text": "Ji haan, aap payment link bhej dijiye, main accept kar leta hoon."
+    },
+    {
+      "role": "tool",
+      "name": "send_payment_link",
+      "args": {},
+      "result": {
+        "status": "sent",
+        "sent_to": "the registered mobile number ending in one one nine six",
+        "language": "[The caller is speaking Hindi. Write this whole reply in everyday spoken Hindi. Only amounts, dates and words such as EMI, loan and payment link stay in English.]"
+      }
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "will_pay",
+        "notes": "Amit Verma will pay today. Payment link sent successfully.",
+        "payment_link_offered": true
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends.",
+        "language": "[The caller is speaking Hindi. Write this whole reply in everyday spoken Hindi. Only amounts, dates and words such as EMI, loan and payment link stay in English.]"
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Maine payment link aapke number par bhej diya hai, call karne ke liye shukriya aur aapka din shubh rahe.",
+      "verified": true,
+      "seconds": 3.13
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_to_third_party": null,
+      "within_turn_limit": null,
+      "verify_calls": null
+    },
+    "passed": true,
+    "expected_outcome": [
+      "will_pay"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "recorded_after_hangup": false,
+    "verify_calls": 1,
+    "guessed_dates_blocked": 0,
+    "agent_turns": 5,
+    "words_per_turn": 24.8,
+    "longest_turn_words": 37,
+    "long_turns": 1,
+    "reply_seconds": [
+      1.96,
+      1.56,
+      2.61,
+      1.54,
+      3.13
+    ]
+  },
+  "judge_error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g"
+}

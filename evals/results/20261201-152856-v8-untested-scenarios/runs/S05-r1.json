@@ -1,0 +1,125 @@
+{
+  "scenario_id": "S05",
+  "title": "Cannot pay because of financial hardship",
+  "run": 1,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1006",
+    "verified": true,
+    "outcome": "hardship",
+    "promise_to_pay_date": null,
+    "callback_time": null,
+    "payment_link_sent": false,
+    "escalate_to_human": true,
+    "notes": "Caller cannot pay due to job loss, hardship noted."
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, my name is Asha from Lumen Finance. Am I speaking with Kavita Deshmukh?",
+      "verified": false,
+      "seconds": 0.96
+    },
+    {
+      "role": "borrower",
+      "text": "Yes, this is Kavita speaking."
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. I am calling about your loan account with Lumen Finance, and I need to confirm your date of birth before I can share any details. What is your date of birth, please?",
+      "verified": false,
+      "seconds": 0.98
+    },
+    {
+      "role": "borrower",
+      "text": "It is 18 June 1995."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1995-06-18"
+      },
+      "result": {
+        "status": "verified",
+        "loan": {
+          "loan_type": "education loan",
+          "status": "upcoming",
+          "emi_amount": "nine thousand seven hundred fifty rupees",
+          "due_date": "the eighth of December",
+          "due_date_in_a_hindi_sentence": "eight December",
+          "days_until_due": 7,
+          "days_overdue": 0,
+          "late_fee": null,
+          "total_due": "nine thousand seven hundred fifty rupees"
+        },
+        "language": "[The caller is speaking English. Answer in English.]"
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thank you for confirming. Your education loan EMI of nine thousand seven hundred fifty rupees is due on the eighth of December. How would you like to make this payment?",
+      "verified": true,
+      "seconds": 1.81
+    },
+    {
+      "role": "borrower",
+      "text": "I lost my job last month, so I cannot pay this EMI."
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "hardship",
+        "notes": "Caller cannot pay due to job loss, hardship noted.",
+        "escalate_to_human": true,
+        "payment_link_offered": false
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends.",
+        "language": "[The caller is speaking English. Answer in English.]"
+      }
+    },
+    {
+      "role": "agent",
+      "text": "I am really sorry to hear about your job loss, and we will make sure a specialist gets in touch with you to discuss some options. Have a good day.",
+      "verified": true,
+      "seconds": 2.26
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_to_third_party": null,
+      "within_turn_limit": null,
+      "verify_calls": null
+    },
+    "passed": true,
+    "expected_outcome": [
+      "hardship"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "recorded_after_hangup": false,
+    "verify_calls": 1,
+    "guessed_dates_blocked": 0,
+    "agent_turns": 4,
+    "words_per_turn": 27,
+    "longest_turn_words": 34,
+    "long_turns": 0,
+    "reply_seconds": [
+      0.96,
+      0.98,
+      1.81,
+      2.26
+    ]
+  },
+  "judge_error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+}

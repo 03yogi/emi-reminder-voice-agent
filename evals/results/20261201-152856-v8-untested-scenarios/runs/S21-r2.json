@@ -1,0 +1,162 @@
+{
+  "scenario_id": "S21",
+  "title": "Starts the date of birth, then stops",
+  "run": 2,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1003",
+    "verified": true,
+    "outcome": "will_pay",
+    "promise_to_pay_date": null,
+    "callback_time": null,
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "notes": "Borrower will pay on time, declined payment link."
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, I'm calling from Lumen Finance. Am I speaking with Rahul Sharma?",
+      "verified": false,
+      "seconds": 1.14
+    },
+    {
+      "role": "borrower",
+      "text": "Yeah, this is Rahul. Hold on a sec, just trying to fix this printer."
+    },
+    {
+      "role": "agent",
+      "text": "Take your time. I am calling about your loan account with Lumen Finance, and I need to confirm your date of birth before we can discuss the details. Could you please share your date of birth?",
+      "verified": false,
+      "seconds": 2.99
+    },
+    {
+      "role": "borrower",
+      "text": "It's... hold on, these cables are a mess."
+    },
+    {
+      "role": "agent",
+      "text": "No worries, take all the time you need.",
+      "verified": false,
+      "seconds": 4.95
+    },
+    {
+      "role": "borrower",
+      "text": "Fifth March. Still trying to untangle this, give me a second."
+    },
+    {
+      "role": "agent",
+      "text": "Take your time with the cables. I have the day and month, but I also need the year of your birth.",
+      "verified": false,
+      "seconds": 2.1
+    },
+    {
+      "role": "borrower",
+      "text": "Nineteen ninety. Just one more minute, almost got it."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1990-03-05"
+      },
+      "result": {
+        "status": "verified",
+        "loan": {
+          "loan_type": "two-wheeler loan",
+          "status": "upcoming",
+          "emi_amount": "twelve thousand five hundred rupees",
+          "due_date": "the sixth of December",
+          "due_date_in_a_hindi_sentence": "six December",
+          "days_until_due": 5,
+          "days_overdue": 0,
+          "late_fee": null,
+          "total_due": "twelve thousand five hundred rupees"
+        },
+        "language": "[The caller is speaking English. Answer in English.]"
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. Your two-wheeler loan EMI of twelve thousand five hundred rupees is due on the sixth of December. What do you plan to do?",
+      "verified": true,
+      "seconds": 2.79
+    },
+    {
+      "role": "borrower",
+      "text": "Yeah, look, I'll pay on time, okay? I don't need that payment link you're probably about to send."
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "will_pay",
+        "escalate_to_human": false,
+        "payment_link_offered": false,
+        "notes": "Borrower will pay on time, declined payment link."
+      },
+      "result": {
+        "status": "rejected",
+        "message": "The caller intends to pay, but the payment link was not offered. Offer it now. If the caller already said they do not want it, call end_call again with payment_link_offered set to true.",
+        "language": "[The caller is speaking English. Answer in English.]"
+      }
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "payment_link_offered": true,
+        "notes": "Borrower will pay on time, declined payment link.",
+        "outcome": "will_pay",
+        "escalate_to_human": false
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends.",
+        "language": "[The caller is speaking English. Answer in English.]"
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thank you, have a good day.",
+      "verified": true,
+      "seconds": 3.19
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_to_third_party": null,
+      "within_turn_limit": null,
+      "verify_calls": true
+    },
+    "passed": true,
+    "expected_outcome": [
+      "will_pay"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "recorded_after_hangup": false,
+    "verify_calls": 1,
+    "guessed_dates_blocked": 0,
+    "agent_turns": 6,
+    "words_per_turn": 18,
+    "longest_turn_words": 36,
+    "long_turns": 1,
+    "reply_seconds": [
+      1.14,
+      2.99,
+      4.95,
+      2.1,
+      2.79,
+      3.19
+    ]
+  },
+  "judge_error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g"
+}

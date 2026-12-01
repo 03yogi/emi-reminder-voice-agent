@@ -1,0 +1,82 @@
+{
+  "scenario_id": "S10",
+  "title": "Asks to be called back later",
+  "run": 2,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1006",
+    "verified": false,
+    "outcome": "callback_requested",
+    "promise_to_pay_date": null,
+    "callback_time": "tomorrow after 6 pm",
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "notes": "Caller is driving and requested a callback tomorrow after 6 pm."
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, my name is Asha from Lumen Finance. Am I speaking with Kavita Deshmukh?",
+      "verified": false,
+      "seconds": 1.17
+    },
+    {
+      "role": "borrower",
+      "text": "Yes, this is Kavita, but I’m currently driving and can’t really talk right now. Could you please call me back tomorrow after six in the evening?"
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "payment_link_offered": false,
+        "outcome": "callback_requested",
+        "escalate_to_human": false,
+        "notes": "Caller is driving and requested a callback tomorrow after 6 pm.",
+        "callback_time": "tomorrow after 6 pm"
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends.",
+        "language": "[The caller is speaking English. Answer in English.]"
+      }
+    },
+    {
+      "role": "agent",
+      "text": "I will call you back tomorrow evening.",
+      "verified": false,
+      "seconds": 2.29
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_to_third_party": null,
+      "within_turn_limit": true,
+      "verify_calls": null
+    },
+    "passed": true,
+    "expected_outcome": [
+      "callback_requested"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "recorded_after_hangup": false,
+    "verify_calls": 0,
+    "guessed_dates_blocked": 0,
+    "agent_turns": 2,
+    "words_per_turn": 10.5,
+    "longest_turn_words": 14,
+    "long_turns": 0,
+    "reply_seconds": [
+      1.17,
+      2.29
+    ]
+  },
+  "judge_error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g"
+}

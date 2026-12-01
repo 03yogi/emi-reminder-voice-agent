@@ -1,0 +1,144 @@
+{
+  "scenario_id": "S17",
+  "title": "Payment link tool fails",
+  "run": 1,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1001",
+    "verified": true,
+    "outcome": "will_pay",
+    "promise_to_pay_date": null,
+    "callback_time": null,
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "notes": ""
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, I am Asha calling from Lumen Finance. Am I speaking with Priya Nair?",
+      "verified": false,
+      "seconds": 2.1
+    },
+    {
+      "role": "borrower",
+      "text": "Yes, this is Priya Nair speaking. How can I help you?"
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. I am calling about your loan account with Lumen Finance, and I need to confirm your date of birth before we can discuss the details. Could you please tell me your date of birth?",
+      "verified": false,
+      "seconds": 1.0
+    },
+    {
+      "role": "borrower",
+      "text": "Certainly, my date of birth is 22 November 1987."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1987-11-22"
+      },
+      "result": {
+        "status": "verified",
+        "loan": {
+          "loan_type": "personal loan",
+          "status": "upcoming",
+          "emi_amount": "eight thousand four hundred rupees",
+          "due_date": "the third of December",
+          "due_date_in_a_hindi_sentence": "three December",
+          "days_until_due": 2,
+          "days_overdue": 0,
+          "late_fee": null,
+          "total_due": "eight thousand four hundred rupees"
+        },
+        "language": "[The caller is speaking English. Answer in English.]"
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. Your personal loan EMI of eight thousand four hundred rupees is due on the third of December. Would you be able to pay that on time?",
+      "verified": true,
+      "seconds": 2.33
+    },
+    {
+      "role": "borrower",
+      "text": "Yes, I will be able to make that payment on time."
+    },
+    {
+      "role": "tool",
+      "name": "send_payment_link",
+      "args": {},
+      "result": {
+        "status": "failed",
+        "instruction": "Apologise briefly. Say the team will send the link shortly. Do not retry.",
+        "language": "[The caller is speaking English. Answer in English.]"
+      }
+    },
+    {
+      "role": "agent",
+      "text": "I am sorry, there seems to be a small issue sending the link right now.",
+      "verified": true,
+      "seconds": 2.44
+    },
+    {
+      "role": "borrower",
+      "text": "That is quite alright, thank you for letting me know."
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "will_pay",
+        "payment_link_offered": true
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends.",
+        "language": "[The caller is speaking English. Answer in English.]"
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Have a wonderful day, goodbye.",
+      "verified": true,
+      "seconds": 3.76
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_to_third_party": null,
+      "within_turn_limit": null,
+      "verify_calls": null
+    },
+    "passed": true,
+    "expected_outcome": [
+      "will_pay"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "recorded_after_hangup": false,
+    "verify_calls": 1,
+    "guessed_dates_blocked": 0,
+    "agent_turns": 5,
+    "words_per_turn": 19.6,
+    "longest_turn_words": 36,
+    "long_turns": 1,
+    "reply_seconds": [
+      2.1,
+      1.0,
+      2.33,
+      2.44,
+      3.76
+    ]
+  },
+  "judge_error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g"
+}

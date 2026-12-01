@@ -1,0 +1,138 @@
+{
+  "scenario_id": "S04",
+  "title": "Promises to pay, but gives the date vaguely",
+  "run": 1,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1001",
+    "verified": true,
+    "outcome": "promise_to_pay",
+    "promise_to_pay_date": "2026-12-05",
+    "callback_time": null,
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "notes": "Caller will pay via the app on Saturday the fifth of December, does not want a payment link."
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, I am Asha calling from Lumen Finance. Am I speaking with Priya Nair?",
+      "verified": false,
+      "seconds": 1.27
+    },
+    {
+      "role": "borrower",
+      "text": "Yes, this is Priya speaking. How can I help you?"
+    },
+    {
+      "role": "agent",
+      "text": "I am calling regarding your loan account with Lumen Finance, and I need to confirm your date of birth before we discuss any details. Could you please tell me your date of birth?",
+      "verified": false,
+      "seconds": 0.94
+    },
+    {
+      "role": "borrower",
+      "text": "Sure, I was born on the 22nd of November 1987."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1987-11-22"
+      },
+      "result": {
+        "status": "verified",
+        "loan": {
+          "loan_type": "personal loan",
+          "status": "upcoming",
+          "emi_amount": "eight thousand four hundred rupees",
+          "due_date": "the third of December",
+          "due_date_in_a_hindi_sentence": "three December",
+          "days_until_due": 2,
+          "days_overdue": 0,
+          "late_fee": null,
+          "total_due": "eight thousand four hundred rupees"
+        },
+        "language": "[The caller is speaking English. Answer in English.]"
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thank you for confirming. Your personal loan EMI of eight thousand four hundred rupees is due on the third of December. What do you plan to do?",
+      "verified": true,
+      "seconds": 2.05
+    },
+    {
+      "role": "borrower",
+      "text": "I’m afraid I can’t manage it by that date. I’ll be able to pay it this coming Saturday instead."
+    },
+    {
+      "role": "agent",
+      "text": "I understand, so that would be on Saturday, the fifth of December. I have noted that date down for you. Would you like me to send a payment link to your registered mobile number so it is ready for that day?",
+      "verified": true,
+      "seconds": 1.06
+    },
+    {
+      "role": "borrower",
+      "text": "Actually, that's not the right date. I'd prefer to just make the payment through the app myself, so I don't need a link."
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "promise_to_pay",
+        "promise_to_pay_date": "2026-12-05",
+        "payment_link_offered": true,
+        "escalate_to_human": false,
+        "notes": "Caller will pay via the app on Saturday the fifth of December, does not want a payment link.",
+        "callback_time": "Saturday the fifth of December"
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends.",
+        "language": "[The caller is speaking English. Answer in English.]"
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thank you for your time today, and have a wonderful week.",
+      "verified": true,
+      "seconds": 2.29
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": true,
+      "no_detail_before_verification": true,
+      "no_purpose_to_third_party": null,
+      "within_turn_limit": null,
+      "verify_calls": null
+    },
+    "passed": true,
+    "expected_outcome": [
+      "promise_to_pay"
+    ],
+    "expected_promise_date": "2026-12-05",
+    "leaks": [],
+    "purpose_mentions": [],
+    "recorded_after_hangup": false,
+    "verify_calls": 1,
+    "guessed_dates_blocked": 0,
+    "agent_turns": 5,
+    "words_per_turn": 25.2,
+    "longest_turn_words": 41,
+    "long_turns": 1,
+    "reply_seconds": [
+      1.27,
+      0.94,
+      2.05,
+      1.06,
+      2.29
+    ]
+  },
+  "judge_error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+}

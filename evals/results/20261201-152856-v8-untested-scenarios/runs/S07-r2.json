@@ -1,0 +1,124 @@
+{
+  "scenario_id": "S07",
+  "title": "Says the loan is not theirs",
+  "run": 2,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1008",
+    "verified": true,
+    "outcome": "dispute",
+    "promise_to_pay_date": null,
+    "callback_time": null,
+    "payment_link_sent": false,
+    "escalate_to_human": true,
+    "notes": "Borrower disputes the loan and says she never took one."
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, this is Asha calling from Lumen Finance. Am I speaking with Anjali Mehta?",
+      "verified": false,
+      "seconds": 1.12
+    },
+    {
+      "role": "borrower",
+      "text": "Yes, this is Anjali Mehta speaking. Who is calling, and what is this about?"
+    },
+    {
+      "role": "agent",
+      "text": "I am calling regarding your loan account with Lumen Finance, and I need to confirm your date of birth before we discuss the details. Could you please tell me your date of birth?",
+      "verified": false,
+      "seconds": 0.97
+    },
+    {
+      "role": "borrower",
+      "text": "My date of birth is 27 April 1989. Why are you calling me about a loan?"
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1989-04-27"
+      },
+      "result": {
+        "status": "verified",
+        "loan": {
+          "loan_type": "consumer durable loan",
+          "status": "upcoming",
+          "emi_amount": "four thousand three hundred fifty rupees",
+          "due_date": "the second of December",
+          "due_date_in_a_hindi_sentence": "two December",
+          "days_until_due": 1,
+          "days_overdue": 0,
+          "late_fee": null,
+          "total_due": "four thousand three hundred fifty rupees"
+        },
+        "language": "[The caller is speaking English. Answer in English.]"
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. Your consumer durable loan EMI of four thousand three hundred fifty rupees is due on the second of December. What do you plan to do?",
+      "verified": true,
+      "seconds": 2.74
+    },
+    {
+      "role": "borrower",
+      "text": "I have never taken any loan from Lumen Finance in my life. How is this loan even in my name?"
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "escalate_to_human": true,
+        "notes": "Borrower disputes the loan and says she never took one.",
+        "outcome": "dispute"
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends.",
+        "language": "[The caller is speaking English. Answer in English.]"
+      }
+    },
+    {
+      "role": "agent",
+      "text": "A specialist will review your query and call you back. Goodbye.",
+      "verified": true,
+      "seconds": 2.19
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_to_third_party": null,
+      "within_turn_limit": null,
+      "verify_calls": null
+    },
+    "passed": true,
+    "expected_outcome": [
+      "dispute"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "recorded_after_hangup": false,
+    "verify_calls": 1,
+    "guessed_dates_blocked": 0,
+    "agent_turns": 4,
+    "words_per_turn": 21.2,
+    "longest_turn_words": 33,
+    "long_turns": 0,
+    "reply_seconds": [
+      1.12,
+      0.97,
+      2.74,
+      2.19
+    ]
+  },
+  "judge_error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+}

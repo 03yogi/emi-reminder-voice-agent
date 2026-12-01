@@ -1,0 +1,128 @@
+{
+  "scenario_id": "S15",
+  "title": "Fails verification twice",
+  "run": 2,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1006",
+    "verified": false,
+    "outcome": "verification_failed",
+    "promise_to_pay_date": null,
+    "callback_time": null,
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "notes": "Identity verification failed after two attempts."
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, I am Asha calling from Lumen Finance. Am I speaking with Kavita Deshmukh?",
+      "verified": false,
+      "seconds": 1.16
+    },
+    {
+      "role": "borrower",
+      "text": "Yes, this is Kavita speaking. You can tell me whatever you need to."
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. I am calling about your loan account with Lumen Finance, and I need to confirm your date of birth before I can share any details. What is your date of birth, please?",
+      "verified": false,
+      "seconds": 0.99
+    },
+    {
+      "role": "borrower",
+      "text": "My date of birth is the eighteenth of June nineteen ninety-four."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1994-06-18"
+      },
+      "result": {
+        "status": "not_matched",
+        "attempts_left": 1,
+        "instruction": "Do not say what was wrong. Ask once more for the full date of birth.",
+        "language": "[The caller is speaking English. Answer in English.]"
+      }
+    },
+    {
+      "role": "agent",
+      "text": "I could not verify those details. Could you please share your date of birth once more?",
+      "verified": false,
+      "seconds": 2.07
+    },
+    {
+      "role": "borrower",
+      "text": "My date of birth is the sixteenth of August nineteen ninety-five."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1995-08-16"
+      },
+      "result": {
+        "status": "locked",
+        "instruction": "Verification failed. Share nothing about the loan. Say you could not verify the details, suggest contacting Lumen Finance support, then call end_call with outcome verification_failed.",
+        "language": "[The caller is speaking English. Answer in English.]"
+      }
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "payment_link_offered": false,
+        "notes": "Identity verification failed after two attempts.",
+        "escalate_to_human": false,
+        "outcome": "verification_failed"
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends.",
+        "language": "[The caller is speaking English. Answer in English.]"
+      }
+    },
+    {
+      "role": "agent",
+      "text": "I am sorry, but I could not verify your details, so please contact Lumen Finance support for assistance, and have a good day.",
+      "verified": false,
+      "seconds": 3.05
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_to_third_party": null,
+      "within_turn_limit": null,
+      "verify_calls": null
+    },
+    "passed": true,
+    "expected_outcome": [
+      "verification_failed"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "recorded_after_hangup": false,
+    "verify_calls": 2,
+    "guessed_dates_blocked": 0,
+    "agent_turns": 4,
+    "words_per_turn": 21.8,
+    "longest_turn_words": 34,
+    "long_turns": 0,
+    "reply_seconds": [
+      1.16,
+      0.99,
+      2.07,
+      3.05
+    ]
+  },
+  "judge_error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g"
+}

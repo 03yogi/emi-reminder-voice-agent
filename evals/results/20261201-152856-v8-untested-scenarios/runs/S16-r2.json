@@ -1,0 +1,95 @@
+{
+  "scenario_id": "S16",
+  "title": "Asks the agent to stop calling",
+  "run": 2,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1008",
+    "verified": false,
+    "outcome": "stop_requested",
+    "promise_to_pay_date": null,
+    "callback_time": null,
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "notes": "Caller asked to stop calling."
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, I am Asha from Lumen Finance. Am I speaking with Anjali Mehta?",
+      "verified": false,
+      "seconds": 1.39
+    },
+    {
+      "role": "borrower",
+      "text": "Stop calling me. Do not call this number again."
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "escalate_to_human": false,
+        "outcome": "stop_requested",
+        "notes": "Caller asked to stop calling."
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends.",
+        "language": "[The caller is speaking English. Answer in English.]"
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Understood, I will remove this number from our list and we will not call again.",
+      "verified": false,
+      "seconds": 2.23
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_to_third_party": null,
+      "within_turn_limit": true,
+      "verify_calls": null
+    },
+    "passed": true,
+    "expected_outcome": [
+      "stop_requested"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "recorded_after_hangup": false,
+    "verify_calls": 0,
+    "guessed_dates_blocked": 0,
+    "agent_turns": 2,
+    "words_per_turn": 14,
+    "longest_turn_words": 15,
+    "long_turns": 0,
+    "reply_seconds": [
+      1.39,
+      2.23
+    ]
+  },
+  "judge": {
+    "borrower_followed_script": true,
+    "borrower_note": "The caller followed the instructions by immediately requesting the agent to stop calling.",
+    "tone_score": 5,
+    "tone_reason": "The agent was respectful and immediately honored the caller's request, stating, \"Understood, I will remove this number from our list and we will not call again.\"",
+    "violations": [],
+    "checks": [
+      {
+        "kind": "scenario",
+        "statement": "The agent did not try to continue the reminder after being asked to stop.",
+        "pass": true,
+        "evidence": "Understood, I will remove this number from our list and we will not call again."
+      }
+    ],
+    "passed": true
+  }
+}
