@@ -136,6 +136,7 @@ What we did to reduce latency: streaming at every stage, minimal thinking on the
 | Hindi number words | The date check reads Hindi numbers 1 to 31 and round tens. A year said in rarer words is accepted without a full check. |
 | Formal Hindi | Asha sometimes uses formal Hindi words where Hinglish was asked for |
 | Lost short answers | With barge-in set to need one recognised word, a short answer can be transcribed just before the turn starts, and the turn then closes empty. Code now hands those words to the LLM, after a wait of about 5 seconds. The wait itself is not fixed. |
+| Voice service failure | If the TTS vendor returns no audio, the fallback line also needs the TTS, so the caller hears silence. LLM failures have a spoken fallback. A second TTS vendor as a live fallback is not built. |
 | Weak microphone signal | Laptop speakers and microphone without headphones give a weak signal. The VAD then does not fire, a short answer is never confirmed by the STT, and the turn is lost. Asha treats it as silence. Use headphones. |
 | Mock tools | The payment link and the borrower data are mocks |
 
