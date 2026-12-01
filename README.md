@@ -155,4 +155,4 @@ What we did to reduce latency: streaming at every stage, minimal thinking on the
 | `docs/phase-1` to `phase-6` | One doc per build phase |
 | `docs/eval-report.md` | Final results and failures |
 | `docs/eval-analysis.md` | Every eval run, failure and fix |
-| `prompts/CHANGELOG.md` | Nine prompt versions, with evidence |
+| `prompts/CHANGELOG.md` | Ten prompt versions, with evidence |

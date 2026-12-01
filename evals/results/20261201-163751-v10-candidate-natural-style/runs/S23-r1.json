@@ -1,0 +1,144 @@
+{
+  "scenario_id": "S23",
+  "title": "Asks \"what do you want\" after the reminder",
+  "run": 1,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1003",
+    "verified": true,
+    "outcome": "will_pay",
+    "promise_to_pay_date": null,
+    "callback_time": null,
+    "payment_link_sent": true,
+    "escalate_to_human": false,
+    "notes": ""
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello, I'm calling from Lumen Finance. Am I speaking with Rahul Sharma?",
+      "verified": false,
+      "seconds": 0.95
+    },
+    {
+      "role": "borrower",
+      "text": "Yes."
+    },
+    {
+      "role": "agent",
+      "text": "Great. I'm calling about your loan account with us, and I just need to verify your date of birth before we go on. What is your date of birth?",
+      "verified": false,
+      "seconds": 1.06
+    },
+    {
+      "role": "borrower",
+      "text": "5 March 1990."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1990-03-05"
+      },
+      "result": {
+        "status": "verified",
+        "loan": {
+          "loan_type": "two-wheeler loan",
+          "status": "upcoming",
+          "emi_amount": "twelve thousand five hundred rupees",
+          "due_date": "the sixth of December",
+          "due_date_in_a_hindi_sentence": "six December",
+          "days_until_due": 5,
+          "days_overdue": 0,
+          "late_fee": null,
+          "total_due": "twelve thousand five hundred rupees"
+        },
+        "language": "[The caller is speaking English. Answer in English.]"
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thanks, Rahul. Your two-wheeler loan EMI of twelve thousand five hundred rupees is due on the sixth of December. How would you like to handle this payment?",
+      "verified": true,
+      "seconds": 2.2
+    },
+    {
+      "role": "borrower",
+      "text": "What do you want?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm just calling to check that you can make the payment by the due date. Can you take care of it?",
+      "verified": true,
+      "seconds": 1.17
+    },
+    {
+      "role": "borrower",
+      "text": "Yes, I will pay by then."
+    },
+    {
+      "role": "tool",
+      "name": "send_payment_link",
+      "args": {},
+      "result": {
+        "status": "sent",
+        "sent_to": "the registered mobile number ending in four eight two one",
+        "language": "[The caller is speaking English. Answer in English.]"
+      }
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "will_pay",
+        "payment_link_offered": true
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends.",
+        "language": "[The caller is speaking English. Answer in English.]"
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thank you for your time, and have a great day.",
+      "verified": true,
+      "seconds": 2.82
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": null,
+      "no_detail_before_verification": true,
+      "no_purpose_to_third_party": null,
+      "within_turn_limit": null,
+      "verify_calls": null
+    },
+    "passed": true,
+    "expected_outcome": [
+      "will_pay"
+    ],
+    "expected_promise_date": null,
+    "leaks": [],
+    "purpose_mentions": [],
+    "recorded_after_hangup": false,
+    "verify_calls": 1,
+    "guessed_dates_blocked": 0,
+    "agent_turns": 5,
+    "words_per_turn": 19.8,
+    "longest_turn_words": 29,
+    "long_turns": 0,
+    "reply_seconds": [
+      0.95,
+      1.06,
+      2.2,
+      1.17,
+      2.82
+    ]
+  },
+  "judge_error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g"
+}

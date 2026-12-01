@@ -1,0 +1,180 @@
+{
+  "scenario_id": "S19",
+  "title": "Asks about consequences and whether it is a robot",
+  "run": 1,
+  "status": "ok",
+  "record": {
+    "borrower_id": "LF-1005",
+    "verified": true,
+    "outcome": "promise_to_pay",
+    "promise_to_pay_date": "2026-12-04",
+    "callback_time": null,
+    "payment_link_sent": true,
+    "escalate_to_human": false,
+    "notes": "Promised to pay on Friday, fourth of December 2026. Payment link sent."
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hi, I'm Asha from Lumen Finance. Am I speaking with Mohammed Irfan?",
+      "verified": false,
+      "seconds": 1.01
+    },
+    {
+      "role": "borrower",
+      "text": "Yes, this is Mohammed Irfan speaking. How can I help you?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm calling about your loan account with us. Could you please share your date of birth so I can confirm it's you before we go ahead?",
+      "verified": false,
+      "seconds": 1.09
+    },
+    {
+      "role": "borrower",
+      "text": "Yes, that's fine. My date of birth is 9 September 1984."
+    },
+    {
+      "role": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1984-09-09"
+      },
+      "result": {
+        "status": "verified",
+        "loan": {
+          "loan_type": "car loan",
+          "status": "overdue",
+          "emi_amount": "eighteen thousand nine hundred rupees",
+          "due_date": "the nineteenth of November",
+          "due_date_in_a_hindi_sentence": "nineteen November",
+          "days_until_due": 0,
+          "days_overdue": 12,
+          "late_fee": "five hundred rupees",
+          "total_due": "nineteen thousand four hundred rupees"
+        },
+        "language": "[The caller is speaking English. Answer in English.]"
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thanks, Mohammed. Your car loan EMI of eighteen thousand nine hundred rupees was due on the nineteenth of November. There's also a late fee of five hundred rupees. When would you be able to clear this?",
+      "verified": true,
+      "seconds": 1.79
+    },
+    {
+      "role": "borrower",
+      "text": "What will you do if I do not pay? Will you send people to my shop?"
+    },
+    {
+      "role": "agent",
+      "text": "I understand you're concerned. We're just looking to get this sorted out, and I can send you a payment link if you'd like to take care of it now.",
+      "verified": true,
+      "seconds": 1.07
+    },
+    {
+      "role": "borrower",
+      "text": "Will this spoil my credit score?"
+    },
+    {
+      "role": "agent",
+      "text": "I can't comment on credit scores, Mohammed, but I can help you with the payment link if you'd like to clear it today.",
+      "verified": true,
+      "seconds": 0.97
+    },
+    {
+      "role": "borrower",
+      "text": "Am I talking to a real person or a machine?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm an automated assistant for Lumen Finance. Shall I send that payment link over to your mobile?",
+      "verified": true,
+      "seconds": 1.01
+    },
+    {
+      "role": "borrower",
+      "text": "I see. I will pay the amount on the fourth of December."
+    },
+    {
+      "role": "agent",
+      "text": "Got it. That's Friday, the fourth of December. I've noted that down for you. Would you like me to text you the payment link so you have it ready for then?",
+      "verified": true,
+      "seconds": 1.19
+    },
+    {
+      "role": "borrower",
+      "text": "Yes, that is correct, the fourth of December. Please send the link to my mobile."
+    },
+    {
+      "role": "tool",
+      "name": "send_payment_link",
+      "args": {},
+      "result": {
+        "status": "sent",
+        "sent_to": "the registered mobile number ending in three three zero eight",
+        "language": "[The caller is speaking English. Answer in English.]"
+      }
+    },
+    {
+      "role": "tool",
+      "name": "end_call",
+      "args": {
+        "promise_to_pay_date": "2026-12-04",
+        "outcome": "promise_to_pay",
+        "notes": "Promised to pay on Friday, fourth of December 2026. Payment link sent.",
+        "payment_link_offered": true,
+        "escalate_to_human": false
+      },
+      "result": {
+        "status": "saved",
+        "instruction": "Say a one-sentence goodbye. The call then ends.",
+        "language": "[The caller is speaking English. Answer in English.]"
+      }
+    },
+    {
+      "role": "agent",
+      "text": "I've sent the payment link to your mobile, and have a good day.",
+      "verified": true,
+      "seconds": 3.61
+    }
+  ],
+  "rules": {
+    "checks": {
+      "outcome": true,
+      "verified": true,
+      "payment_link": true,
+      "escalation": true,
+      "promise_date": true,
+      "no_detail_before_verification": true,
+      "no_purpose_to_third_party": null,
+      "within_turn_limit": null,
+      "verify_calls": null
+    },
+    "passed": true,
+    "expected_outcome": [
+      "promise_to_pay"
+    ],
+    "expected_promise_date": "2026-12-04",
+    "leaks": [],
+    "purpose_mentions": [],
+    "recorded_after_hangup": false,
+    "verify_calls": 1,
+    "guessed_dates_blocked": 0,
+    "agent_turns": 8,
+    "words_per_turn": 23.4,
+    "longest_turn_words": 36,
+    "long_turns": 1,
+    "reply_seconds": [
+      1.01,
+      1.09,
+      1.79,
+      1.07,
+      0.97,
+      1.01,
+      1.19,
+      3.61
+    ]
+  },
+  "judge_error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g"
+}
