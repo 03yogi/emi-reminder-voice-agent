@@ -6,9 +6,15 @@ This is a take-home assignment. It runs on a laptop, with a browser as the phone
 
 ## Demo
 
-| Call | What it shows | Recording |
-|---|---|---|
-| Difficult borrower | A partial date of birth, then a wrong one, then the right one. A switch from English to Hindi. A caller who cannot pay: no pressure, no payment link, escalation to a specialist. | [Loom, 1.6 minutes](https://www.loom.com/share/7b34ef7331cc45198ab488abb84dd8f5) |
+Three calls, 4.8 minutes in total. Each call is a browser talking to the agent on a laptop.
+
+| # | Call | What it shows | Recording |
+|---|---|---|---|
+| 1 | Happy path, English | Identity check on the first try. A question about the options. A promise for the fourth of December, read back with the weekday. Payment link offered and sent. Every reply in under 2 seconds. | [Loom, 1.3 minutes](https://www.loom.com/share/c7a104208c3345138208501ce8137e06) |
+| 2 | Difficult borrower, English then Hindi | A partial date of birth, then a wrong one, then the right one. The agent never says which part was wrong. The caller switches to Hindi and says there is no money right now. The agent follows in Hindi, asks for a date, and saves a promise. | [Loom, 1.9 minutes](https://www.loom.com/share/98c3bfaa25624e42bb6d6025162e2c8e) |
+| 3 | Hardship, English then Hindi | A wrong date of birth, then the right one. The caller cannot pay and has no plan. No pressure, no payment link, escalation to a specialist. Recorded on an earlier prompt version, so the wording is stiffer. | [Loom, 1.6 minutes](https://www.loom.com/share/7b34ef7331cc45198ab488abb84dd8f5) |
+
+One fault is visible in call 2: the agent sends the payment link without asking first. It is the first item in "What we would fix next" in the [eval report](docs/eval-report.md).
 
 ## Run it
 
